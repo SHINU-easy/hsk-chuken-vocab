@@ -169,6 +169,7 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:b
 .pmsg{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--red);background:var(--panel);font-size:14px}
 .pbtn{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700}
 #printout{display:none}
+.sb{margin-left:.5em;font-size:.82em;color:#777;white-space:nowrap}
 @media print{
   @page{size:A4;margin:12mm}
   body>*:not(#printout){display:none!important}
@@ -435,7 +436,7 @@ function senseRows(p, j, e){
   return R;
 }
 const senseHTML = r => r.only ? `<p class="sense ens"><span class="en">${esc(r.en)}</span></p>`
-  : `<p class="sense"><span class="pl${r.lab.length > 6 ? ' long' : ''}">${r.sub ? esc(r.sub) + ' ' : ''}${esc(r.lab)}${r.rd ? `<small>${esc(r.rd)}</small>` : ''}${r.lv ? `<small>HSK${esc(r.lv)}</small>` : ''}</span><span class="tx">${esc(r.ja)}${r.en ? `<span class="en">${esc(r.en)}</span>` : ''}</span></p>`;
+  : `<p class="sense"><span class="pl${r.lab.length > 6 ? ' long' : ''}">${esc(r.lab)}${r.rd ? `<small>${esc(r.rd)}</small>` : ''}${r.lv ? `<small>HSK${esc(r.lv)}</small>` : ''}</span><span class="tx">${esc(r.ja)}${r.sub ? `<span class="sb">＊${esc(r.sub)}</span>` : ''}${r.en ? `<span class="en">${esc(r.en)}</span>` : ''}</span></p>`;
 function item(w){
   const senses = `<div class="ss">${w.s.flatMap(([p,j,e]) => senseRows(p, j, e)).map(senseHTML).join('')}</div>`;
   const dk = w.d ? `<div class="dk"><b>同形・${esc(w.d[0])}</b>${esc(w.d[1])}</div>` : '';
@@ -461,7 +462,7 @@ function condText(){
   if (st.k !== 'all') c.push('過去問 ' + lab(KL, st.k));
   if (st.d) c.push('同形語だけ');
   if (st.pos.size) c.push('品詞 ' + [...st.pos].join('・'));
-  if (st.q) c.push(`検索「${st.q}」`);
+  if (st.q) c.push(`検索“${st.q}”`);
   if (st.stg.size) c.push('発音の段階 ' + [...st.stg].sort().map(x => STGL[+x]).join('・'));
   if (st.n.size) c.push([...st.n].sort().map(nLab).join('・'));
   st.t.forEach((t, i) => { if (t) c.push(`${i+1}音節目 ${t === '5' ? '軽声' : t + '声'}`); });
@@ -481,8 +482,8 @@ function buildPrint(){
     if (!S.length) S = [{lab: '', ja: '', en: ''}];
     const n = S.length, rs = n > 1 ? ` rowspan="${n}"` : '';
     const tr = S.map((r, k) => {
-      const lab = r.only ? '' : (r.sub ? esc(r.sub) + ' ' : '') + plab(r);
-      const mean = blank ? '' : r.only ? `<span class="e">${esc(r.en)}</span>` : esc(r.ja) + (en && r.en ? `<span class="e">${esc(r.en)}</span>` : '');
+      const lab = r.only ? '' : plab(r);
+      const mean = blank ? '' : r.only ? `<span class="e">${esc(r.en)}</span>` : esc(r.ja) + (r.sub ? `<span class="sb">＊${esc(r.sub)}</span>` : '') + (en && r.en ? `<span class="e">${esc(r.en)}</span>` : '');
       const head = k ? '' : `<td class="no"${rs}>${i+1}</td><td class="zh"${rs}>${esc(w.w.replace(/\|/g,'・'))}</td><td class="pp"${rs}>${esc(w.p.replace(/\|/g,'・'))}</td>`;
       return `<tr>${head}<td class="ps">${lab}</td><td${blank ? ' class="blank"' : ''}>${mean}</td>${k ? '' : `<td class="lv"${rs}>${lv(w)}</td>`}</tr>`;
     }).join('');
@@ -562,7 +563,7 @@ function paint(){
 // 選んでいる条件（×で外す）
 function activeList(){
   const lab = (L, v) => (L.find(x => x[0] === v) || [, v])[1], A = [];
-  if (st.q) A.push([`検索「${st.q}」`, () => { st.q = ''; st.exact = false; $('q').value = ''; }]);
+  if (st.q) A.push([`検索“${st.q}”`, () => { st.q = ''; st.exact = false; $('q').value = ''; }]);
   if (st.h !== 'all') A.push(['HSK ' + lab(HL, st.h), () => st.h = 'all']);
   if (st.c !== 'all') A.push(['中検 ' + lab(CL, st.c), () => st.c = 'all']);
   if (st.k !== 'all') A.push(['過去問 ' + lab(KL, st.k), () => st.k = 'all']);
