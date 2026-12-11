@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSK・中検 語彙一覧</title>
+<meta name="claude:search" content="中国語の語彙一覧（HSK2025の全級、中国語検定の準4級〜1級、HSK3.0・2.0だけにある語）。漢字・拼音・日本語・英語で検索し、級や品詞、日本語と意味が違う同形語、声調の組み合わせ・子音・母音・発音学習の段階で絞り込める単語帳のような一覧ページ。辞書サイトへのリンク付き。各語に日本語訳と英訳、日本語との意味の違いの注記が付く。別のタブに、中国語検定の過去問の語彙・文法の出題傾向（統計とグラフ）がある。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 落ち着いた学習用の索引。教室でも家でも引ける、静かで正確な単語帳
+   IDEA: 辞書の索引ページ。左に大きな見出し字、右に語釈、朱の印で級を押す
+   PICTURE: 検索欄と絞り込みが最初の画面の主役。その下に見出し字が並ぶ
+   COLOUR and TYPE: 白い紙・墨・朱（印章）の3色。見出し字は Noto Sans SC、本文は Noto Sans JP
+   LAYOUT: 1列の索引。広い画面では見出し字・語釈・印の3段組み、狭い画面では縦に積む */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#1b1a19,#ecebe8);--mute:light-dark(#5f5c58,#a9a59f);--line:light-dark(#e6e3df,#2c2a28);--red:light-dark(#b3242b,#ef6b6b);--redbg:light-dark(#fbeceb,#3a1d1e);--panel:light-dark(#f6f4f1,#1c1b19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.zh{font-family:"Noto Sans SC","Noto Sans JP",sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.search{display:flex;gap:10px;flex-wrap:wrap}
+.search input{flex:1 1 280px;min-height:52px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);font-size:18px}
+.search select{min-height:52px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.fbox{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.frow{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
+.frow:first-child{border-top:0}
+.frow>.lab{font-size:13px;font-weight:700;color:var(--mute)}
+.seg{justify-self:start;display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.seg button{min-height:34px;min-width:2.4em;padding:0 9px;border:0;border-radius:7px;background:none;cursor:pointer;font-size:14px;color:var(--ink)}
+.seg button:hover{background:var(--panel)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg button{min-height:34px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px}
+.tg button:hover{border-color:var(--ink)}
+.tg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
+.tg button[aria-pressed=true]::before{content:"✓ "}
+.active{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;min-height:34px}
+.active .ac{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 6px 0 10px;border-radius:999px;background:var(--redbg);color:var(--ink);font-size:13px;border:0;cursor:pointer}
+.active .ac::after{content:"×";font-size:15px;color:var(--red);font-weight:700;padding:0 4px}
+.active .clr{font-size:13px;color:var(--red);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:30px}
+.pron{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.pron summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;padding:0 14px}
+.pron summary span{color:var(--red);font-weight:700}
+.pron .frow>.lab{align-self:start;padding-top:8px}
+.ptone{display:grid;grid-template-columns:auto 1fr;justify-items:start;gap:6px 10px;align-items:center}
+.ptone small{font-size:13px;color:var(--mute)}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.lab small{display:block;font-weight:400;font-size:12px;line-height:1.35;margin-top:2px}
+.howto{margin:0;padding:10px 14px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+.howto b{color:var(--ink)}
+.seg button small{font-size:13px;opacity:.7;margin-left:3px}
+.chart th.rl{font-weight:400}
+.chart th .rl2,.chart th button small{display:block;font-size:10.5px;font-weight:400;color:var(--mute);border:0}
+.chart{border-collapse:separate;border-spacing:3px;font-size:14px}
+.chart th{font-size:12px;font-weight:700;color:var(--mute);padding:0 4px;text-align:left;white-space:nowrap}
+.chart th button,.chart .grpb{font:inherit;font-size:12px;font-weight:700;color:var(--mute);background:none;border:0;border-bottom:1px dashed var(--mute);cursor:pointer;padding:2px 0}
+.chart th button:hover,.chart .grpb:hover{color:var(--red);border-color:var(--red)}
+.chart td{padding:0}
+.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:3.2em;min-height:40px;padding:2px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-family:"Noto Sans SC","Noto Sans JP",sans-serif;font-size:16px;line-height:1.1}
+.cell small{white-space:nowrap;font-family:"Noto Sans JP",sans-serif;font-size:10px;color:var(--mute);margin-top:2px}
+.cell:hover{border-color:var(--ink)}
+.cell[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cell[aria-pressed=true] small{color:var(--bg);opacity:.8}
+.scrollx{overflow-x:auto;max-width:100%}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.note{font-size:13px;color:var(--mute);margin:0;padding:10px 14px 14px;border-top:1px solid var(--line)}
+.reset{margin-left:8px;min-height:32px;padding:0 12px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);cursor:pointer;font-size:13px}
+@media(max-width:560px){.frow{grid-template-columns:minmax(0,1fr)}.frow>.lab{padding-top:0}.seg button{padding:0 7px;min-width:2.1em}}
+.count{margin-top:16px;color:var(--mute);font-size:15px}
+.count strong{color:var(--ink);font-size:20px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:0 0 22px;overflow-x:auto}
+.tab{flex:none;min-height:48px;padding:0 18px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;cursor:pointer;font-weight:700;color:var(--mute)}
+.tab[aria-selected=true]{color:var(--red);border-bottom-color:var(--red)}
+</style>
+<header class="band">
+  <div class="wrap">
+    <h1>HSK・中検 語彙一覧</h1>
+    <p class="lead">HSK2025年版の全級（1〜9級）と中国語検定の準4級〜1級の語、さらに2025年版で外れたHSK3.0・2.0の語に、日本語訳・英訳を付けました。日本語と字が同じでも意味が違う語には<span style="color:var(--red);font-weight:700">同形</span>の印があります。</p>
+    <div class="tabs" role="tablist" aria-label="ページの切り替え">
+      <button class="tab" role="tab" id="t-list" aria-controls="p-list" aria-selected="true">語彙一覧</button>
+      <button class="tab" role="tab" id="t-kako" aria-controls="p-kako" aria-selected="false">中検過去問分析</button>
+    </div>
+    <div id="p-list" role="tabpanel" aria-labelledby="t-list">
+    <div class="search">
+      <input id="q" type="search" placeholder="漢字・拼音（声調なしでも可）・日本語・英語で検索" aria-label="検索" autocomplete="off">
+      <select id="sort" aria-label="並べ順"><option value="hsk">HSKの順</option><option value="py">拼音の順</option></select>
+    </div>
+    <div class="fbox">
+      <p class="howto"><b>使い方：</b>ボタンを押すと、下の一覧がすぐに絞り込まれます。何も選ばなければ、すべての語が出ます。選んだ条件は一覧の上に並び、×で外せます。</p>
+      <div class="frow"><span class="lab">HSKの級<small>中国の公式の試験</small></span><div><div class="seg" id="fh" role="group" aria-label="HSKの級"></div><p class="hint">1級がいちばんやさしい語です。「なし」は、HSK（2025年版）の語彙表にない語です。</p></div></div>
+      <div class="frow"><span class="lab">中検の級<small>中国語検定試験</small></span><div><div class="seg" id="fc" role="group" aria-label="中検の級"></div><p class="hint">準4級がいちばんやさしい語です。</p></div></div>
+      <div class="frow"><span class="lab">中検の過去問<small>どれくらい出たか</small></span><div><div class="seg" id="fk" role="group" aria-label="中検の過去問での出題"></div><p class="hint">★が多いほど、中検の試験によく出た語です（★★★★は半分以上の回に出た語）。</p></div></div>
+      <div class="frow"><span class="lab">品詞<small>いくつでも選べます</small></span><div class="tg" id="fp" role="group" aria-label="品詞（複数選べます）"></div></div>
+      <div class="frow"><span class="lab">日本語と<br>意味が違う語</span><div><div class="tg"><button id="fd" aria-pressed="false">同じ漢字で意味が違う語（同形語）だけ</button></div><p class="hint">例：汽车（日本語の「汽車」ではなく「自動車」）、工作（「仕事」）</p></div></div>
+    </div>
+    <details class="pron" id="pron">
+      <summary>発音で絞り込む（声調や音で探す・発音の練習に）<span id="pn"></span></summary>
+      <p class="howto">拼音（ピンイン）の音で語を探せます。たとえば「2音節目」と「zh」を選ぶと、2つ目の音が zh で始まる語が出ます。</p>
+      <div class="frow"><span class="lab">学習段階<small>いくつでも選べます</small></span><div><div class="seg" id="stg" role="group" aria-label="発音学習の段階"></div><p class="hint" id="stgh">授業で習う順の段階です。語の中でいちばん後に習う母音で段階を決めています。いくつでも選べ、①と②を選ぶと、②までに習う母音だけで読める語が出ます。</p></div></div>
+      <div class="frow"><span class="lab">音節の数<small>いくつでも選べます</small></span><div><div class="seg" id="fn" role="group" aria-label="音節の数"></div><p class="hint">漢字の数とほぼ同じです。2と3を選ぶと、2音節と3音節の語が出ます。</p></div></div>
+      <div class="frow"><span class="lab">声調<small>音の上がり下がり</small></span><div><div class="ptone" id="ft"></div><p class="hint">1つ目・2つ目…の音節ごとに選べます。本来の声調で探します（3声が続くときなどの変わり方は入れていません）。</p></div></div>
+      <div class="frow"><span class="lab">どの音節で探すか<small>下の子音・母音</small></span><div><div class="seg" id="fpos" role="group" aria-label="子音・母音を探す音節"></div><p class="hint">「どこでも」は、語のどこかの音節に選んだ音があれば出ます。</p></div></div>
+      <div class="frow"><span class="lab">子音<small>音節の最初の音</small></span><div class="scrollx"><table class="chart" id="fi"></table><p class="hint">音を1つずつ押して選びます。左の行の名前や上の列の名前を押すと、その行・列をまとめて選べます。</p></div></div>
+      <div class="frow"><span class="lab">母音<small>子音のあとの音</small></span><div class="scrollx"><div class="quick tg" id="fq"></div><table class="chart" id="ff"></table><p class="hint">音を1つずつ押して選びます。上のボタンでまとめて選ぶこともできます。（ ）は子音のあとでのつづり（例：iou は jiu の iu）。</p></div></div>
+      <p class="note">同じ欄の中で複数選ぶと「どれか」、別の欄どうしは「かつ」で絞り込みます。声調は本来の声調で、変調（3声の連続・一・不）は反映していません。<button class="reset" id="reset">発音の条件をすべて外す</button></p>
+    </details>
+    <div class="active" id="active" aria-live="polite"></div>
+    <p class="count" id="count">読み込み中…</p>
+    <div class="prt">
+      <button class="pbtn" id="pbtn">この条件の語を印刷する</button>
+      <label><input type="checkbox" id="pen" checked>英訳も入れる</label>
+      <label><input type="checkbox" id="pblank">訳を空欄にする（単語テスト用）</label>
+    </div>
+    <p class="pmsg" id="pmsg" hidden></p>
+    </div>
+  </div>
+</header>
+
+<style>
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) auto;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.hw{font-size:30px;line-height:1.15;font-weight:700}
+.py{color:var(--mute);font-size:15px;margin-top:2px;font-family:"Noto Sans","Segoe UI",Arial,system-ui,sans-serif}
+.pyf,.cell small,.seg button small{font-family:"Noto Sans","Segoe UI",Arial,system-ui,sans-serif}
+.ss{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:baseline;margin-bottom:6px}
+.sense{display:contents}
+.sense .pl{justify-self:start;font-size:13px;line-height:1.5;color:var(--ink);border:1px solid var(--mute);border-radius:5px;padding:0 6px;white-space:nowrap;font-weight:700}
+.sense .pl small{font-weight:400;color:var(--mute);margin-left:3px}
+.sense .pl.long{white-space:normal;max-width:12em}
+.sense .tx{min-width:0}
+.sense.ens .en{grid-column:2;margin-top:-4px}
+.pos{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;max-width:100%;overflow-wrap:anywhere}
+.en{display:block;color:var(--mute);font-size:14px}
+.seal{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.badge{font-size:13px;white-space:nowrap;border:1.5px solid var(--red);color:var(--red);border-radius:6px;padding:1px 8px;font-weight:700}
+.badge.ck{border-color:var(--ink);color:var(--ink)}
+.badge.kk{border-color:var(--red);background:var(--redbg)}
+.badge.old{border-color:var(--mute);color:var(--mute);border-style:dashed}
+.dk{margin-top:8px;background:var(--redbg);border-radius:8px;padding:8px 12px;font-size:14px}
+.dk b{color:var(--red);margin-right:6px}
+.more{display:block;margin:24px auto 0;min-height:48px;padding:0 28px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);cursor:pointer;font-weight:700}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+.links{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.links a{color:var(--mute);text-underline-offset:3px}
+.links a:hover{color:var(--red)}
+.stg{font-size:12px;color:var(--mute);white-space:nowrap}
+.head{align-self:start;display:flex;flex-direction:column;gap:4px}
+.pyrow{display:flex;align-items:center;gap:8px}
+
+.say{display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
+.say:hover,.say.on{border-color:var(--red);color:var(--red)}
+.say svg{width:18px;height:18px}
+.prt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:10px;font-size:15px}
+.prt label{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.prt input{width:18px;height:18px;accent-color:var(--red)}
+.pmsg{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--red);background:var(--panel);font-size:14px}
+.pbtn{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700}
+#printout{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body>*:not(#printout){display:none!important}
+  #printout{display:block!important;color:#000;background:#fff;font-size:10pt}
+  #printout h1{font-size:14pt;margin:0 0 2mm}
+  #printout .cond{margin:0 0 3mm;font-size:9pt}
+  #printout table{width:100%;border-collapse:collapse;table-layout:fixed}
+  #printout thead{display:table-header-group}
+  #printout th,#printout td{border:0.5pt solid #888;padding:0.7mm 1.4mm;vertical-align:top;line-height:1.3;overflow-wrap:anywhere;text-align:left}
+  #printout th{background:#eee;font-size:9pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printout tr{break-inside:avoid}
+  #printout .no{text-align:right;color:#555}
+  #printout .zh{font-size:12pt;font-weight:700}
+  #printout .pp{font-size:9.5pt;font-family:"Noto Sans","Segoe UI",Arial,sans-serif}
+  #printout .ps{font-size:8.5pt;color:#333}
+  #printout .e{display:block;font-size:8.5pt;color:#444}
+  #printout .lv{font-size:8.5pt;white-space:nowrap}
+  #printout td.blank{height:8mm}
+  #printout .foot{margin-top:3mm;font-size:8pt;color:#444}
+}
+@media(max-width:640px){.item{grid-template-columns:minmax(0,1fr) auto}.item .body{grid-column:1/-1;grid-row:2}.hw{font-size:26px}}
+</style>
+<main class="band" style="padding-top:8px" id="m-list">
+  <div class="wrap">
+    <ol class="list" id="list"></ol>
+    <p class="empty" id="empty" hidden>条件に合う語がありません。検索語や絞り込みを変えてみてください。</p>
+    <button class="more" id="more" hidden>さらに表示</button>
+  </div>
+</main>
+
+
+<style>
+#p-kako{padding-top:4px}
+#p-kako h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:40px 0 10px;text-wrap:balance}
+#p-kako h3{font-size:18px;margin:26px 0 8px}
+#p-kako p,#p-kako li{max-width:70ch}
+.kpts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:18px 0 6px;padding:0;list-style:none}
+.kpts li{background:var(--panel);border-left:4px solid var(--red);border-radius:8px;padding:14px 16px}
+.kpts b{display:block;font-size:26px;color:var(--red);line-height:1.1;margin-bottom:4px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:10px 0 8px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.cov{display:grid;grid-template-columns:4.5em minmax(0,1fr) 4.5em;gap:8px 10px;align-items:center}
+.cov .lv{font-weight:700;text-align:right}
+.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--line)}
+.bar span{display:block;height:100%;font-size:12px;line-height:30px;color:#fff;padding-left:4px;white-space:nowrap;overflow:hidden}
+.cov .sum{font-weight:700;white-space:nowrap}
+@media(max-width:600px){.bar span.sm{font-size:0}}
+.src{font-size:13px;color:var(--mute);margin-top:8px}
+.words{display:grid;gap:12px}
+.wrow{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 12px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:12px}
+.wrow>b{padding-top:8px}
+.wchips{display:flex;flex-wrap:wrap;gap:6px}
+.wchip{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-family:"Noto Sans SC","Noto Sans JP",sans-serif;font-size:16px}
+.wchip small{font-family:"Noto Sans JP",sans-serif;color:var(--mute);font-size:12px;margin-left:4px}
+.wchip:hover{border-color:var(--red)}
+span.wchip{cursor:default;display:inline-flex;align-items:center}
+.scroll{overflow-x:auto}
+.gt{border-collapse:collapse;font-size:13px;min-width:620px;width:100%}
+.gt th,.gt td{padding:4px 6px;text-align:center;border-bottom:1px solid var(--bg)}
+.gt th:first-child,.gt td:first-child{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--bg)}
+.gt thead th{font-size:13px;vertical-align:bottom}
+.gt thead small{display:block;font-weight:400;color:var(--mute)}
+.gt td.c{font-variant-numeric:tabular-nums;min-width:56px}
+.gt td.first{outline:2px solid var(--ink);outline-offset:-2px}
+.nf{border-collapse:collapse;font-size:15px;width:100%;max-width:640px}
+.nf th,.nf td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.nf th:first-child,.nf td:first-child{text-align:left}
+.tips{padding-left:1.4em}
+.tips li{margin-bottom:12px}
+.tips b{display:block}
+.caveat{background:var(--panel);border-radius:10px;padding:14px 18px;font-size:14px;color:var(--mute)}
+.caveat ul{margin:6px 0 0;padding-left:1.2em}
+</style>
+<section class="band" id="p-kako" role="tabpanel" aria-labelledby="t-kako" hidden>
+  <div class="wrap">
+    <p style="font-size:18px;margin-top:0">中国語検定試験（中検）の過去問 201回分（準4級〜1級・第58〜119回）の中国語の部分を、この一覧の語彙表と照合して集計しました。載せているのは語と文法項目の出現回数・割合の統計だけで、試験問題の文章は載せていません。</p>
+    <ul class="kpts">
+      <li><b>約8割</b>4級・3級の試験の文章の約8割は、準4級・4級の語でできています（4級 84.8%、3級 80.4%、2級 70.3%）。</li>
+      <li><b>3級から</b>把字句・受身・可能補語・接続の文型は、3級で出始め（65〜70%の回）、2級ではほぼ毎回出ます。</li>
+      <li><b>ほぼ同じ</b>第103回の新形式導入の前後で、語彙の難しさはほとんど変わっていません（3級 15.4% → 14.8%）。</li>
+    </ul>
+
+    <h2>試験の文章は、どの級の語でできているか</h2>
+    <p>どの級の試験も、文章の大部分は準4級・4級の語です。級が上がるにつれて準4級の語の割合が下がり、上の級の語が増えます。準1級・1級の試験でも、準1級・1級の語は合わせて6%ほどで、それより下の級の語が9割近くを占めます。</p>
+    <div class="leg" id="covleg"></div>
+    <div class="cov" id="cov"></div>
+    <p class="src">文章（問題冊子とリスニング原稿）の延べ語数に占める割合。語の級は、この一覧の中検級（準4〜1級。同じ字で級が二つ以上ある語は下の級で数えています）。準1級・1級の語は、その級の過去問の3%以上かつ2回以上に初めて出た語です。</p>
+
+    <h2>各級でくり返し出る、その級の語</h2>
+    <p>語彙表でその級に当たる語のうち、出題された回の多い語です（4級44回・3級40回・2級39回・準1級35回・1級12回分のうち、カッコ内が出た回の数。同じ字でもっと下の級の語でもある語は除いています）。語をクリックすると、語彙一覧のタブでその語を表示します（一覧に載っていない語はクリックできません）。</p>
+    <div class="words" id="freq"></div>
+    <p>4級は「因为・所以・但是・如果」などの接続詞、3級は「不管・即使・尽管・无论」などの譲歩・条件の言い方、2級は「将・处・某・与其・甚至」などの書き言葉、準1級は「之所以・为此・并非・用于」などの書き言葉のつなぎと「观念・欲望」などの抽象的な語、1級は「寥寥无几・古今中外」などの成語や「达成・征服・庞大」などの硬い語が目立ちます。1級は12回分しかないので、回の数は少なめです。</p>
+
+    <h2>文法項目は、どの級から出るか</h2>
+    <p>各文法項目が出題された回の割合（%）です。色が濃いほどよく出ます。太い枠は、初めて30%以上の回に出た級です。補語・経験の「过」・比較は4級からほぼ毎回、把字句・受身・可能補語は3級から、「甚至・随着・之所以・使/令」などの書き言葉は2級以上で増えます。</p>
+    <div class="scroll"><table class="gt" id="gt"></table></div>
+    <p class="src">文字の並びで数えた近似値です（構文を解析していません）。「了・就・才・会・能」など、ほぼ毎回出る項目は省いています。</p>
+
+    <h2>新形式（第103回〜）の前後で変わったか</h2>
+    <p>文章に占める「HSK4級以上の語と語彙表にない語」の割合を、新形式の前後で比べました。差は回ごとの幅の中に収まっていて、新形式かどうかより、回ごとの題材による差のほうが大きいと言えます。</p>
+    <div class="scroll"><table class="nf">
+      <thead><tr><th>試験</th><th>第89〜102回</th><th>第103〜119回（新形式）</th><th>回ごとの幅（新形式）</th></tr></thead>
+      <tbody>
+        <tr><td>4級</td><td>10.4%</td><td>11.7%</td><td>7.7〜16.1%</td></tr>
+        <tr><td>3級</td><td>15.4%</td><td>14.8%</td><td>12.8〜18.1%</td></tr>
+        <tr><td>2級</td><td>27.4%</td><td>26.0%</td><td>20.1〜31.8%</td></tr>
+        <tr><td>準1級</td><td>42.3%</td><td>44.3%</td><td>37.0〜51.3%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">それぞれ14回分・17回分の平均。第58〜77回は文字認識（OCR）で読み取ったため誤りを含み、比べていません。</p>
+
+    <h2>学習のヒント</h2>
+    <ol class="tips">
+      <li><b>3級をめざすなら、把字句・受身・可能補語・接続の文型を最初に固める。</b>4級では1〜3割の回にしか出ないのに、3級では65〜70%の回に出ます。4級から3級へ進むときの山場です。</li>
+      <li><b>4級・3級の語彙は、準4級・4級の語を土台にする。</b>文章の8割はこの2つの級の語です。新しい語を増やすより、準4級・4級の語を「読んで聞いてすぐ分かる」ようにするほうが得点につながります。</li>
+      <li><b>2級をめざすなら、書き言葉の1字の語（与・而・于・因・将・其・便）と「甚至・随着・由于」を整理する。</b>3級までの話し言葉の接続詞（因为…所以）が、書き言葉に置き換わります。「因为…所以」は3級で70%の回に出ますが、2級では31%に下がります。</li>
+    </ol>
+
+    <h2>数字を読むときの注意</h2>
+    <div class="caveat">
+      <ul>
+        <li>文法項目は文字の並びで数えた近似値です。たとえば「是…的」は強調の構文以外の文も数えます。級どうしの比較には使えますが、1件ずつの正確な数ではありません。</li>
+        <li>選択肢の文も数えるため、1回の試験で同じ語が何度も数えられます。そのため「出た回の数」も示しています。</li>
+        <li>中検級は、この一覧と同じく上野振宇が複数の対策書からまとめた級で、日本中国語検定協会の公式の語彙表ではありません。</li>
+        <li>準4級は問題の多くがピンイン表記のため、漢字の文章が少なく、割合が低く出ます。</li>
+      </ul>
+      <p style="margin:10px 0 0">資料：日本中国語検定協会 中国語検定試験 第58〜119回の試験問題・リスニング原稿（準4級〜1級）。集計：上野振宇（Claudeと共同）。試験問題そのものは、<a href="https://www.chuken.gr.jp/tcp/test" target="_blank" rel="noopener">協会のサイト</a>で公開されている回をご覧ください。</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--panel);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer h2{font-size:17px;color:var(--ink);margin:0 0 8px}
+footer p{margin:0 0 10px;max-width:78ch}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <h2>出典と利用について</h2>
+    <p>HSKの級・序号：中外语言交流合作中心《HSK考试大纲》（2025年版、《国际中文教育中文水平等级标准》に基づく）による。HSKの試験については、<a href="https://www.hskj.jp/about/" target="_blank" rel="noopener">HSK日本実施委員会のサイト</a>をご覧ください。</p>
+    <p>中検の級：上野振宇調べ（中国語検定試験の複数の対策書と過去問の出題回数をもとにまとめたもの。準1級・1級は、その級の過去問の3%以上かつ2回以上に初めて出た語です。日本中国語検定協会の公式の語彙表ではありません）。</p>
+    <p>過去問の★：中国語検定試験の過去問（第58〜119回、準4級は第86〜88回も含む）で、その語が出た回の割合です。★★★★＝50%以上、★★★＝20%以上、★★＝5%以上、★＝5%未満で1回以上。中検級がある語はその級の過去問で、ない語はいちばん多く出た級の過去問で数えています。試験問題の文章は載せていません。資料：日本中国語検定協会 中国語検定試験 第58〜119回の試験問題・リスニング原稿（準4級〜1級）。集計：上野振宇（Claudeと共同）。試験問題そのものは、<a href="https://www.chuken.gr.jp/tcp/test" target="_blank" rel="noopener">協会のサイト</a>で公開されている回をご覧ください。</p>
+    <p>「HSK3.0 ○級」「HSK2.0」の印：2025年版にも中検の級にもない語で、《国际中文教育中文水平等级标准》（2021年、HSK3.0）またはHSK2.0の語彙表にあった語です。HSKの級で「なし」を選ぶと出ます。</p>
+    <p>日本語訳・英訳・日中同形語の注記：上野振宇がClaudeと共同で作成した独自の訳語です（辞書の語釈は使っていません）。意味は品詞ごとに行を分け、「品詞：意味」の形で示しています。品詞の札の「HSK4級」などは、その用法がHSKのその級で加わることを示します。品詞の「離合」は間に語が入る動詞、「補語」は動詞＋補語の形の語です。</p>
+    <p>子音・母音で絞り込む：子音は発音する場所（くちびる＝唇音 など）と息の出し方（無気音・有気音）の表、母音は「i・u・ü が付かない／i・u・ü で始まる」（開口呼・斉歯呼・合口呼・撮口呼）の表から、1つずつでもまとめてでも選べます。「どの音節で」を選ぶと、その音節の子音・母音だけで探します。-i は2種類あり、zhi・chi・shi・ri の i と zi・ci・si の i は別々に選べます（どちらも i とは違う音です）。</p>
+    <p>発音学習の段階：指導書の順に、①基本母音 ②3つの「i」・儿化 ③二重母音 ④三重母音 ⑤鼻母音 としています。段階はいくつでも選べ、①〜③を選ぶと、③までに学ぶ母音だけでできた語が出ます。音節の数もいくつでも選べます（5音節以上の句は漢字の数で数えています）。声調は本来の声調で示し、変調は反映していません。</p>
+    <p>発音の音声：お使いの端末の中国語の読み上げ機能（機械音声）を使います。端末に中国語の音声がないと鳴りません。多音字（行・长など）は、拼音と違う読みで読まれることがあります。拼音の表記を正としてください。</p>
+    <p>印刷（GitHub のページで使えます）：「この条件の語を印刷する」を押すと、選んでいる級・発音などの条件に合う語を表にして印刷します（ブラウザーの印刷画面でPDFにも保存できます）。「訳を空欄にする」を選ぶと、単語テストに使えます。</p>
+    <p>辞書へのリンク：コトバンク（小学館『中日辞典』）・Weblio（白水社『中国語辞典』）の、その語の項目へ移動します。辞書に項目がない語にはリンクを付けていません。各サイトの内容はそれぞれのサイトのものです。</p>
+    <p>利用条件：学校教育・ご自身の学習には自由にお使いください。商用で利用する場合は、上野振宇へご一報ください。</p>
+    <p>公開している場所：<a href="https://shinu-easy.github.io/hsk-chuken-vocab/" target="_blank" rel="noopener">GitHub Pages（印刷はこちらから）</a>／<a href="https://claude.ai/artifact/39FmnB6zspmKkwmB8U9ieR" target="_blank" rel="noopener">claude.ai</a>。どちらも同じ内容です。</p>
+    <p>© 上野振宇（Shin'u UENO）　2026年12月12日更新</p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HL = [['all','すべて'],['1','1級'],['2','2級'],['3','3級'],['4','4級'],['5','5級'],['6','6級'],['7','7-9級'],['0','なし']];
+const CL = [['all','すべて'],['準4','準4級'],['4','4級'],['3','3級'],['2','2級'],['準1','準1級'],['1','1級'],['none','なし']];
+const KL = [['all','すべて'],['5','★★★★'],['4','★★★'],['3','★★'],['2','★'],['1','出題なし']];
+const st = {exact:false, q:'', h:'all', c:'all', k:'all', d:false, pos:new Set(), sort:'hsk', shown:100, stg:new Set(), n:new Set(), t:['','','',''], at:'any', ini:new Set(), fin:new Set()};
+// 子音の表（行＝発音する場所、列＝無気音・有気音・そのほか）
+const IR = [['唇音',['b'],['p'],['m','f'],'くちびる'],['舌尖音',['d'],['t'],['n','l'],'舌の先と歯ぐき'],['舌根音',['g'],['k'],['h'],'舌の奥'],['舌面音',['j'],['q'],['x'],'舌の前の面'],['そり舌音',['zh'],['ch'],['sh','r'],'舌をそらす'],['舌歯音',['z'],['c'],['s'],'舌の先と前歯']];
+const IC = [['息を出さない','無気音'],['息を強く出す','有気音'],['そのほか','鼻音・摩擦音など']];
+const IEX = {b:'bo',p:'po',m:'mo',f:'fo',d:'de',t:'te',n:'ne',l:'le',g:'ge',k:'ke',h:'he',j:'ji',q:'qi',x:'xi',zh:'zhi',ch:'chi',sh:'shi',r:'ri',z:'zi',c:'ci',s:'si'};
+// 母音の表（行＝開口呼・斉歯呼・合口呼・撮口呼、列＝韻母の形）
+const FR = [['開口呼',['','a','o','e','ai','ei','ao','ou','an','en','ang','eng','ong']],['斉歯呼（i-）',['i','ia','','ie','','','iao','iou','ian','in','iang','ing','iong']],['合口呼（u-）',['u','ua','uo','','uai','uei','','','uan','uen','uang','ueng','']],['撮口呼（ü-）',['ü','','','üe','','','','','üan','ün','','','']]];
+const FRL = {'開口呼':'i・u・ü が付かない','斉歯呼（i-）':'i で始まる','合口呼（u-）':'u で始まる','撮口呼（ü-）':'ü で始まる'};
+const FLAB = {'ʅ':['-i','zhi chi shi ri'],'ɿ':['-i','zi ci si'],'er':['er','（儿・二など）'],'iou':['iou','(-iu)'],'uei':['uei','(-ui)'],'uen':['uen','(-un)'],'ü':['ü','(ju qu xu)'],'üe':['üe','(jue など)'],'üan':['üan','(juan など)'],'ün':['ün','(jun など)'],'ong':['ong','']};
+const FG = {'基本の母音':['a','o','e','i','u','ü','er'],'3つの i':['i','ʅ','ɿ'],'二重母音':['ai','ei','ao','ou','ia','ie','ua','uo','üe'],'三重母音':['iao','iou','uai','uei'],'-n で終わる（前鼻音）':['an','en','ian','in','uan','uen','üan','ün'],'-ng で終わる（奥鼻音）':['ang','eng','ong','iang','ing','iong','uang','ueng']};
+const STG = ['','①','②','③','④','⑤'];
+const PG = {'名詞':['名'],'動詞':['動'],'形容詞':['形'],'副詞':['副'],'代詞':['代'],'数詞・量詞':['数','量','数量'],'介詞':['介'],'接続詞':['接','連'],'助詞':['助'],'感嘆詞・擬声語':['感','擬声'],'接頭・接尾':['頭','尾'],'離合詞':['離合'],'動詞＋補語':['補語'],'成語・慣用語':['慣用'],'句':['句']};
+const posTok = s => s.match(/擬声|数量|慣用|離合|補語|[名動形副代数量介接連助感頭尾句]/g) || [];
+const DICT = [['コトバンク','https://kotobank.jp/zhjaword/'],['Weblio','https://cjjc.weblio.jp/content/']];
+let W = [];
+const CANSAY = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let ZHV = null;
+function pickVoice(){
+  if (!CANSAY) return;
+  const vs = speechSynthesis.getVoices();
+  ZHV = vs.find(v => /^zh[-_]CN/i.test(v.lang)) || vs.find(v => /^cmn/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|yue/i.test(v.lang)) || null;
+}
+if (CANSAY){ pickVoice(); speechSynthesis.addEventListener?.('voiceschanged', pickVoice); }
+function say(text, btn){
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = 0.6; if (ZHV) u.voice = ZHV;
+  document.querySelectorAll('.say.on').forEach(b => b.classList.remove('on'));
+  if (btn){ btn.classList.add('on'); u.onend = u.onerror = () => btn.classList.remove('on'); }
+  speechSynthesis.speak(u);
+}
+const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ü/g,'v').toLowerCase();
+function match(w){
+  if (st.h !== 'all'){ const h = w.h || 0; if (String(h) !== st.h) return false; }
+  if (st.c !== 'all'){ if (st.c === 'none' ? !!w.c : w.c !== st.c) return false; }
+  if (st.k !== 'all'){ if (!w.f || String(w.f[0]) !== st.k) return false; }
+  if (st.d && !w.d) return false;
+  if (st.pos.size && ![...st.pos].some(g => PG[g].some(x => w.pt.includes(x)))) return false;
+  if (st.stg.size && !st.stg.has(String(w.st))) return false;
+  if (st.n.size && !st.n.has(String(Math.min(w.ns || w.tn.length, 5)))) return false;
+  for (let i = 0; i < 4; i++) if (st.t[i] && w.tn[i] !== +st.t[i]) return false;
+  const at = st.at === 'any' ? null : +st.at;
+  const has = (set, arr) => !set.size || (at === null ? arr.some(x => set.has(x)) : set.has(arr[at]));
+  if (!has(st.ini, w.ini) || !has(st.fin, w.fin)) return false;
+  if (!st.q) return true;
+  if (st.exact) return w.w.split('|').includes(st.q);
+  const q = st.q.toLowerCase(), qs = strip(st.q).replace(/\s+/g,'');
+  return w.w.includes(st.q) || (qs && w.k.includes(qs)) || w.t.includes(q);
+}
+// 品詞ごとに改行して「品詞：意味」の形にする（訳語の「；（名）…」などの印で分ける）
+const POSJ = '名|動|形|副|量|連|介|尾|代|数|頭|助|感|擬声|数量|接頭|接尾';
+const reJ = new RegExp(`^(\\S*?\\d)?（((?:${POSJ})(?:・(?:${POSJ}))*)(?:、([^）]+))?）\\s*`);
+const ENP = {'n.':'名','v.':'動','adj.':'形','adv.':'副','measure':'量','m.':'量','prep.':'介','conj.':'連','suffix':'尾','prefix':'頭','particle':'助','part.':'助','num.':'数','pron.':'代','interj.':'感'};
+const reE = /^\((n\.|v\.|adj\.|adv\.|measure|m\.|prep\.|conj\.|suffix|prefix|particle|part\.|num\.|pron\.|interj\.)(?:,\s*([^)]*))?\)\s*/;
+function splitTop(s, sep){ const out = []; let d = 0, cur = '';
+  for (let i = 0; i < s.length; i++){ const c = s[i];
+    if ('（('.includes(c)) d++; else if ('）)'.includes(c)) d = Math.max(0, d - 1);
+    if (d === 0 && s.startsWith(sep, i)) { out.push(cur); cur = ''; i += sep.length - 1; } else cur += c; }
+  out.push(cur); return out.map(x => x.trim()).filter(Boolean); }
+function groups(text, sep, re, lab){ const G = [];
+  for (const seg of splitTop(text, sep)){ const m = seg.match(re);
+    if (m) G.push({lab: lab(m), sub: m[1] && sep === '；' ? m[1] : '', t: [seg.slice(m[0].length)]});
+    else if (sep === '; ' && G.length && /^\(measure (?:word )?for /.test(seg)) G.push({lab: '量', sub: '', t: [seg]});
+    else if (!G.length) G.push({lab: null, sub: '', t: [seg]}); else G.at(-1).t.push(seg); }
+  return G; }
+function senseRows(p, j, e){
+  const GJ = groups(j, '；', reJ, m => m[2] + (m[3] ? '|' + m[3] : '')), GE = groups(e, '; ', reE, m => ENP[m[1]]);
+  if (GJ.length < 2) {
+    // 品詞が「名／動」のように並び、訳語も「；」で同じ数に分かれる語は、品詞ごとに行を分ける
+    const P = splitTop(p, '／'), J = splitTop(j, '；'), E = splitTop(e, '; ');
+    if (P.length > 1 && J.length === P.length) {
+      const okE = E.length === P.length;
+      const R = P.map((x, i) => { let lab = x, lv = '', sub = '', ja = J[i], en = okE ? E[i] : '';
+        const m = x.match(/^（(.+?)・(\d級|7-9級)）$/); if (m) { lab = m[1]; lv = m[2]; }
+        const k = ja.match(/^(\S+?\d)：/); if (k) { sub = k[1]; ja = ja.slice(k[0].length); en = en.replace(/^\(\S+?\d\)\s*/, ''); }
+        ja = ja.replace(new RegExp(`^（${lab.replace(/（.*$/, '')}）`), '');
+        en = en.replace(/^\((?:suffix|prefix)\)\s*/, '');
+        return {lab, rd: '', sub, lv, ja, en}; });
+      if (!okE) R.push({en: e, only: true});
+      return R;
+    }
+    return [{lab: p, ja: j, en: e}];
+  }
+  const N = {}; for (const m of p.matchAll(/（([^）]*?)・(\d級|7-9級)）/g)) for (const t of m[1].split('・')) N[t] ??= m[2];
+  let head = p.replace(/^\S+\d\s+/, '').split(/[／；]/)[0].trim(), hsub = '';
+  const hm = head.match(/^(.+?)（(\S+\d)）$/); if (hm) { head = hm[1]; hsub = hm[2]; }
+  if (GJ[0].lab === null) { GJ[0].lab = head; GJ[0].sub = hsub; }
+  const ok = GE.length === GJ.length;
+  const R = GJ.map((g, i) => ({lab: g.lab.split('|')[0], rd: g.lab.split('|')[1] || '', sub: g.sub, lv: i ? (N[g.lab.split(/[・、]/)[0]] || '') : '', ja: g.t.join('；'), en: ok ? GE[i].t.join('; ') : ''}));
+  if (!ok) R.push({en: e, only: true});
+  return R;
+}
+const senseHTML = r => r.only ? `<p class="sense ens"><span class="en">${esc(r.en)}</span></p>`
+  : `<p class="sense"><span class="pl${r.lab.length > 6 ? ' long' : ''}">${r.sub ? esc(r.sub) + ' ' : ''}${esc(r.lab)}${r.rd ? `<small>${esc(r.rd)}</small>` : ''}${r.lv ? `<small>HSK${esc(r.lv)}</small>` : ''}</span><span class="tx">${esc(r.ja)}${r.en ? `<span class="en">${esc(r.en)}</span>` : ''}</span></p>`;
+function item(w){
+  const senses = `<div class="ss">${w.s.flatMap(([p,j,e]) => senseRows(p, j, e)).map(senseHTML).join('')}</div>`;
+  const dk = w.d ? `<div class="dk"><b>同形・${esc(w.d[0])}</b>${esc(w.d[1])}</div>` : '';
+  const hb = w.h ? `<span class="badge" title="HSK2025 序号${esc(w.n)}">HSK ${w.h === 7 ? '7-9' : w.h}級</span>` : '';
+  const cb = w.c ? `<span class="badge ck">中検 ${esc(w.c)}級</span>` : '';
+  const kb = (w.f && w.f[0] >= 2) ? `<span class="badge kk" title="中検${esc(w.f[2]||'')}の過去問（第58〜119回）で出た回の割合 ${(w.f[1]*100).toFixed(1)}%">過去問${'★'.repeat(w.f[0]-1)}</span>` : '';
+  const ob = (!w.h && !w.c && w.o) ? `<span class="badge old" title="HSK2025年版にも中検の級にもない語（旧版のHSKの級）">HSK${esc(w.o)}</span>` : '';
+  const head = w.w.split('|')[0];
+  const links = (w.L || []).some(Boolean) ? `<div class="links">${DICT.map(([t,u], j) => w.L[j] ? `<a href="${u}${encodeURIComponent(w.L[j])}" target="_blank" rel="noopener">${t}</a>` : '').join('')}</div>` : '';
+  const sb = w.st ? `<span class="stg" title="発音学習の段階">発音${STG[w.st]}・${esc(w.tn.map(t => t === 5 ? '軽' : t).join('-'))}声</span>` : '';
+  return `<li class="item"><div class="head"><span class="hw zh">${esc(w.w)}</span><div class="pyrow">${CANSAY ? `<button class="say" data-say="${esc(head)}" aria-label="${esc(head)}の発音を聞く" title="発音を聞く（機械音声）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>` : ''}<span class="py" style="margin:0">${esc(w.p)}</span></div></div><div class="body">${senses}${dk}${links}</div><div class="seal">${hb}${cb}${ob}${kb}${sb}</div></li>`;
+}
+function current(){
+  const R = W.filter(match);
+  if (st.sort === 'py') R.sort((a,b) => a.k.localeCompare(b.k) || a.w.localeCompare(b.w,'zh'));
+  return R;
+}
+function condText(){
+  const lab = (L, v) => (L.find(x => x[0] === v) || [, v])[1];
+  const c = [];
+  if (st.h !== 'all') c.push('HSK ' + lab(HL, st.h));
+  if (st.c !== 'all') c.push('中検 ' + lab(CL, st.c));
+  if (st.k !== 'all') c.push('過去問 ' + lab(KL, st.k));
+  if (st.d) c.push('同形語だけ');
+  if (st.pos.size) c.push('品詞 ' + [...st.pos].join('・'));
+  if (st.q) c.push(`検索「${st.q}」`);
+  if (st.stg.size) c.push('発音の段階 ' + [...st.stg].sort().map(x => STGL[+x]).join('・'));
+  if (st.n.size) c.push([...st.n].sort().map(nLab).join('・'));
+  st.t.forEach((t, i) => { if (t) c.push(`${i+1}音節目 ${t === '5' ? '軽声' : t + '声'}`); });
+  const where = st.at === 'any' ? '' : `（${+st.at+1}音節目）`;
+  if (st.ini.size) c.push('子音' + where + ' ' + [...st.ini].map(x => x === '-' ? '子音なし' : x).join('・'));
+  if (st.fin.size) c.push('母音' + where + ' ' + [...st.fin].map(x => x === 'ʅ' ? '-i（zhi chi shi ri）' : x === 'ɿ' ? '-i（zi ci si）' : x).join('・'));
+  c.push(st.sort === 'py' ? '拼音の順' : 'HSKの順');
+  return c.join('／');
+}
+function buildPrint(){
+  const R = current(), en = $('pen').checked, blank = $('pblank').checked;
+  const lv = w => [w.h ? 'HSK' + (w.h === 7 ? '7-9' : w.h) : (w.o ? 'HSK' + w.o : ''), w.c ? '中検' + w.c : ''].filter(Boolean).join('<br>');
+  const rows = R.map((w, i) => {
+    const pos = w.s.map(x => esc(x[0])).join('<br>');
+    const tr = blank ? '' : w.s.map(([p,j,e]) => esc(j) + (en ? `<span class="e">${esc(e)}</span>` : '')).join('<br>');
+    return `<tr><td class="no">${i+1}</td><td class="zh">${esc(w.w.replace(/\|/g,'・'))}</td><td class="pp">${esc(w.p.replace(/\|/g,'・'))}</td><td class="ps">${pos}</td><td${blank ? ' class="blank"' : ''}>${tr}</td><td class="lv">${lv(w)}</td></tr>`;
+  }).join('');
+  const d = new Date();
+  $('printout').innerHTML = `<h1>HSK・中検 語彙一覧</h1><p class="cond">条件：${esc(condText())}　${R.length.toLocaleString()}語　（${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 印刷）</p>`
+    + `<table><colgroup><col style="width:10mm"><col style="width:24mm"><col style="width:28mm"><col style="width:17mm"><col><col style="width:16mm"></colgroup><thead><tr><th>No.</th><th>中国語</th><th>拼音</th><th>品詞</th><th>${blank ? '意味（書きこみ）' : '日本語訳' + (en ? '・英訳' : '')}</th><th>級</th></tr></thead><tbody>${rows}</tbody></table>`
+    + `<p class="foot">© 上野振宇（Shin'u UENO）　訳語は上野振宇がClaudeと共同で作成した独自のもの。HSKの級：《HSK考试大纲》2025年版。中検の級：上野振宇調べ（公式の語彙表ではありません）。</p>`;
+  return R.length;
+}
+function render(){
+  const R = current();
+  $('count').innerHTML = `<strong>${R.length.toLocaleString()}</strong> 語　（全 ${W.length.toLocaleString()} 語）`;
+  $('list').innerHTML = R.slice(0, st.shown).map(item).join('');
+  $('empty').hidden = R.length > 0;
+  $('more').hidden = R.length <= st.shown;
+  $('more').textContent = `さらに表示（残り ${(R.length - st.shown).toLocaleString()} 語）`;
+}
+const STGL = ['指定なし','①基本の母音','②3つの i・儿化','③二重母音','④三重母音','⑤鼻母音'];
+const nLab = x => x === '5' ? '5音節以上' : x + '音節';
+// 複数選択（いくつでも。値が空のボタン＝「指定なし／すべて」で全部外す）
+function multi(box, list, key){
+  box.innerHTML = list.map(([v,t]) => `<button data-v="${v}" aria-pressed="false">${t}</button>`).join('');
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; const v = b.dataset.v;
+    if (!v) st[key].clear(); else st[key].has(v) ? st[key].delete(v) : st[key].add(v); sync(); again(); });
+  (segs[key] ??= []).push(() => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v ? st[key].has(x.dataset.v) : !st[key].size)));
+}
+const segs = {};
+function seg(box, list, key, idx){
+  const get = () => idx === undefined ? st[key] : st[key][idx];
+  box.innerHTML = list.map(([v,t]) => `<button data-v="${v}" aria-pressed="${get()===v}">${t}</button>`).join('');
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+    if (idx === undefined) st[key] = b.dataset.v; else st[key][idx] = b.dataset.v; sync(); again(); });
+  (segs[key] ??= []).push(() => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === get())));
+}
+seg($('fh'), HL, 'h'); seg($('fc'), CL, 'c'); seg($('fk'), KL, 'k');
+multi($('stg'), STGL.map((t,i) => [i ? String(i) : '', t]), 'stg');
+multi($('fn'), [['','すべて'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5以上']], 'n');
+seg($('fpos'), [['any','どこでも'],['0','1音節目'],['1','2音節目'],['2','3音節目'],['3','4音節目']], 'at');
+const TO = [['','指定なし'],['1','1声<small>ā</small>'],['2','2声<small>á</small>'],['3','3声<small>ǎ</small>'],['4','4声<small>à</small>'],['5','軽声<small>a</small>']];
+[0,1,2,3].forEach(i => { $('ft').insertAdjacentHTML('beforeend', `<small>${i+1}つ目の音節</small><div class="seg" role="group" aria-label="${i+1}音節目の声調"></div>`);
+  seg($('ft').lastElementChild, TO, 't', i); });
+function sync(){ Object.values(segs).flat().forEach(f => f()); paint(); }
+// 品詞（複数）
+$('fp').innerHTML = Object.keys(PG).map(g => `<button data-v="${g}" aria-pressed="false">${g}</button>`).join('');
+$('fp').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; const v = b.dataset.v;
+  st.pos.has(v) ? st.pos.delete(v) : st.pos.add(v); paint(); again(); });
+// 子音の表
+const cellI = x => `<button class="cell" data-i="${x}" aria-pressed="false" aria-label="${x}（${IEX[x]}）">${x}<small>${IEX[x]}</small></button>`;
+$('fi').innerHTML = `<thead><tr><th></th>${IC.map(([c,t],j) => `<th scope="col"><button data-col="${j}">${c}<small>${t}</small></button></th>`).join('')}</tr></thead><tbody>`
+  + IR.map(([g,a,b,c,e]) => `<tr><th scope="row"><button data-row="${g}">${e}<small>${g}</small></button></th>${[a,b,c].map(xs => `<td><div style="display:flex;gap:3px">${xs.map(cellI).join('')}</div></td>`).join('')}</tr>`).join('')
+  + `<tr><th scope="row" class="rl">子音がない<span class="rl2">a・o・e・y・w で始まる</span></th><td colspan="3"><button class="cell" data-i="-" aria-pressed="false" style="min-width:9em">なし<small>例：a、ai、yi、wo</small></button></td></tr></tbody>`;
+function toggleAll(set, xs){ const all = xs.every(x => set.has(x)); xs.forEach(x => all ? set.delete(x) : set.add(x)); }
+$('fi').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+  if (b.dataset.i) { const v = b.dataset.i; st.ini.has(v) ? st.ini.delete(v) : st.ini.add(v); }
+  else if (b.dataset.row) toggleAll(st.ini, IR.find(r => r[0] === b.dataset.row).slice(1).flat());
+  else if (b.dataset.col) toggleAll(st.ini, IR.flatMap(r => r[1 + +b.dataset.col]));
+  paint(); again(); });
+// 母音の表
+const cellF = x => { if (!x) return '<td></td>'; const [t,sub] = FLAB[x] || [x,'']; return `<td><button class="cell" data-f="${x}" aria-pressed="false">${t}${sub ? `<small>${sub}</small>` : ''}</button></td>`; };
+$('ff').innerHTML = `<tbody>${FR.map(([g,xs]) => `<tr><th scope="row"><button data-frow="${g}">${FRL[g]}<small>${g.replace(/（.*）/,'')}</small></button></th>${xs.map(cellF).join('')}</tr>`).join('')}<tr><th scope="row" class="rl">特別な母音<span class="rl2">そり舌・3つの i</span></th><td colspan="13"><div style="display:flex;gap:3px">${['ʅ','ɿ','er'].map(x => cellF(x).slice(4,-5)).join('')}</div></td></tr></tbody>`;
+const fvals = x => [x];
+$('fq').innerHTML = Object.keys(FG).map(g => `<button data-g="${g}" aria-pressed="false" title="${FG[g].map(x => x==='ʅ' ? '-i(zhi)' : x==='ɿ' ? '-i(zi)' : x).join(' ')}">${g}</button>`).join('');
+$('ff').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+  if (b.dataset.f) { const xs = fvals(b.dataset.f); toggleAll(st.fin, xs); }
+  else if (b.dataset.frow) toggleAll(st.fin, FR.find(r => r[0] === b.dataset.frow)[1].filter(Boolean).flatMap(fvals));
+  paint(); again(); });
+$('fq').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; toggleAll(st.fin, FG[b.dataset.g]); paint(); again(); });
+function paint(){
+  $('fp').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', st.pos.has(b.dataset.v)));
+  $('fd').setAttribute('aria-pressed', st.d);
+  $('fi').querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', st.ini.has(b.dataset.i)));
+  $('ff').querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', fvals(b.dataset.f).every(x => st.fin.has(x))));
+  $('fq').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', FG[b.dataset.g].every(x => st.fin.has(x))));
+}
+// 選んでいる条件（×で外す）
+function activeList(){
+  const lab = (L, v) => (L.find(x => x[0] === v) || [, v])[1], A = [];
+  if (st.q) A.push([`検索「${st.q}」`, () => { st.q = ''; st.exact = false; $('q').value = ''; }]);
+  if (st.h !== 'all') A.push(['HSK ' + lab(HL, st.h), () => st.h = 'all']);
+  if (st.c !== 'all') A.push(['中検 ' + lab(CL, st.c), () => st.c = 'all']);
+  if (st.k !== 'all') A.push(['過去問 ' + lab(KL, st.k), () => st.k = 'all']);
+  st.pos.forEach(g => A.push([g, () => st.pos.delete(g)]));
+  if (st.d) A.push(['同形語だけ', () => st.d = false]);
+  [...st.stg].sort().forEach(x => A.push([STGL[+x], () => st.stg.delete(x)]));
+  [...st.n].sort().forEach(x => A.push([nLab(x), () => st.n.delete(x)]));
+  st.t.forEach((t, i) => { if (t) A.push([`${i+1}音節目 ${t === '5' ? '軽声' : t + '声'}`, () => st.t[i] = '']); });
+  const where = st.at === 'any' ? '' : `（${+st.at+1}音節目）`;
+  if (st.ini.size) A.push(['子音' + where + ' ' + [...st.ini].map(x => x === '-' ? 'なし' : x).join(' '), () => st.ini.clear()]);
+  if (st.fin.size) A.push(['母音' + where + ' ' + [...st.fin].map(x => x === 'ʅ' ? '-i（zhi などの i）' : x === 'ɿ' ? '-i（zi などの i）' : x).join(' '), () => st.fin.clear()]);
+  if (st.at !== 'any' && !st.ini.size && !st.fin.size) A.push([`${+st.at+1}音節目で探す`, () => st.at = 'any']);
+  return A;
+}
+let ACT = [];
+function showActive(){
+  ACT = activeList();
+  $('active').innerHTML = ACT.length ? ACT.map(([t], i) => `<button class="ac" data-a="${i}" aria-label="${esc(t)} の条件を外す">${esc(t)}</button>`).join('') + '<button class="clr" id="clrall">すべて外す</button>' : '';
+}
+$('active').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+  if (b.id === 'clrall') { ACT.forEach(([, f]) => f()); } else ACT[+b.dataset.a][1]();
+  sync(); again(); });
+function again(){
+  const k = (st.stg.size?1:0) + (st.n.size?1:0) + st.t.filter(Boolean).length + (st.ini.size?1:0) + (st.fin.size?1:0);
+  $('pn').textContent = k ? `（${k}件の条件）` : '';
+  st.shown = 100; render(); showActive();
+}
+$('reset').addEventListener('click', () => {
+  st.stg.clear(); st.n.clear(); st.t = ['','','','']; st.at = 'any'; st.ini.clear(); st.fin.clear();
+  sync(); again();
+});
+$('fd').addEventListener('click', () => { st.d = !st.d; paint(); again(); });
+let timer; $('q').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => { st.exact = false; st.q = e.target.value.trim(); again(); }, 150); });
+$('sort').addEventListener('change', e => { st.sort = e.target.value; render(); });
+$('more').addEventListener('click', () => { st.shown += 100; render(); });
+$('list').addEventListener('click', e => { const b = e.target.closest('.say'); if (b) say(b.dataset.say, b); });
+window.addEventListener('beforeprint', buildPrint);
+// 印刷：claude.ai の画面の中では印刷できないため、GitHub のページへ案内する（2026-12-12）
+const GH = 'https://shinu-easy.github.io/hsk-chuken-vocab/';
+const CANPRINT = !/(^|\.)claude\.ai$|claudeusercontent|claude\.site/.test(location.hostname) && window.self === window.top;
+let pAsk = 0;
+$('pbtn').addEventListener('click', () => {
+  const n = current().length, m = $('pmsg');
+  if (!n) return;
+  if (!CANPRINT) { m.hidden = false; m.innerHTML = `この画面（claude.ai）の中では印刷できません。<a href="${GH}" target="_blank" rel="noopener">GitHub の同じ一覧</a>を開き、同じ条件を選んでから印刷してください。`; return; }
+  if (n > 1500 && pAsk !== n) { pAsk = n; m.hidden = false; m.textContent = `${n.toLocaleString()}語あります（A4でおよそ${Math.ceil(n/28).toLocaleString()}ページ）。このまま印刷するには、もう一度ボタンを押してください。級や発音で絞り込むと少なくできます。`; return; }
+  m.hidden = true; pAsk = 0; buildPrint(); window.print();
+});
+
+const COV = [["準4級",[89.9,1.3,0.5,0.2,0.0,0.0,0.4,7.6]],["4級",[84.1,9.5,0.7,0.4,0.2,0.0,0.3,4.7]],["3級",[75.3,13.8,4.3,0.9,0.3,0.0,0.6,4.8]],["2級",[62.6,16.5,7.3,7.1,0.7,0.1,1.5,4.2]],["準1級",[47.9,18.2,10.8,9.8,5.8,0.1,2.5,4.8]],["1級",[43.1,18.1,12.4,11.1,4.1,1.5,3.3,6.4]]];
+const SEG = [['準4級の語','var(--red)',1],['4級の語','var(--red)',.75],['3級の語','var(--red)',.55],['2級の語','var(--red)',.38],['準1級の語','var(--red)',.24],['1級の語','var(--red)',.13],['中検級なし（表にはある）','var(--mute)',.75],['表外・固有名詞・数詞','var(--mute)',.35]];
+$('covleg').innerHTML = SEG.map(([t,c,o]) => `<span><i style="background:${c};opacity:${o}"></i>${t}</span>`).join('');
+$('cov').innerHTML = COV.map(([lv,v]) => `<span class="lv">${lv}</span><div class="bar" role="img" aria-label="${lv}：${SEG.map((s,i)=>s[0]+' '+v[i]+'%').join('、')}">${v.map((p,i) => `<span class="${p < 15 ? 'sm' : ''}" style="width:${p}%;background:${SEG[i][1]};opacity:${SEG[i][2]}" title="${SEG[i][0]} ${p}%">${p >= 8 ? p + '%' : ''}</span>`).join('')}</div><span class="sum">${(v[0]+v[1]).toFixed(1)}%</span>`).join('') + '<span></span><span class="src" style="margin:0">右の数字＝準4級＋4級の語の割合</span><span></span>';
+const FREQ = [["4級試験",[["那",37],["得",36],["因为",32],["留学",30],["比",29],["所以",28],["每",27],["这儿",25],["自己",24],["但是",21],["如果",19],["生活",19],["可是",18],["地",18],["不过",17]]],["3級試験",[["不管",15],["即使",12],["越",12],["从来",11],["不仅",10],["尽管",10],["并",10],["报告",10],["无论",10],["既然",10],["机票",10],["没想到",10],["既",9],["服务",9],["法律",9]]],["2級試験",[["气",19],["与其",17],["处",16],["将",16],["方",16],["甚至",15],["提供",14],["某",14],["看起来",14],["受到",12],["懂得",12],["费",12],["不知",11],["及格",11],["处理",11]]],["準1級試験",[["初",15],["之所以",14],["为此",11],["胜",11],["观念",11],["并非",10],["用于",10],["绝",10],["利",9],["完美",9],["尴尬",9],["欲望",9],["阳光",9],["做到",8],["多数",8]]],["1級試験",[["寥寥无几",4],["达成",4],["东方",3],["中叶",3],["倚",3],["分类",3],["古今中外",3],["多半",3],["尝试",3],["庞大",3],["征服",3],["本人",3],["犬",3],["精湛",3],["绽放",3]]]];
+$('freq').innerHTML = FREQ.map(([lv,ws]) => `<div class="wrow"><b>${lv}</b><div class="wchips">${ws.map(([w,n]) => `<button class="wchip" data-w="${esc(w)}">${esc(w)}<small>${n}回</small></button>`).join('')}</div></div>`).join('');
+const GL = [['準4級',31],['4級',44],['3級',40],['2級',39],['準1級',35],['1級',12]];
+const GR = [['動量補語 一下/次/遍',42,93,95,95,97,67],['方向補語（複合）',10,91,100,100,100,100],['結果補語',16,70,98,100,97,100],['过（経験）',0,91,90,97,100,100],['様態補語 V得…',0,70,90,97,83,83],['着（持続）',0,70,88,100,100,100],['一点儿/有点儿',16,80,88,90,54,50],['比較 A比B',0,66,85,85,91,92],['快/要…了（もうすぐ〜）',0,48,85,87,69,50],['連用修飾の「地」',0,48,80,100,100,100],['一…就',0,32,78,100,94,92],['反復疑問 V不V',13,77,75,72,40,33],['跟/和…一样',0,43,72,67,57,75],['正在/在…呢（進行）',0,50,65,62,69,50],['因为…所以',0,27,70,31,23,17],['把字句',0,9,68,97,91,67],['叫/让による受身・使役',0,25,68,95,94,92],['可能補語 V得/不+補語',3,25,68,92,80,75],['虽然…但是/可是',0,14,65,77,74,42],['为了（目的）',0,20,62,95,97,83],['不但/不仅…而且',0,4,52,74,74,33],['被字句',0,7,48,85,100,100],['如果/要是…就',0,9,42,59,60,58],['一边…一边',0,16,40,33,20,8],['无论/不管…都',0,2,38,56,77,83],['越…越',0,0,32,28,31,42],['连…都/也',0,0,30,46,31,42],['即使/哪怕…也',0,2,30,59,71,75],['通过',0,7,30,67,69,50],['反語 不是…吗/难道',0,7,28,41,17,25],['只要…就',0,0,28,36,60,42],['除了…以外',0,4,25,33,20,25],['既…又/也',0,0,25,33,51,58],['尽管…',0,0,25,54,54,75],['既然…',0,0,25,59,49,17],['只有…才',0,0,22,36,46,42],['越来越',0,11,20,54,66,58],['由于',0,2,15,46,54,75],['在…下/以…为',0,20,15,56,80,83],['对于/关于',0,0,12,36,74,58],['使役 使/令',0,0,5,44,80,92],['否则/不然',0,0,5,44,31,67],['根据/按照',0,0,5,46,43,67],['与其…不如',0,0,2,33,31,8],['甚至',0,0,2,38,69,100],['随着',0,0,5,26,46,67],['之所以…是因为',0,0,0,3,40,50],['没有…（那么/这么）',0,23,18,26,11,0]];
+$('gt').innerHTML = `<thead><tr><th scope="col">文法項目</th>${GL.map(([l,n]) => `<th scope="col">${l}<small>${n}回分</small></th>`).join('')}</tr></thead><tbody>${GR.map(([t,...v]) => { const f = v.findIndex(x => x >= 30); return `<tr><td>${esc(t)}</td>${v.map((x,i) => `<td class="c${i===f?' first':''}" style="background:color-mix(in srgb,var(--red) ${Math.round(x*0.85)}%,transparent);color:${x>=55?'#fff':'var(--ink)'}" title="${GL[i][0]}：${x}%の回に出題">${x || '·'}</td>`).join('')}</tr>`; }).join('')}</tbody>`;
+function show(which){
+  const k = which === 'kako';
+  $('t-list').setAttribute('aria-selected', !k); $('t-kako').setAttribute('aria-selected', k);
+  $('p-list').hidden = k; $('m-list').hidden = k; $('p-kako').hidden = !k;
+}
+$('t-list').addEventListener('click', () => { history.replaceState(null, '', location.pathname + location.search); show('list'); });
+$('t-kako').addEventListener('click', () => { location.hash = 'kakomon'; });
+window.addEventListener('hashchange', () => show(location.hash === '#kakomon' ? 'kako' : 'list'));
+show(location.hash === '#kakomon' ? 'kako' : 'list');
+$('freq').addEventListener('click', e => { const b = e.target.closest('button.wchip'); if (!b) return;
+  const w = b.dataset.w; $('q').value = w; st.q = w; st.exact = true; again();
+  history.replaceState(null, '', location.pathname + location.search); show('list'); $('q').scrollIntoView({block:'start'}); });
+function markFreq(){ document.querySelectorAll('#freq button.wchip').forEach(b => { const w = b.dataset.w;
+  if (!W.some(x => x.w.split('|').includes(w))) { const s = document.createElement('span'); s.className = 'wchip'; s.innerHTML = b.innerHTML; s.title = 'この一覧には載っていない語'; b.replaceWith(s); } }); }
+
+fetch('words.json').then(r => r.json()).then(d => {
+  W = d.map(w => ({...w, pt: w.s.flatMap(x => posTok(x[0])), k: strip(w.p).replace(/[\s|]+/g,''), t: w.s.map(s => s[1] + ' ' + s[2].toLowerCase()).join(' ') + ' ' + (w.d ? w.d[1] : '')}));
+  render(); markFreq();
+}).catch(() => { $('count').textContent = '語彙データを読み込めませんでした。ページを開き直してください。'; });
+}
+</script>
+<section id="printout" aria-hidden="true"></section>
+</body>
+</html>
