@@ -179,7 +179,8 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:b
   #printout thead{display:table-header-group}
   #printout th,#printout td{border:0.5pt solid #888;padding:0.7mm 1.4mm;vertical-align:top;line-height:1.3;overflow-wrap:anywhere;text-align:left}
   #printout th{background:#eee;font-size:9pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #printout tr{break-inside:avoid}
+  #printout tr,#printout tbody{break-inside:avoid}
+  #printout .ps small{display:block;font-size:7pt;color:#555}
   #printout .no{text-align:right;color:#555}
   #printout .zh{font-size:12pt;font-weight:700}
   #printout .pp{font-size:9.5pt;font-family:"Noto Sans","Segoe UI",Arial,sans-serif}
@@ -463,14 +464,23 @@ function condText(){
 function buildPrint(){
   const R = current(), en = $('pen').checked, blank = $('pblank').checked;
   const lv = w => [w.h ? 'HSK' + (w.h === 7 ? '7-9' : w.h) : (w.o ? 'HSK' + w.o : ''), w.c ? '中検' + w.c : ''].filter(Boolean).join('<br>');
+  // 品詞ごとに1行。品詞と意味の高さをそろえ、No.・中国語・拼音・級は縦につなぐ
+  const plab = r => esc(r.lab) + (r.rd ? `<small>${esc(r.rd)}</small>` : '') + (r.lv ? `<small>HSK${esc(r.lv)}</small>` : '');
   const rows = R.map((w, i) => {
-    const pos = w.s.map(x => esc(x[0])).join('<br>');
-    const tr = blank ? '' : w.s.map(([p,j,e]) => esc(j) + (en ? `<span class="e">${esc(e)}</span>` : '')).join('<br>');
-    return `<tr><td class="no">${i+1}</td><td class="zh">${esc(w.w.replace(/\|/g,'・'))}</td><td class="pp">${esc(w.p.replace(/\|/g,'・'))}</td><td class="ps">${pos}</td><td${blank ? ' class="blank"' : ''}>${tr}</td><td class="lv">${lv(w)}</td></tr>`;
+    let S = w.s.flatMap(([p,j,e]) => senseRows(p, j, e)).filter(r => !r.only || en);
+    if (!S.length) S = [{lab: '', ja: '', en: ''}];
+    const n = S.length, rs = n > 1 ? ` rowspan="${n}"` : '';
+    const tr = S.map((r, k) => {
+      const lab = r.only ? '' : (r.sub ? esc(r.sub) + ' ' : '') + plab(r);
+      const mean = blank ? '' : r.only ? `<span class="e">${esc(r.en)}</span>` : esc(r.ja) + (en && r.en ? `<span class="e">${esc(r.en)}</span>` : '');
+      const head = k ? '' : `<td class="no"${rs}>${i+1}</td><td class="zh"${rs}>${esc(w.w.replace(/\|/g,'・'))}</td><td class="pp"${rs}>${esc(w.p.replace(/\|/g,'・'))}</td>`;
+      return `<tr>${head}<td class="ps">${lab}</td><td${blank ? ' class="blank"' : ''}>${mean}</td>${k ? '' : `<td class="lv"${rs}>${lv(w)}</td>`}</tr>`;
+    }).join('');
+    return `<tbody>${tr}</tbody>`;
   }).join('');
   const d = new Date();
   $('printout').innerHTML = `<h1>HSK・中検 語彙一覧</h1><p class="cond">条件：${esc(condText())}　${R.length.toLocaleString()}語　（${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 印刷）</p>`
-    + `<table><colgroup><col style="width:10mm"><col style="width:24mm"><col style="width:28mm"><col style="width:17mm"><col><col style="width:16mm"></colgroup><thead><tr><th>No.</th><th>中国語</th><th>拼音</th><th>品詞</th><th>${blank ? '意味（書きこみ）' : '日本語訳' + (en ? '・英訳' : '')}</th><th>級</th></tr></thead><tbody>${rows}</tbody></table>`
+    + `<table><colgroup><col style="width:10mm"><col style="width:24mm"><col style="width:28mm"><col style="width:17mm"><col><col style="width:16mm"></colgroup><thead><tr><th>No.</th><th>中国語</th><th>拼音</th><th>品詞</th><th>${blank ? '意味（書きこみ）' : '日本語訳' + (en ? '・英訳' : '')}</th><th>級</th></tr></thead>${rows}</table>`
     + `<p class="foot">© 上野振宇（Shin'u UENO）　訳語は上野振宇がClaudeと共同で作成した独自のもの。HSKの級：《HSK考试大纲》2025年版。中検の級：上野振宇調べ（公式の語彙表ではありません）。</p>`;
   return R.length;
 }
