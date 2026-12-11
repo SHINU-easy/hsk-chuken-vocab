@@ -402,6 +402,16 @@ function senseRows(p, j, e){
   if (GJ.length < 2) {
     // 品詞が「名／動」のように並び、訳語も「；」で同じ数に分かれる語は、品詞ごとに行を分ける
     const P = splitTop(p, '／'), J = splitTop(j, '；'), E = splitTop(e, '; ');
+    // 「乘1 動；乘2（6級） 動」のように、別の語（同じ字の1・2）を「；」で並べた語も、それぞれの行にする
+    const P2 = splitTop(p, '；');
+    if (P2.length > 1 && J.length === P2.length && P2.every(x => /^\S+\d(（[^）]*）)?\s+\S/.test(x))) {
+      const okE = E.length === P2.length;
+      const R = P2.map((x, i) => { const m = x.match(/^(\S+?\d)(?:（([^）]*)）)?\s+(.+)$/);
+        let ja = J[i].replace(/^\S+?\d：/, ''), en = okE ? E[i].replace(/^\([^)]*\d[^)]*\)\s*/, '') : '';
+        return {lab: m[3], rd: '', sub: m[1], lv: (m[2] || '').replace(/^HSK/, ''), ja, en}; });
+      if (!okE) R.push({en: e, only: true});
+      return R;
+    }
     if (P.length > 1 && J.length === P.length) {
       const okE = E.length === P.length;
       const R = P.map((x, i) => { let lab = x, lv = '', sub = '', ja = J[i], en = okE ? E[i] : '';
