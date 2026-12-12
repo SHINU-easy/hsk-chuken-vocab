@@ -3732,7 +3732,7 @@
 {"w":"插座","p":"chāzuò","ns":2,"ps":"chazuo","h":6,"n":3747,"c":null,"s":[["名","コンセント","socket, outlet"]],"d":null,"tn":[1,4],"ini":["ch","z"],"fin":["a","uo"],"st":3,"o":null,"f":null,"L":["插座","插座"]},
 {"w":"撤回","p":"chèhuí","ns":2,"ps":"chehui","h":6,"n":3748,"c":null,"s":[["動","撤回する；引き揚げる","to withdraw"]],"d":null,"tn":[4,2],"ini":["ch","h"],"fin":["e","uei"],"st":4,"o":null,"f":null,"L":["撤回","撤回"]},
 {"w":"趁","p":"chèn","ns":1,"ps":"chen","h":6,"n":3749,"c":"2","s":[["介","〜のうちに、〜を利用して","while, taking advantage of"]],"d":null,"tn":[4],"ini":["ch"],"fin":["en"],"st":5,"o":null,"f":[3,0.051,"2級"],"L":["趁","趁"],"a":1},
-{"w":"成","p":"chéng","ns":1,"ps":"cheng","h":6,"n":3750,"c":"4","s":[["量","1割（十分の一）","(measure) one tenth"]],"d":null,"tn":[2],"ini":["ch"],"fin":["eng"],"st":5,"o":null,"f":[3,0.182,"4級"],"L":["成","成"],"a":1},
+{"w":"成","p":"chéng","ns":1,"ps":"cheng","h":6,"n":3750,"c":"4","s":[["動","〜になる、〜に変わる；できあがる（“变成”：〜に変わる）","to become, to turn into; to accomplish"],["量","1割（十分の一）","(measure) one tenth"]],"d":null,"tn":[2],"ini":["ch"],"fin":["eng"],"st":5,"o":null,"f":[3,0.182,"4級"],"L":["成","成"],"a":1},
 {"w":"盛","p":"chéng","ns":1,"ps":"cheng","h":6,"n":3752,"c":"準1","s":[["動","（器に）盛る","to fill, ladle"]],"d":null,"tn":[2],"ini":["ch"],"fin":["eng"],"st":5,"o":null,"f":[3,0.114,"準1級"],"L":["盛","盛"]},
 {"w":"撑","p":"chēng","ns":1,"ps":"cheng","h":6,"n":3753,"c":"準1","s":[["動","支える；（傘を）さす","to prop up; to hold (an umbrella)"]],"d":null,"tn":[1],"ini":["ch"],"fin":["eng"],"st":5,"o":null,"f":[3,0.114,"準1級"],"L":["撑","撑"]},
 {"w":"承办","p":"chéngbàn","ns":2,"ps":"chengban","h":6,"n":3754,"c":null,"s":[["動","引き受けて行う","to undertake"]],"d":null,"tn":[2,4],"ini":["ch","b"],"fin":["eng","an"],"st":5,"o":null,"f":[2,0.029,"準1級"],"L":["承办","承办"]},
