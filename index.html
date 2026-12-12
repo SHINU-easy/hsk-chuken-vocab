@@ -80,6 +80,8 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:b
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .note{font-size:13px;color:var(--mute);margin:0;padding:10px 14px 14px;border-top:1px solid var(--line)}
 .reset{margin-left:8px;min-height:32px;padding:0 12px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);cursor:pointer;font-size:13px}
+#fposclr{margin-left:0}
+.reset:disabled{opacity:.4;cursor:default}
 @media(max-width:560px){.frow{grid-template-columns:minmax(0,1fr)}.frow>.lab{padding-top:0}.seg button{padding:0 7px;min-width:2.1em}}
 .count{margin-top:16px;color:var(--mute);font-size:15px}
 .count strong{color:var(--ink);font-size:20px}
@@ -113,7 +115,7 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:b
       <p class="howto">拼音（ピンイン）の音で語を探せます。たとえば「2音節目」と「zh」を選ぶと、2つ目の音が zh で始まる語が出ます。</p>
       <div class="frow"><span class="lab">学習段階<small>いくつでも選べます</small></span><div><div class="seg" id="stg" role="group" aria-label="発音学習の段階"></div><p class="hint" id="stgh">授業で習う順の段階です。語の中でいちばん後に習う母音で段階を決めています。いくつでも選べ、①と②を選ぶと、②までに習う母音だけで読める語が出ます。</p></div></div>
       <div class="frow"><span class="lab">音節の数<small>いくつでも選べます</small></span><div><div class="seg" id="fn" role="group" aria-label="音節の数"></div><p class="hint">漢字の数とほぼ同じです。2と3を選ぶと、2音節と3音節の語が出ます。</p></div></div>
-      <div class="frow"><span class="lab">どの音節で探すか<small>いくつでも選べます</small></span><div><div class="seg" id="fpos" role="group" aria-label="発音を決める音節（複数選べます）"></div><p class="hint" id="fposh">選んだ音節の声調・子音・母音を、下で決めます。音節ごとに別の音を決められます（例：1音節目を3声、2音節目を zh と ang）。1〜4音節目はいくつでも選べ、いくつか選ぶと、選んだ音節に同じ音をまとめて決めます。●は条件を決めてある音節です。「どこでも」は、語のどこか1つの音節が、決めた声調・子音・母音をすべて満たせば出ます。</p></div></div>
+      <div class="frow"><span class="lab">どの音節で探すか<small>いくつでも選べます</small></span><div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><div class="seg" id="fpos" role="group" aria-label="発音を決める音節（複数選べます）"></div><button class="reset" id="fposclr" type="button" disabled>選んでいる音節の条件を外す</button></div><p class="hint" id="fposh">選んだ音節の声調・子音・母音を、下で決めます。音節ごとに別の音を決められます（例：1音節目を3声、2音節目を zh と ang）。1〜4音節目はいくつでも選べ、いくつか選ぶと、選んだ音節に同じ音をまとめて決めます。●は条件を決めてある音節です。外すときは、音節を選んで「選んでいる音節の条件を外す」を押すか、押してある声調・子音・母音をもう一度押します。「どこでも」は、語のどこか1つの音節が、決めた声調・子音・母音をすべて満たせば出ます。</p></div></div>
       <div class="frow"><span class="lab">声調<small>音の上がり下がり</small></span><div><div class="seg" id="ft" role="group" aria-label="声調（複数選べます）"></div><p class="hint">いくつでも選べます。本来の声調で探します（3声が続くときなどの変わり方は入れていません）。</p></div></div>
       <div class="frow"><span class="lab">子音<small>音節の最初の音</small></span><div class="scrollx"><table class="chart" id="fi"></table><p class="hint">音を1つずつ押して選びます。左の行の名前や上の列の名前を押すと、その行・列をまとめて選べます。</p></div></div>
       <div class="frow"><span class="lab">母音<small>子音のあとの音</small></span><div class="scrollx"><div class="quick tg" id="fq"></div><table class="chart" id="ff"></table><p class="hint">音を1つずつ押して選びます。上のボタンでまとめて選ぶこともできます。（ ）は子音のあとでのつづり（例：iou は jiu の iu）。</p></div></div>
@@ -593,6 +595,7 @@ $('fpos').addEventListener('click', e => { const b = e.target.closest('button');
   if (k === 'a') st.ed = new Set(['a']);
   else { st.ed.delete('a'); if (st.ed.has(k)) { if (st.ed.size > 1) st.ed.delete(k); } else st.ed.add(k); if (!st.ed.size) st.ed.add('a'); }
   paint(); });
+$('fposclr').addEventListener('click', () => { st.ed.forEach(k => delete st.P[k]); paint(); again(); });
 const TO = [['1','1声<small>ā</small>'],['2','2声<small>á</small>'],['3','3声<small>ǎ</small>'],['4','4声<small>à</small>'],['5','軽声<small>a</small>']];
 $('ft').innerHTML = TO.map(([v,t]) => `<button data-v="${v}" aria-pressed="false">${t}</button>`).join('');
 $('ft').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; edToggle('t', [b.dataset.v]); paint(); again(); });
@@ -626,6 +629,7 @@ function paint(){
   $('fp').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', st.pos.has(b.dataset.v)));
   $('fd').setAttribute('aria-pressed', st.d);
   $('fa').setAttribute('aria-pressed', st.a);
+  $('fposclr').disabled = ![...st.ed].some(k => used(st.P[k]));
   $('fpos').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', st.ed.has(b.dataset.k)); b.classList.toggle('set', !!used(st.P[b.dataset.k])); });
   $('ft').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', edHas('t', b.dataset.v)));
   $('fi').querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', edHas('i', b.dataset.i)));
