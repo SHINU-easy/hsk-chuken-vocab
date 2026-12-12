@@ -56,6 +56,8 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:b
 .pron summary span{color:var(--red);font-weight:700}
 .pron .frow>.lab{align-self:start;padding-top:8px}
 .ptone{display:grid;grid-template-columns:auto 1fr;justify-items:start;gap:6px 10px;align-items:center}
+#fpos .dot{display:inline-block;width:7px;height:7px;margin-left:5px;border-radius:50%;background:var(--red);vertical-align:middle;visibility:hidden}
+#fpos button.set .dot{visibility:visible}
 .ptone small{font-size:13px;color:var(--mute)}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 0}
 .lab small{display:block;font-weight:400;font-size:12px;line-height:1.35;margin-top:2px}
@@ -111,8 +113,8 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:b
       <p class="howto">拼音（ピンイン）の音で語を探せます。たとえば「2音節目」と「zh」を選ぶと、2つ目の音が zh で始まる語が出ます。</p>
       <div class="frow"><span class="lab">学習段階<small>いくつでも選べます</small></span><div><div class="seg" id="stg" role="group" aria-label="発音学習の段階"></div><p class="hint" id="stgh">授業で習う順の段階です。語の中でいちばん後に習う母音で段階を決めています。いくつでも選べ、①と②を選ぶと、②までに習う母音だけで読める語が出ます。</p></div></div>
       <div class="frow"><span class="lab">音節の数<small>いくつでも選べます</small></span><div><div class="seg" id="fn" role="group" aria-label="音節の数"></div><p class="hint">漢字の数とほぼ同じです。2と3を選ぶと、2音節と3音節の語が出ます。</p></div></div>
-      <div class="frow"><span class="lab">声調<small>音の上がり下がり</small></span><div><div class="ptone" id="ft"></div><p class="hint">1つ目・2つ目…の音節ごとに選べます。本来の声調で探します（3声が続くときなどの変わり方は入れていません）。</p></div></div>
-      <div class="frow"><span class="lab">どの音節で探すか<small>下の子音・母音</small></span><div><div class="seg" id="fpos" role="group" aria-label="子音・母音を探す音節"></div><p class="hint">「どこでも」は、語のどこかの音節に選んだ音があれば出ます。</p></div></div>
+      <div class="frow"><span class="lab">どの音節で探すか<small>いくつでも選べます</small></span><div><div class="seg" id="fpos" role="group" aria-label="発音を決める音節（複数選べます）"></div><p class="hint" id="fposh">選んだ音節の声調・子音・母音を、下で決めます。音節ごとに別の音を決められます（例：1音節目を3声、2音節目を zh と ang）。1〜4音節目はいくつでも選べ、いくつか選ぶと、選んだ音節に同じ音をまとめて決めます。●は条件を決めてある音節です。「どこでも」は、語のどこか1つの音節が、決めた声調・子音・母音をすべて満たせば出ます。</p></div></div>
+      <div class="frow"><span class="lab">声調<small>音の上がり下がり</small></span><div><div class="seg" id="ft" role="group" aria-label="声調（複数選べます）"></div><p class="hint">いくつでも選べます。本来の声調で探します（3声が続くときなどの変わり方は入れていません）。</p></div></div>
       <div class="frow"><span class="lab">子音<small>音節の最初の音</small></span><div class="scrollx"><table class="chart" id="fi"></table><p class="hint">音を1つずつ押して選びます。左の行の名前や上の列の名前を押すと、その行・列をまとめて選べます。</p></div></div>
       <div class="frow"><span class="lab">母音<small>子音のあとの音</small></span><div class="scrollx"><div class="quick tg" id="fq"></div><table class="chart" id="ff"></table><p class="hint">音を1つずつ押して選びます。上のボタンでまとめて選ぶこともできます。（ ）は子音のあとでのつづり（例：iou は jiu の iu）。</p></div></div>
       <p class="note">同じ欄の中で複数選ぶと「どれか」、別の欄どうしは「かつ」で絞り込みます。声調は本来の声調で、変調（3声の連続・一・不）は反映していません。<button class="reset" id="reset">発音の条件をすべて外す</button></p>
@@ -376,7 +378,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const HL = [['all','すべて'],['1','1級'],['2','2級'],['3','3級'],['4','4級'],['5','5級'],['6','6級'],['7','7-9級'],['0','なし']];
 const CL = [['all','すべて'],['準4','準4級'],['4','4級'],['3','3級'],['2','2級'],['準1','準1級'],['1','1級'],['none','なし']];
 const KL = [['all','すべて'],['5','★★★★'],['4','★★★'],['3','★★'],['2','★'],['1','出題なし']];
-const st = {exact:false, q:'', h:'all', c:'all', k:'all', d:false, pos:new Set(), sort:'hsk', shown:100, stg:new Set(), n:new Set(), t:['','','',''], at:'any', ini:new Set(), fin:new Set(), fp:'', a:false};
+const st = {exact:false, q:'', h:'all', c:'all', k:'all', d:false, pos:new Set(), sort:'hsk', shown:100, stg:new Set(), n:new Set(), P:{}, ed:new Set(['a']), fp:'', a:false};
 // 子音の表（行＝発音する場所、列＝無気音・有気音・そのほか）
 const IR = [['唇音',['b'],['p'],['m','f'],'くちびる'],['舌尖音',['d'],['t'],['n','l'],'舌の先と歯ぐき'],['舌根音',['g'],['k'],['h'],'舌の奥'],['舌面音',['j'],['q'],['x'],'舌の前の面'],['そり舌音',['zh'],['ch'],['sh','r'],'舌をそらす'],['舌歯音',['z'],['c'],['s'],'舌の先と前歯']];
 const IC = [['息を出さない','無気音'],['息を強く出す','有気音'],['そのほか','鼻音・摩擦音など']];
@@ -422,10 +424,10 @@ function match(w){
   if (st.pos.size && ![...st.pos].some(g => PG[g].some(x => w.pt.includes(x)))) return false;
   if (st.stg.size && !st.stg.has(String(w.st))) return false;
   if (st.n.size && !st.n.has(String(Math.min(w.ns || w.tn.length, 5)))) return false;
-  for (let i = 0; i < 4; i++) if (st.t[i] && w.tn[i] !== +st.t[i]) return false;
-  const at = st.at === 'any' ? null : +st.at;
-  const has = (set, arr) => !set.size || (at === null ? arr.some(x => set.has(x)) : set.has(arr[at]));
-  if (!has(st.ini, w.ini) || !has(st.fin, w.fin)) return false;
+  // 音節ごとの声調・子音・母音（a＝どこでも：どれか1つの音節がすべて満たす）
+  const okAt = (c, j) => j < w.tn.length && (!c.t.size || c.t.has(String(w.tn[j]))) && (!c.i.size || c.i.has(w.ini[j])) && (!c.f.size || c.f.has(w.fin[j]));
+  for (const k in st.P) { const c = st.P[k]; if (!used(c)) continue;
+    if (k === 'a' ? !w.tn.some((_, j) => okAt(c, j)) : !okAt(c, +k)) return false; }
   if (!st.q) return true;
   if (st.exact) return w.w.split('|').includes(st.q);
   const q = st.q.toLowerCase(), qs = strip(st.q).replace(/\s+/g,'');
@@ -519,10 +521,7 @@ function condText(){
   if (st.q) c.push(`検索“${st.q}”`);
   if (st.stg.size) c.push('発音の段階 ' + [...st.stg].sort().map(x => STGL[+x]).join('・'));
   if (st.n.size) c.push([...st.n].sort().map(nLab).join('・'));
-  st.t.forEach((t, i) => { if (t) c.push(`${i+1}音節目 ${t === '5' ? '軽声' : t + '声'}`); });
-  const where = st.at === 'any' ? '' : `（${+st.at+1}音節目）`;
-  if (st.ini.size) c.push('子音' + where + ' ' + [...st.ini].map(x => x === '-' ? '子音なし' : x).join('・'));
-  if (st.fin.size) c.push('母音' + where + ' ' + [...st.fin].map(x => x === 'ʅ' ? '-i（zhi chi shi ri）' : x === 'ɿ' ? '-i（zi ci si）' : x).join('・'));
+  PK.forEach(([k]) => { if (used(st.P[k])) c.push(pkLab(k) + '：' + condDesc(st.P[k])); });
   c.push(st.sort === 'py' ? '拼音の順' : 'HSKの順');
   return c.join('／');
 }
@@ -559,6 +558,17 @@ function render(){
 }
 const STGL = ['指定なし','①基本の母音','②3つの i・儿化','③二重母音','④三重母音','⑤鼻母音'];
 const nLab = x => x === '5' ? '5音節以上' : x + '音節';
+// 音節ごとの発音の条件（2026-12-12）：st.P[k] = {t:声調, i:子音, f:母音}。k は a（どこでも）・0〜3（1〜4音節目）
+const PK = [['a','どこでも'],['0','1音節目'],['1','2音節目'],['2','3音節目'],['3','4音節目']];
+const pkLab = k => k === 'a' ? 'どこかの音節' : `${+k+1}音節目`;
+const cond = k => st.P[k] ??= {t:new Set(), i:new Set(), f:new Set()};
+const used = c => c && (c.t.size || c.i.size || c.f.size);
+const eds = () => [...st.ed].map(cond);
+const edHas = (key, v) => eds().every(c => c[key].has(v));
+function edToggle(key, xs){ const all = xs.every(v => edHas(key, v)); eds().forEach(c => xs.forEach(v => all ? c[key].delete(v) : c[key].add(v))); }
+const TLAB = v => v === '5' ? '軽声' : v + '声';
+const FNAME = x => x === 'ʅ' ? '-i（zhi などの i）' : x === 'ɿ' ? '-i（zi などの i）' : x;
+const condDesc = c => [c.t.size ? [...c.t].sort().map(TLAB).join('・') : '', c.i.size ? '子音 ' + [...c.i].map(x => x === '-' ? 'なし' : x).join(' ') : '', c.f.size ? '母音 ' + [...c.f].map(FNAME).join(' ') : ''].filter(Boolean).join('、');
 // 複数選択（いくつでも。値が空のボタン＝「指定なし／すべて」で全部外す）
 function multi(box, list, key){
   box.innerHTML = list.map(([v,t]) => `<button data-v="${v}" aria-pressed="false">${t}</button>`).join('');
@@ -577,10 +587,15 @@ function seg(box, list, key, idx){
 seg($('fh'), HL, 'h'); seg($('fc'), CL, 'c'); seg($('fk'), KL, 'k');
 multi($('stg'), STGL.map((t,i) => [i ? String(i) : '', t]), 'stg');
 multi($('fn'), [['','すべて'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5以上']], 'n');
-seg($('fpos'), [['any','どこでも'],['0','1音節目'],['1','2音節目'],['2','3音節目'],['3','4音節目']], 'at');
-const TO = [['','指定なし'],['1','1声<small>ā</small>'],['2','2声<small>á</small>'],['3','3声<small>ǎ</small>'],['4','4声<small>à</small>'],['5','軽声<small>a</small>']];
-[0,1,2,3].forEach(i => { $('ft').insertAdjacentHTML('beforeend', `<small>${i+1}つ目の音節</small><div class="seg" role="group" aria-label="${i+1}音節目の声調"></div>`);
-  seg($('ft').lastElementChild, TO, 't', i); });
+$('fpos').innerHTML = PK.map(([k,t]) => `<button data-k="${k}" aria-pressed="false">${t}<span class="dot" aria-hidden="true"></span></button>`).join('');
+$('fpos').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; const k = b.dataset.k;
+  // 「どこでも」と1〜4音節目は一緒に選ばない（1〜4音節目どうしはいくつでも）
+  if (k === 'a') st.ed = new Set(['a']);
+  else { st.ed.delete('a'); if (st.ed.has(k)) { if (st.ed.size > 1) st.ed.delete(k); } else st.ed.add(k); if (!st.ed.size) st.ed.add('a'); }
+  paint(); });
+const TO = [['1','1声<small>ā</small>'],['2','2声<small>á</small>'],['3','3声<small>ǎ</small>'],['4','4声<small>à</small>'],['5','軽声<small>a</small>']];
+$('ft').innerHTML = TO.map(([v,t]) => `<button data-v="${v}" aria-pressed="false">${t}</button>`).join('');
+$('ft').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; edToggle('t', [b.dataset.v]); paint(); again(); });
 function sync(){ Object.values(segs).flat().forEach(f => f()); paint(); }
 // 品詞（複数）
 $('fp').innerHTML = Object.keys(PG).map(g => `<button data-v="${g}" aria-pressed="false">${g}</button>`).join('');
@@ -593,9 +608,9 @@ $('fi').innerHTML = `<thead><tr><th></th>${IC.map(([c,t],j) => `<th scope="col">
   + `<tr><th scope="row" class="rl">子音がない<span class="rl2">a・o・e・y・w で始まる</span></th><td colspan="3"><button class="cell" data-i="-" aria-pressed="false" style="min-width:9em">なし<small>例：a、ai、yi、wo</small></button></td></tr></tbody>`;
 function toggleAll(set, xs){ const all = xs.every(x => set.has(x)); xs.forEach(x => all ? set.delete(x) : set.add(x)); }
 $('fi').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
-  if (b.dataset.i) { const v = b.dataset.i; st.ini.has(v) ? st.ini.delete(v) : st.ini.add(v); }
-  else if (b.dataset.row) toggleAll(st.ini, IR.find(r => r[0] === b.dataset.row).slice(1).flat());
-  else if (b.dataset.col) toggleAll(st.ini, IR.flatMap(r => r[1 + +b.dataset.col]));
+  if (b.dataset.i) edToggle('i', [b.dataset.i]);
+  else if (b.dataset.row) edToggle('i', IR.find(r => r[0] === b.dataset.row).slice(1, 4).flat());
+  else if (b.dataset.col) edToggle('i', IR.flatMap(r => r[1 + +b.dataset.col]));
   paint(); again(); });
 // 母音の表
 const cellF = x => { if (!x) return '<td></td>'; const [t,sub] = FLAB[x] || [x,'']; return `<td><button class="cell" data-f="${x}" aria-pressed="false">${t}${sub ? `<small>${sub}</small>` : ''}</button></td>`; };
@@ -603,17 +618,19 @@ $('ff').innerHTML = `<tbody>${FR.map(([g,xs]) => `<tr><th scope="row"><button da
 const fvals = x => [x];
 $('fq').innerHTML = Object.keys(FG).map(g => `<button data-g="${g}" aria-pressed="false" title="${FG[g].map(x => x==='ʅ' ? '-i(zhi)' : x==='ɿ' ? '-i(zi)' : x).join(' ')}">${g}</button>`).join('');
 $('ff').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
-  if (b.dataset.f) { const xs = fvals(b.dataset.f); toggleAll(st.fin, xs); }
-  else if (b.dataset.frow) toggleAll(st.fin, FR.find(r => r[0] === b.dataset.frow)[1].filter(Boolean).flatMap(fvals));
+  if (b.dataset.f) edToggle('f', fvals(b.dataset.f));
+  else if (b.dataset.frow) edToggle('f', FR.find(r => r[0] === b.dataset.frow)[1].filter(Boolean).flatMap(fvals));
   paint(); again(); });
-$('fq').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; toggleAll(st.fin, FG[b.dataset.g]); paint(); again(); });
+$('fq').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; edToggle('f', FG[b.dataset.g]); paint(); again(); });
 function paint(){
   $('fp').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', st.pos.has(b.dataset.v)));
   $('fd').setAttribute('aria-pressed', st.d);
   $('fa').setAttribute('aria-pressed', st.a);
-  $('fi').querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', st.ini.has(b.dataset.i)));
-  $('ff').querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', fvals(b.dataset.f).every(x => st.fin.has(x))));
-  $('fq').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', FG[b.dataset.g].every(x => st.fin.has(x))));
+  $('fpos').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', st.ed.has(b.dataset.k)); b.classList.toggle('set', !!used(st.P[b.dataset.k])); });
+  $('ft').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', edHas('t', b.dataset.v)));
+  $('fi').querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', edHas('i', b.dataset.i)));
+  $('ff').querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', fvals(b.dataset.f).every(x => edHas('f', x))));
+  $('fq').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', FG[b.dataset.g].every(x => edHas('f', x))));
 }
 // 選んでいる条件（×で外す）
 function activeList(){
@@ -628,11 +645,7 @@ function activeList(){
   if (st.a) A.push(['過去問で加わった語', () => st.a = false]);
   [...st.stg].sort().forEach(x => A.push([STGL[+x], () => st.stg.delete(x)]));
   [...st.n].sort().forEach(x => A.push([nLab(x), () => st.n.delete(x)]));
-  st.t.forEach((t, i) => { if (t) A.push([`${i+1}音節目 ${t === '5' ? '軽声' : t + '声'}`, () => st.t[i] = '']); });
-  const where = st.at === 'any' ? '' : `（${+st.at+1}音節目）`;
-  if (st.ini.size) A.push(['子音' + where + ' ' + [...st.ini].map(x => x === '-' ? 'なし' : x).join(' '), () => st.ini.clear()]);
-  if (st.fin.size) A.push(['母音' + where + ' ' + [...st.fin].map(x => x === 'ʅ' ? '-i（zhi などの i）' : x === 'ɿ' ? '-i（zi などの i）' : x).join(' '), () => st.fin.clear()]);
-  if (st.at !== 'any' && !st.ini.size && !st.fin.size) A.push([`${+st.at+1}音節目で探す`, () => st.at = 'any']);
+  PK.forEach(([k]) => { if (used(st.P[k])) A.push([pkLab(k) + '：' + condDesc(st.P[k]), () => delete st.P[k]]); });
   return A;
 }
 let ACT = [];
@@ -644,12 +657,12 @@ $('active').addEventListener('click', e => { const b = e.target.closest('button'
   if (b.id === 'clrall') { ACT.forEach(([, f]) => f()); } else ACT[+b.dataset.a][1]();
   sync(); again(); });
 function again(){
-  const k = (st.stg.size?1:0) + (st.n.size?1:0) + st.t.filter(Boolean).length + (st.ini.size?1:0) + (st.fin.size?1:0);
+  const k = (st.stg.size?1:0) + (st.n.size?1:0) + Object.values(st.P).filter(used).length;
   $('pn').textContent = k ? `（${k}件の条件）` : '';
   st.shown = 100; render(); showActive();
 }
 $('reset').addEventListener('click', () => {
-  st.stg.clear(); st.n.clear(); st.t = ['','','','']; st.at = 'any'; st.ini.clear(); st.fin.clear();
+  st.stg.clear(); st.n.clear(); st.P = {}; st.ed = new Set(['a']);
   sync(); again();
 });
 $('fd').addEventListener('click', () => { st.d = !st.d; paint(); again(); });
