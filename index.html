@@ -389,7 +389,7 @@ const IEX = {b:'bo',p:'po',m:'mo',f:'fo',d:'de',t:'te',n:'ne',l:'le',g:'ge',k:'k
 const FR = [['開口呼',['','a','o','e','ai','ei','ao','ou','an','en','ang','eng','ong']],['斉歯呼（i-）',['i','ia','','ie','','','iao','iou','ian','in','iang','ing','iong']],['合口呼（u-）',['u','ua','uo','','uai','uei','','','uan','uen','uang','ueng','']],['撮口呼（ü-）',['ü','','','üe','','','','','üan','ün','','','']]];
 const FRL = {'開口呼':'i・u・ü が付かない','斉歯呼（i-）':'i で始まる','合口呼（u-）':'u で始まる','撮口呼（ü-）':'ü で始まる'};
 const FLAB = {'ʅ':['-i','zhi chi shi ri'],'ɿ':['-i','zi ci si'],'er':['er','（儿・二など）'],'iou':['iou','(-iu)'],'uei':['uei','(-ui)'],'uen':['uen','(-un)'],'ü':['ü','(ju qu xu)'],'üe':['üe','(jue など)'],'üan':['üan','(juan など)'],'ün':['ün','(jun など)'],'ong':['ong','']};
-const FG = {'基本の母音':['a','o','e','i','u','ü','er'],'3つの i':['i','ʅ','ɿ'],'二重母音':['ai','ei','ao','ou','ia','ie','ua','uo','üe'],'三重母音':['iao','iou','uai','uei'],'-n で終わる（前鼻音）':['an','en','ian','in','uan','uen','üan','ün'],'-ng で終わる（奥鼻音）':['ang','eng','ong','iang','ing','iong','uang','ueng']};
+const FG = {'基本の母音':['a','o','e','i','u','ü','er'],'-i（ʅとɿ）':['ʅ','ɿ'],'二重母音':['ai','ei','ao','ou','ia','ie','ua','uo','üe'],'三重母音':['iao','iou','uai','uei'],'-n で終わる（前鼻音）':['an','en','ian','in','uan','uen','üan','ün'],'-ng で終わる（奥鼻音）':['ang','eng','ong','iang','ing','iong','uang','ueng']};
 const STG = ['','①','②','③','④','⑤'];
 const PG = {'名詞':['名'],'動詞':['動'],'形容詞':['形'],'副詞':['副'],'代詞':['代'],'数詞・量詞':['数','量','数量'],'介詞':['介'],'接続詞':['接','連'],'助詞':['助'],'感嘆詞・擬声語':['感','擬声'],'接頭・接尾':['頭','尾'],'離合詞':['離合'],'動詞＋補語':['補語'],'成語・慣用語':['慣用'],'句':['句']};
 // いちばん初めの品詞（分析タブの「語数と品詞」の表と同じ数え方）
@@ -617,7 +617,7 @@ $('fi').addEventListener('click', e => { const b = e.target.closest('button'); i
   paint(); again(); });
 // 母音の表
 const cellF = x => { if (!x) return '<td></td>'; const [t,sub] = FLAB[x] || [x,'']; return `<td><button class="cell" data-f="${x}" aria-pressed="false">${t}${sub ? `<small>${sub}</small>` : ''}</button></td>`; };
-$('ff').innerHTML = `<tbody>${FR.map(([g,xs]) => `<tr><th scope="row"><button data-frow="${g}">${FRL[g]}<small>${g.replace(/（.*）/,'')}</small></button></th>${xs.map(cellF).join('')}</tr>`).join('')}<tr><th scope="row" class="rl">特別な母音<span class="rl2">そり舌・3つの i</span></th><td colspan="13"><div style="display:flex;gap:3px">${['ʅ','ɿ','er'].map(x => cellF(x).slice(4,-5)).join('')}</div></td></tr></tbody>`;
+$('ff').innerHTML = `<tbody>${FR.map(([g,xs]) => `<tr><th scope="row"><button data-frow="${g}">${FRL[g]}<small>${g.replace(/（.*）/,'')}</small></button></th>${xs.map(cellF).join('')}</tr>`).join('')}<tr><th scope="row" class="rl">特別な母音<span class="rl2">-i（ʅとɿ）・そり舌</span></th><td colspan="13"><div style="display:flex;gap:3px">${['ʅ','ɿ','er'].map(x => cellF(x).slice(4,-5)).join('')}</div></td></tr></tbody>`;
 const fvals = x => [x];
 $('fq').innerHTML = Object.keys(FG).map(g => `<button data-g="${g}" aria-pressed="false" title="${FG[g].map(x => x==='ʅ' ? '-i(zhi)' : x==='ɿ' ? '-i(zi)' : x).join(' ')}">${g}</button>`).join('');
 $('ff').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
