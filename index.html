@@ -240,6 +240,7 @@ span.wchip{cursor:default;display:inline-flex;align-items:center}
 .nf th:first-child,.nf td:first-child{text-align:left}
 .tips{padding-left:1.4em}
 .pts{padding-left:1.4em}
+button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .pts li{margin-bottom:8px}
 .tips li{margin-bottom:12px}
 .tips b{display:block}
@@ -286,15 +287,16 @@ span.wchip{cursor:default;display:inline-flex;align-items:center}
 
     <h2>中検の各級の語：語数と品詞</h2>
     <p>この一覧で中検の級が付いている語は、準4級から1級まで合わせて6,743語です（級のない語は5,990語）。2級までの累計は4,861語になります。級が上がるにつれて名詞の割合が下がって動詞が増え、2級からは成語・慣用句などの句が目立ってきます。1字の語は準4級の4割から1級の1割まで減り、4字以上の語（成語など）は2級から増えます。</p>
+    <p class="src">語数と品詞の割合を押すと、語彙一覧のタブでその語を表示します（品詞は、その語のいちばん初めの品詞で絞り込みます）。</p>
     <div class="scroll"><table class="nf">
       <thead><tr><th>中検</th><th>語数</th><th>累計</th><th>名詞</th><th>動詞</th><th>形容詞</th><th>副詞</th><th>その他</th><th>うち句・慣用</th><th>1字の語</th><th>4字以上</th><th>いちばん多いHSKの級</th></tr></thead>
       <tbody>
-<tr><td>準4級</td><td>728</td><td>728</td><td>45%</td><td>23%</td><td>11%</td><td>5%</td><td>16%</td><td>2%</td><td>41%</td><td>0%</td><td>HSK1級（37%）</td></tr>
-<tr><td>4級</td><td>887</td><td>1,615</td><td>44%</td><td>29%</td><td>10%</td><td>5%</td><td>12%</td><td>2%</td><td>27%</td><td>0%</td><td>HSK4級（31%）</td></tr>
-<tr><td>3級</td><td>1,077</td><td>2,692</td><td>37%</td><td>38%</td><td>14%</td><td>5%</td><td>6%</td><td>1%</td><td>19%</td><td>0%</td><td>HSK5級（43%）</td></tr>
-<tr><td>2級</td><td>2,169</td><td>4,861</td><td>30%</td><td>40%</td><td>13%</td><td>4%</td><td>13%</td><td>9%</td><td>12%</td><td>6%</td><td>HSK7-9級（28%）</td></tr>
-<tr><td>準1級</td><td>1,628</td><td>6,489</td><td>30%</td><td>36%</td><td>14%</td><td>4%</td><td>16%</td><td>14%</td><td>12%</td><td>12%</td><td>HSK7-9級（46%）</td></tr>
-<tr><td>1級</td><td>254</td><td>6,743</td><td>24%</td><td>30%</td><td>14%</td><td>2%</td><td>30%</td><td>29%</td><td>11%</td><td>24%</td><td>HSK7-9級（43%）</td></tr>
+<tr><td>準4級</td><td><button class="tl" data-c="準4" data-fp="">728</button></td><td>728</td><td><button class="tl" data-c="準4" data-fp="名詞">45%</button></td><td><button class="tl" data-c="準4" data-fp="動詞">23%</button></td><td><button class="tl" data-c="準4" data-fp="形容詞">11%</button></td><td><button class="tl" data-c="準4" data-fp="副詞">5%</button></td><td><button class="tl" data-c="準4" data-fp="その他">16%</button></td><td><button class="tl" data-c="準4" data-fp="句・慣用">2%</button></td><td>41%</td><td>0%</td><td>HSK1級（37%）</td></tr>
+<tr><td>4級</td><td><button class="tl" data-c="4" data-fp="">887</button></td><td>1,615</td><td><button class="tl" data-c="4" data-fp="名詞">44%</button></td><td><button class="tl" data-c="4" data-fp="動詞">29%</button></td><td><button class="tl" data-c="4" data-fp="形容詞">10%</button></td><td><button class="tl" data-c="4" data-fp="副詞">5%</button></td><td><button class="tl" data-c="4" data-fp="その他">12%</button></td><td><button class="tl" data-c="4" data-fp="句・慣用">2%</button></td><td>27%</td><td>0%</td><td>HSK4級（31%）</td></tr>
+<tr><td>3級</td><td><button class="tl" data-c="3" data-fp="">1,077</button></td><td>2,692</td><td><button class="tl" data-c="3" data-fp="名詞">37%</button></td><td><button class="tl" data-c="3" data-fp="動詞">38%</button></td><td><button class="tl" data-c="3" data-fp="形容詞">14%</button></td><td><button class="tl" data-c="3" data-fp="副詞">5%</button></td><td><button class="tl" data-c="3" data-fp="その他">6%</button></td><td><button class="tl" data-c="3" data-fp="句・慣用">1%</button></td><td>19%</td><td>0%</td><td>HSK5級（43%）</td></tr>
+<tr><td>2級</td><td><button class="tl" data-c="2" data-fp="">2,169</button></td><td>4,861</td><td><button class="tl" data-c="2" data-fp="名詞">30%</button></td><td><button class="tl" data-c="2" data-fp="動詞">40%</button></td><td><button class="tl" data-c="2" data-fp="形容詞">13%</button></td><td><button class="tl" data-c="2" data-fp="副詞">4%</button></td><td><button class="tl" data-c="2" data-fp="その他">13%</button></td><td><button class="tl" data-c="2" data-fp="句・慣用">9%</button></td><td>12%</td><td>6%</td><td>HSK7-9級（28%）</td></tr>
+<tr><td>準1級</td><td><button class="tl" data-c="準1" data-fp="">1,628</button></td><td>6,489</td><td><button class="tl" data-c="準1" data-fp="名詞">30%</button></td><td><button class="tl" data-c="準1" data-fp="動詞">36%</button></td><td><button class="tl" data-c="準1" data-fp="形容詞">14%</button></td><td><button class="tl" data-c="準1" data-fp="副詞">4%</button></td><td><button class="tl" data-c="準1" data-fp="その他">16%</button></td><td><button class="tl" data-c="準1" data-fp="句・慣用">14%</button></td><td>12%</td><td>12%</td><td>HSK7-9級（46%）</td></tr>
+<tr><td>1級</td><td><button class="tl" data-c="1" data-fp="">254</button></td><td>6,743</td><td><button class="tl" data-c="1" data-fp="名詞">24%</button></td><td><button class="tl" data-c="1" data-fp="動詞">30%</button></td><td><button class="tl" data-c="1" data-fp="形容詞">14%</button></td><td><button class="tl" data-c="1" data-fp="副詞">2%</button></td><td><button class="tl" data-c="1" data-fp="その他">30%</button></td><td><button class="tl" data-c="1" data-fp="句・慣用">29%</button></td><td>11%</td><td>24%</td><td>HSK7-9級（43%）</td></tr>
       </tbody>
     </table></div>
     <ul class="pts">
@@ -304,6 +306,24 @@ span.wchip{cursor:default;display:inline-flex;align-items:center}
       <li><b>HSKとの対応</b>：準4級はHSK1級、4級はHSK4級、3級はHSK5級、2級から上はHSK7-9級の語がいちばん多くなります。2級の4割、準1級の3分の2、1級の4分の3は、HSK7-9級かHSKにない語です。</li>
     </ul>
     <p class="src">品詞は、その語のいちばん初めの品詞で数えています（“考试”のように品詞が2つ以上ある語は、準4〜3級で17〜18%、準1級・1級で5〜9%）。「その他」は代詞・数詞・量詞・介詞・接続詞・助詞・感嘆詞など。同じ字で読みや意味が違う語は、それぞれ1語と数えています。準1級・1級の語は、過去問の3%以上かつ2回以上に出た語だけに級を付けているため、ほかの級より少なめです。</p>
+
+    <h3>公式の語数より多いのはなぜか</h3>
+    <p>協会の「<a href="https://www.chuken.gr.jp/tcp/grade" target="_blank" rel="noopener">各級の認定基準</a>」には、出題の範囲の目安として、準4級「基礎単語約500，日常あいさつ語約80」、4級「常用語約1,000」、3級「常用語約2,000」とあります（2級から上は語数の記載がありません）。4級・3級の数が下の級を含む累計かどうかはページに書かれていないので、ここでは累計と読んで比べました。この一覧は、どの級も公式の目安より多く、差がいちばん大きいのは4級です。</p>
+    <div class="scroll"><table class="nf">
+      <thead><tr><th>中検</th><th>公式の目安</th><th>この一覧（累計）</th><th>公式との比</th><th>対策書の級だけ（累計）</th><th>過去問で加わった行</th></tr></thead>
+      <tbody>
+        <tr><td>準4級</td><td>約580（単語約500＋あいさつ約80）</td><td>728</td><td>1.3倍</td><td>670</td><td>87</td></tr>
+        <tr><td>4級</td><td>約1,000</td><td>1,615</td><td>1.6倍</td><td>1,298</td><td>307</td></tr>
+        <tr><td>3級</td><td>約2,000</td><td>2,692</td><td>1.3倍</td><td>2,232</td><td>252</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">「対策書の級だけ」と「過去問で加わった行」は語彙表の行の数です（同じ語の行をまとめる前の数なので、この一覧の語数とは少し違います）。「過去問で加わった行」は、対策書に級がなかった行と、対策書でもっと上の級だった行の合計です。</p>
+    <ol class="tips">
+      <li><b>複数の対策書を合わせている。</b>この一覧の中検級は、公式の語彙表ではなく、複数の対策書の語をまとめたものです。本によって載せる語が違うため、合わせた時点で公式より多くなります（4級までで1,298行、公式の約1.3倍）。</li>
+      <li><b>過去問に出た語を下の級へ寄せている。</b>試験の文章（リスニング原稿・長文・選択肢）には、範囲の目安を超える語も出ます。この一覧では、その級の過去問の3%以上（2回以上）の回に出た語を、その級にしています。級は下げるだけで上げないので、上の級や級なしの語が、初めて出た下の級に集まります。4級でいちばん多く（307行）加わり、公式との差も4級がいちばん大きくなりました。</li>
+      <li><b>数え方が細かい。</b>同じ字で読みや品詞が違う語を別に数えています（例：4級の“得”は dé・de・děi の3行。準4級では、同じ字の語の重なりが38行あります）。地名・国名（“北京”“日本”）、数詞・量詞、方位を表す語（“里边”“上面”）も1語として数えています。公式は、準4級のあいさつ語（約80）を単語と別に数えています。</li>
+    </ol>
+    <p class="src">公式の目安は「出題の範囲のおおよその語数」で、語の一覧は公開されていません。そのため、どの語が公式の範囲に入るかは比べられず、ここに挙げたのは語数の差の理由です。</p>
 
     <h2>学習のヒント</h2>
     <ol class="tips">
@@ -356,7 +376,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const HL = [['all','すべて'],['1','1級'],['2','2級'],['3','3級'],['4','4級'],['5','5級'],['6','6級'],['7','7-9級'],['0','なし']];
 const CL = [['all','すべて'],['準4','準4級'],['4','4級'],['3','3級'],['2','2級'],['準1','準1級'],['1','1級'],['none','なし']];
 const KL = [['all','すべて'],['5','★★★★'],['4','★★★'],['3','★★'],['2','★'],['1','出題なし']];
-const st = {exact:false, q:'', h:'all', c:'all', k:'all', d:false, pos:new Set(), sort:'hsk', shown:100, stg:new Set(), n:new Set(), t:['','','',''], at:'any', ini:new Set(), fin:new Set()};
+const st = {exact:false, q:'', h:'all', c:'all', k:'all', d:false, pos:new Set(), sort:'hsk', shown:100, stg:new Set(), n:new Set(), t:['','','',''], at:'any', ini:new Set(), fin:new Set(), fp:''};
 // 子音の表（行＝発音する場所、列＝無気音・有気音・そのほか）
 const IR = [['唇音',['b'],['p'],['m','f'],'くちびる'],['舌尖音',['d'],['t'],['n','l'],'舌の先と歯ぐき'],['舌根音',['g'],['k'],['h'],'舌の奥'],['舌面音',['j'],['q'],['x'],'舌の前の面'],['そり舌音',['zh'],['ch'],['sh','r'],'舌をそらす'],['舌歯音',['z'],['c'],['s'],'舌の先と前歯']];
 const IC = [['息を出さない','無気音'],['息を強く出す','有気音'],['そのほか','鼻音・摩擦音など']];
@@ -368,6 +388,10 @@ const FLAB = {'ʅ':['-i','zhi chi shi ri'],'ɿ':['-i','zi ci si'],'er':['er','�
 const FG = {'基本の母音':['a','o','e','i','u','ü','er'],'3つの i':['i','ʅ','ɿ'],'二重母音':['ai','ei','ao','ou','ia','ie','ua','uo','üe'],'三重母音':['iao','iou','uai','uei'],'-n で終わる（前鼻音）':['an','en','ian','in','uan','uen','üan','ün'],'-ng で終わる（奥鼻音）':['ang','eng','ong','iang','ing','iong','uang','ueng']};
 const STG = ['','①','②','③','④','⑤'];
 const PG = {'名詞':['名'],'動詞':['動'],'形容詞':['形'],'副詞':['副'],'代詞':['代'],'数詞・量詞':['数','量','数量'],'介詞':['介'],'接続詞':['接','連'],'助詞':['助'],'感嘆詞・擬声語':['感','擬声'],'接頭・接尾':['頭','尾'],'離合詞':['離合'],'動詞＋補語':['補語'],'成語・慣用語':['慣用'],'句':['句']};
+// いちばん初めの品詞（分析タブの「語数と品詞」の表と同じ数え方）
+const mainPos = p => { p = p.replace(/^\S+?\d(（[^）]*）)?\s+/, '').replace(/（[^）]*\d[^）]*）/g, '');
+  const t = p.split(/[／；・]/)[0].trim().replace(/（(離合|補語)）/g, ''); return t === '慣' ? '慣用' : t; };
+const fpGroup = w => { const t = mainPos(w.s[0][0]); return {名:'名詞',動:'動詞',形:'形容詞',副:'副詞'}[t] || (t === '句' || t === '慣用' ? '句・慣用' : 'その他'); };
 const posTok = s => s.match(/擬声|数量|慣用|離合|補語|[名動形副代数量介接連助感頭尾句]/g) || [];
 const DICT = [['コトバンク','https://kotobank.jp/zhjaword/'],['Weblio','https://cjjc.weblio.jp/content/']];
 let W = [];
@@ -393,6 +417,7 @@ function match(w){
   if (st.c !== 'all'){ if (st.c === 'none' ? !!w.c : w.c !== st.c) return false; }
   if (st.k !== 'all'){ if (!w.f || String(w.f[0]) !== st.k) return false; }
   if (st.d && !w.d) return false;
+  if (st.fp && !(w.fp === st.fp || (st.fp === 'その他' && w.fp === '句・慣用'))) return false;
   if (st.pos.size && ![...st.pos].some(g => PG[g].some(x => w.pt.includes(x)))) return false;
   if (st.stg.size && !st.stg.has(String(w.st))) return false;
   if (st.n.size && !st.n.has(String(Math.min(w.ns || w.tn.length, 5)))) return false;
@@ -487,6 +512,7 @@ function condText(){
   if (st.c !== 'all') c.push('中検 ' + lab(CL, st.c));
   if (st.k !== 'all') c.push('過去問 ' + lab(KL, st.k));
   if (st.d) c.push('同形語だけ');
+  if (st.fp) c.push('初めの品詞 ' + st.fp);
   if (st.pos.size) c.push('品詞 ' + [...st.pos].join('・'));
   if (st.q) c.push(`検索“${st.q}”`);
   if (st.stg.size) c.push('発音の段階 ' + [...st.stg].sort().map(x => STGL[+x]).join('・'));
@@ -593,6 +619,7 @@ function activeList(){
   if (st.h !== 'all') A.push(['HSK ' + lab(HL, st.h), () => st.h = 'all']);
   if (st.c !== 'all') A.push(['中検 ' + lab(CL, st.c), () => st.c = 'all']);
   if (st.k !== 'all') A.push(['過去問 ' + lab(KL, st.k), () => st.k = 'all']);
+  if (st.fp) A.push(['初めの品詞 ' + st.fp, () => st.fp = '']);
   st.pos.forEach(g => A.push([g, () => st.pos.delete(g)]));
   if (st.d) A.push(['同形語だけ', () => st.d = false]);
   [...st.stg].sort().forEach(x => A.push([STGL[+x], () => st.stg.delete(x)]));
@@ -657,6 +684,10 @@ $('t-list').addEventListener('click', () => { history.replaceState(null, '', loc
 $('t-kako').addEventListener('click', () => { location.hash = 'kakomon'; });
 window.addEventListener('hashchange', () => show(location.hash === '#kakomon' ? 'kako' : 'list'));
 show(location.hash === '#kakomon' ? 'kako' : 'list');
+document.querySelector('#p-kako').addEventListener('click', e => { const b = e.target.closest('button.tl'); if (!b) return;
+  st.q = ''; st.exact = false; $('q').value = ''; st.h = 'all'; st.k = 'all'; st.d = false; st.pos.clear();
+  st.c = b.dataset.c; st.fp = b.dataset.fp; sync(); again();
+  history.replaceState(null, '', location.pathname + location.search); show('list'); $('q').scrollIntoView({block:'start'}); });
 $('freq').addEventListener('click', e => { const b = e.target.closest('button.wchip'); if (!b) return;
   const w = b.dataset.w; $('q').value = w; st.q = w; st.exact = true; again();
   history.replaceState(null, '', location.pathname + location.search); show('list'); $('q').scrollIntoView({block:'start'}); });
@@ -665,6 +696,7 @@ function markFreq(){ document.querySelectorAll('#freq button.wchip').forEach(b =
 
 fetch('words.json').then(r => r.json()).then(d => {
   W = d.map(w => ({...w, pt: w.s.flatMap(x => posTok(x[0])), k: strip(w.p).replace(/[\s|]+/g,''), t: w.s.map(s => s[1] + ' ' + s[2].toLowerCase()).join(' ') + ' ' + (w.d ? w.d[1] : '')}));
+  W.forEach(w => w.fp = fpGroup(w));
   render(); markFreq();
 }).catch(() => { $('count').textContent = '語彙データを読み込めませんでした。ページを開き直してください。'; });
 }
