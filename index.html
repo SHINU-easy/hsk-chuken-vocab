@@ -101,7 +101,7 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:b
     <div class="fbox">
       <p class="howto"><b>使い方：</b>ボタンを押すと、下の一覧がすぐに絞り込まれます。何も選ばなければ、すべての語が出ます。選んだ条件は一覧の上に並び、×で外せます。</p>
       <div class="frow"><span class="lab">HSKの級<small>中国の公式の試験</small></span><div><div class="seg" id="fh" role="group" aria-label="HSKの級"></div><p class="hint">1級がいちばんやさしい語です。「なし」は、HSK（2025年版）の語彙表にない語です。</p></div></div>
-      <div class="frow"><span class="lab">中検の級<small>中国語検定試験</small></span><div><div class="seg" id="fc" role="group" aria-label="中検の級"></div><p class="hint">準4級がいちばんやさしい語です。</p></div></div>
+      <div class="frow"><span class="lab">中検の級<small>中国語検定試験</small></span><div><div class="seg" id="fc" role="group" aria-label="中検の級"></div><div class="tg" style="margin-top:8px"><button id="fa" aria-pressed="false">過去問で加わった語だけ（準4〜2級）</button></div><p class="hint">準4級がいちばんやさしい語です。「過去問で加わった語」は、対策書にはその級で載っていないが、過去問によく出るためその級にした語です。</p></div></div>
       <div class="frow"><span class="lab">中検の過去問<small>どれくらい出たか</small></span><div><div class="seg" id="fk" role="group" aria-label="中検の過去問での出題"></div><p class="hint">★が多いほど、中検の試験によく出た語です（★★★★は半分以上の回に出た語）。</p></div></div>
       <div class="frow"><span class="lab">品詞<small>いくつでも選べます</small></span><div class="tg" id="fp" role="group" aria-label="品詞（複数選べます）"></div></div>
       <div class="frow"><span class="lab">日本語と<br>意味が違う語</span><div><div class="tg"><button id="fd" aria-pressed="false">同じ漢字で意味が違う語（同形語）だけ</button></div><p class="hint">例：“汽车”（日本語の「汽車」ではなく「自動車」）、“工作”（日本語の「工作」ではなく「仕事」）</p></div></div>
@@ -310,17 +310,17 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
     <h3>公式の語数より多いのはなぜか</h3>
     <p>協会の「<a href="https://www.chuken.gr.jp/tcp/grade" target="_blank" rel="noopener">各級の認定基準</a>」には、出題の範囲の目安として、準4級「基礎単語約500，日常あいさつ語約80」、4級「常用語約1,000」、3級「常用語約2,000」とあります（2級から上は語数の記載がありません）。4級・3級の数が下の級を含む累計かどうかはページに書かれていないので、ここでは累計と読んで比べました。この一覧は、どの級も公式の目安より多く、差がいちばん大きいのは4級です。</p>
     <div class="scroll"><table class="nf">
-      <thead><tr><th>中検</th><th>公式の目安</th><th>この一覧（累計）</th><th>公式との比</th><th>対策書の級だけ（累計）</th><th>過去問で加わった行</th></tr></thead>
+      <thead><tr><th>中検</th><th>公式の目安</th><th>この一覧（累計）</th><th>公式との比</th><th>対策書の級の語（累計）</th><th>過去問で加わった語</th></tr></thead>
       <tbody>
-        <tr><td>準4級</td><td>約580（単語約500＋あいさつ約80）</td><td>728</td><td>1.3倍</td><td>670</td><td>87</td></tr>
-        <tr><td>4級</td><td>約1,000</td><td>1,615</td><td>1.6倍</td><td>1,298</td><td>307</td></tr>
-        <tr><td>3級</td><td>約2,000</td><td>2,692</td><td>1.3倍</td><td>2,232</td><td>252</td></tr>
+        <tr><td>準4級</td><td>約580（単語約500＋あいさつ約80）</td><td>728</td><td>1.3倍</td><td>657</td><td><button class="tl" data-c="準4" data-a="1">71</button></td></tr>
+        <tr><td>4級</td><td>約1,000</td><td>1,615</td><td>1.6倍</td><td>1,258</td><td><button class="tl" data-c="4" data-a="1">286</button></td></tr>
+        <tr><td>3級</td><td>約2,000</td><td>2,692</td><td>1.3倍</td><td>2,089</td><td><button class="tl" data-c="3" data-a="1">246</button></td></tr>
       </tbody>
     </table></div>
-    <p class="src">「対策書の級だけ」と「過去問で加わった行」は語彙表の行の数です（同じ語の行をまとめる前の数なので、この一覧の語数とは少し違います）。「過去問で加わった行」は、対策書に級がなかった行と、対策書でもっと上の級だった行の合計です。</p>
+    <p class="src">「過去問で加わった語」は、対策書に級がなかった語と、対策書でもっと上の級だった語の合計です。数字を押すと、語彙一覧のタブでその語を表示します。「対策書の級の語」は、その級の語から過去問で加わった語を除いた数です。</p>
     <ol class="tips">
-      <li><b>複数の対策書を合わせている。</b>この一覧の中検級は、公式の語彙表ではなく、複数の対策書の語をまとめたものです。本によって載せる語が違うため、合わせた時点で公式より多くなります（4級までで1,298行、公式の約1.3倍）。</li>
-      <li><b>過去問に出た語を下の級へ寄せている。</b>試験の文章（リスニング原稿・長文・選択肢）には、範囲の目安を超える語も出ます。この一覧では、その級の過去問の3%以上（2回以上）の回に出た語を、その級にしています。級は下げるだけで上げないので、上の級や級なしの語が、初めて出た下の級に集まります。4級でいちばん多く（307行）加わり、公式との差も4級がいちばん大きくなりました。</li>
+      <li><b>複数の対策書を合わせている。</b>この一覧の中検級は、公式の語彙表ではなく、複数の対策書の語をまとめたものです。本によって載せる語が違うため、合わせた時点で公式より多くなります（4級までで1,258語、公式の約1.3倍）。</li>
+      <li><b>過去問に出た語を下の級へ寄せている。</b>試験の文章（リスニング原稿・長文・選択肢）には、範囲の目安を超える語も出ます。この一覧では、その級の過去問の3%以上（2回以上）の回に出た語を、その級にしています。級は下げるだけで上げないので、上の級や級なしの語が、初めて出た下の級に集まります。4級でいちばん多く（286語）加わり、公式との差も4級がいちばん大きくなりました。</li>
       <li><b>数え方が細かい。</b>同じ字で読みや品詞が違う語を別に数えています（例：4級の“得”は dé・de・děi の3行。準4級では、同じ字の語の重なりが38行あります）。地名・国名（“北京”“日本”）、数詞・量詞、方位を表す語（“里边”“上面”）も1語として数えています。公式は、準4級のあいさつ語（約80）を単語と別に数えています。</li>
     </ol>
     <p class="src">公式の目安は「出題の範囲のおおよその語数」で、語の一覧は公開されていません。そのため、どの語が公式の範囲に入るかは比べられず、ここに挙げたのは語数の差の理由です。</p>
@@ -376,7 +376,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const HL = [['all','すべて'],['1','1級'],['2','2級'],['3','3級'],['4','4級'],['5','5級'],['6','6級'],['7','7-9級'],['0','なし']];
 const CL = [['all','すべて'],['準4','準4級'],['4','4級'],['3','3級'],['2','2級'],['準1','準1級'],['1','1級'],['none','なし']];
 const KL = [['all','すべて'],['5','★★★★'],['4','★★★'],['3','★★'],['2','★'],['1','出題なし']];
-const st = {exact:false, q:'', h:'all', c:'all', k:'all', d:false, pos:new Set(), sort:'hsk', shown:100, stg:new Set(), n:new Set(), t:['','','',''], at:'any', ini:new Set(), fin:new Set(), fp:''};
+const st = {exact:false, q:'', h:'all', c:'all', k:'all', d:false, pos:new Set(), sort:'hsk', shown:100, stg:new Set(), n:new Set(), t:['','','',''], at:'any', ini:new Set(), fin:new Set(), fp:'', a:false};
 // 子音の表（行＝発音する場所、列＝無気音・有気音・そのほか）
 const IR = [['唇音',['b'],['p'],['m','f'],'くちびる'],['舌尖音',['d'],['t'],['n','l'],'舌の先と歯ぐき'],['舌根音',['g'],['k'],['h'],'舌の奥'],['舌面音',['j'],['q'],['x'],'舌の前の面'],['そり舌音',['zh'],['ch'],['sh','r'],'舌をそらす'],['舌歯音',['z'],['c'],['s'],'舌の先と前歯']];
 const IC = [['息を出さない','無気音'],['息を強く出す','有気音'],['そのほか','鼻音・摩擦音など']];
@@ -417,6 +417,7 @@ function match(w){
   if (st.c !== 'all'){ if (st.c === 'none' ? !!w.c : w.c !== st.c) return false; }
   if (st.k !== 'all'){ if (!w.f || String(w.f[0]) !== st.k) return false; }
   if (st.d && !w.d) return false;
+  if (st.a && !w.a) return false;
   if (st.fp && !(w.fp === st.fp || (st.fp === 'その他' && w.fp === '句・慣用'))) return false;
   if (st.pos.size && ![...st.pos].some(g => PG[g].some(x => w.pt.includes(x)))) return false;
   if (st.stg.size && !st.stg.has(String(w.st))) return false;
@@ -512,6 +513,7 @@ function condText(){
   if (st.c !== 'all') c.push('中検 ' + lab(CL, st.c));
   if (st.k !== 'all') c.push('過去問 ' + lab(KL, st.k));
   if (st.d) c.push('同形語だけ');
+  if (st.a) c.push('過去問で加わった語');
   if (st.fp) c.push('初めの品詞 ' + st.fp);
   if (st.pos.size) c.push('品詞 ' + [...st.pos].join('・'));
   if (st.q) c.push(`検索“${st.q}”`);
@@ -608,6 +610,7 @@ $('fq').addEventListener('click', e => { const b = e.target.closest('button'); i
 function paint(){
   $('fp').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', st.pos.has(b.dataset.v)));
   $('fd').setAttribute('aria-pressed', st.d);
+  $('fa').setAttribute('aria-pressed', st.a);
   $('fi').querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', st.ini.has(b.dataset.i)));
   $('ff').querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', fvals(b.dataset.f).every(x => st.fin.has(x))));
   $('fq').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', FG[b.dataset.g].every(x => st.fin.has(x))));
@@ -622,6 +625,7 @@ function activeList(){
   if (st.fp) A.push(['初めの品詞 ' + st.fp, () => st.fp = '']);
   st.pos.forEach(g => A.push([g, () => st.pos.delete(g)]));
   if (st.d) A.push(['同形語だけ', () => st.d = false]);
+  if (st.a) A.push(['過去問で加わった語', () => st.a = false]);
   [...st.stg].sort().forEach(x => A.push([STGL[+x], () => st.stg.delete(x)]));
   [...st.n].sort().forEach(x => A.push([nLab(x), () => st.n.delete(x)]));
   st.t.forEach((t, i) => { if (t) A.push([`${i+1}音節目 ${t === '5' ? '軽声' : t + '声'}`, () => st.t[i] = '']); });
@@ -649,6 +653,7 @@ $('reset').addEventListener('click', () => {
   sync(); again();
 });
 $('fd').addEventListener('click', () => { st.d = !st.d; paint(); again(); });
+$('fa').addEventListener('click', () => { st.a = !st.a; paint(); again(); });
 let timer; $('q').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => { st.exact = false; st.q = e.target.value.trim(); again(); }, 150); });
 $('sort').addEventListener('change', e => { st.sort = e.target.value; render(); });
 $('more').addEventListener('click', () => { st.shown += 100; render(); });
@@ -685,8 +690,8 @@ $('t-kako').addEventListener('click', () => { location.hash = 'kakomon'; });
 window.addEventListener('hashchange', () => show(location.hash === '#kakomon' ? 'kako' : 'list'));
 show(location.hash === '#kakomon' ? 'kako' : 'list');
 document.querySelector('#p-kako').addEventListener('click', e => { const b = e.target.closest('button.tl'); if (!b) return;
-  st.q = ''; st.exact = false; $('q').value = ''; st.h = 'all'; st.k = 'all'; st.d = false; st.pos.clear();
-  st.c = b.dataset.c; st.fp = b.dataset.fp; sync(); again();
+  st.q = ''; st.exact = false; $('q').value = ''; st.h = 'all'; st.k = 'all'; st.d = false; st.a = false; st.pos.clear();
+  st.c = b.dataset.c; st.fp = b.dataset.fp || ''; st.a = b.dataset.a === '1'; sync(); again();
   history.replaceState(null, '', location.pathname + location.search); show('list'); $('q').scrollIntoView({block:'start'}); });
 $('freq').addEventListener('click', e => { const b = e.target.closest('button.wchip'); if (!b) return;
   const w = b.dataset.w; $('q').value = w; st.q = w; st.exact = true; again();
