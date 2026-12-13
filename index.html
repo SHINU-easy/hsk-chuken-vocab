@@ -443,7 +443,7 @@ footer h3{font-size:15px;color:var(--ink);margin:14px 0 6px}
     <p style="font-size:13px">資料：HSK日本実施委員会「<a href="https://www.hskj.jp/about/" target="_blank" rel="noopener">HSKとは</a>」「<a href="https://www.hskj.jp/hsk3_info02/" target="_blank" rel="noopener">HSK3.0への移行について</a>」、中国教育部の発表（2021年3月）、中外语言交流合作中心の発表（HSK7-9級、2022年。HSK3.0の試行、2025年12月）。語数は、この一覧が使っている各版の語彙表の序号で確かめました。</p>
     <p>中検の級：上野振宇調べ（中国語検定試験の複数の対策書と過去問の出題回数をもとにまとめたもの。準1級・1級は、その級の過去問の3%以上かつ2回以上に初めて出た語です。日本中国語検定協会の公式の語彙表ではありません）。</p>
     <p>過去問の★：中国語検定試験の過去問（第58〜119回、準4級は第86〜88回も含む）で、その語が出た回の割合です。★★★★＝50%以上、★★★＝20%以上、★★＝5%以上、★＝5%未満で1回以上。中検級がある語はその級の過去問で、ない語はいちばん多く出た級の過去問で数えています。試験問題の文章は載せていません。資料：日本中国語検定協会 中国語検定試験 第58〜119回の試験問題・リスニング原稿（準4級〜1級）。集計：上野振宇（Claudeと共同）。試験問題そのものは、<a href="https://www.chuken.gr.jp/tcp/test" target="_blank" rel="noopener">協会のサイト</a>で公開されている回をご覧ください。</p>
-    <p>「HSK3.0 ○級」「HSK2.0」の印：2025年版にも中検の級にもない語で、《国际中文教育中文水平等级标准》（2021年）またはHSK2.0の語彙表にあった語です。HSKの級で「なし」を選ぶと出ます。</p>
+    <p>「2021年標準 ○級」「HSK2.0」の印：HSK3.0（2025年版）にも中検の級にもない語で、《国际中文教育中文水平等级标准》（2021年）またはHSK2.0の語彙表にあった語です。「2021年標準」の級は、2025年版の級とは別のものです。HSKの級で「なし」を選ぶと出ます。</p>
     <p>日本語訳・英訳・日中同形語の注記：上野振宇がClaudeと共同で作成した独自の訳語です。意味は品詞ごとに行を分け、「品詞：意味」の形で示しています。品詞の札の「HSK4級」などは、その用法がHSKのその級で加わることを示します。品詞の「離合」は間に語が入る動詞、「補語」は動詞＋補語の形の語です。</p>
     <p>子音・母音で絞り込む：子音は発音する場所（くちびる＝唇音 など）と息の出し方（無気音・有気音）の表、母音は「i・u・ü が付かない／i・u・ü で始まる」（開口呼・斉歯呼・合口呼・撮口呼）の表から、1つずつでもまとめてでも選べます。「どの音節で」を選ぶと、その音節の子音・母音だけで探します。-i は2種類あり、zhi・chi・shi・ri の i と zi・ci・si の i は別々に選べます（どちらも i とは違う音です）。</p>
     <p>発音学習の段階：指導書の順に、①基本母音 ②3つの「i」・儿化 ③二重母音 ④三重母音 ⑤鼻母音 としています。段階はいくつでも選べ、①〜③を選ぶと、③までに学ぶ母音だけでできた語が出ます。音節の数もいくつでも選べます（5音節以上の句は漢字の数で数えています）。声調は本来の声調で示し、変調は反映していません。</p>
@@ -583,13 +583,14 @@ function senseRows0(p, j, e){
 }
 const senseHTML = r => r.only ? `<p class="sense ens"><span class="en">${esc(r.en)}</span></p>`
   : `<p class="sense"><span class="pl${r.lab.length > 6 ? ' long' : ''}">${esc(r.lab)}${r.rd ? `<small>${esc(r.rd)}</small>` : ''}${r.lv ? `<small>HSK${esc(r.lv)}</small>` : ''}</span><span class="tx">${esc(r.ja)}${r.sub ? `<span class="sb">＊${esc(r.sub)}</span>` : ''}${r.en ? `<span class="en">${esc(r.en)}</span>` : ''}</span></p>`;
+const olab = o => o.startsWith('3.0 ') ? '2021年標準 ' + o.slice(4) : 'HSK' + o;
 function item(w){
   const senses = `<div class="ss">${w.s.flatMap(([p,j,e]) => senseRows(p, j, e)).map(senseHTML).join('')}</div>`;
   const dk = w.d ? `<div class="dk"><b>同形・${esc(w.d[0])}</b>${esc(w.d[1])}</div>` : '';
   const hb = w.h ? `<span class="badge" title="HSK2025 序号${esc(w.n)}">HSK ${w.h === 7 ? '7-9' : w.h}級</span>` : '';
   const cb = w.c ? `<span class="badge ck">中検 ${esc(w.c)}級</span>` : '';
   const kb = (w.f && w.f[0] >= 2) ? `<span class="badge kk" title="中検${esc(w.f[2]||'')}の過去問（第58〜119回）で出た回の割合 ${(w.f[1]*100).toFixed(1)}%">過去問${'★'.repeat(w.f[0]-1)}</span>` : '';
-  const ob = (!w.h && !w.c && w.o) ? `<span class="badge old" title="HSK2025年版にも中検の級にもない語（旧版のHSKの級）">HSK${esc(w.o)}</span>` : '';
+  const ob = (!w.h && !w.c && w.o) ? `<span class="badge old" title="HSK3.0（2025年版）にも中検の級にもない語。2021年の《国际中文教育中文水平等级标准》またはHSK2.0の級">${esc(olab(w.o))}</span>` : '';
   const head = w.w.split('|')[0];
   const links = `<div class="links">${DICT.map(([t,u], j) => w.L && w.L[j] ? `<a href="${u}${encodeURIComponent(w.L[j])}" target="_blank" rel="noopener">${t}</a>` : '').join('')}<a href="${tango(w)}" target="_blank" rel="noopener">TANゴ</a></div>`;
   const sb = w.st ? `<span class="stg" title="発音学習の段階">発音${STG[w.st]}・${esc(w.tn.map(t => t === 5 ? '軽' : t).join('-'))}声</span>` : '';
@@ -619,7 +620,7 @@ function condText(){
 }
 function buildPrint(){
   const R = current(), en = $('pen').checked, blank = $('pblank').checked, pnb = $('pnb').checked, pcp = $('pcp').checked;
-  const lv = w => [w.h ? 'HSK' + (w.h === 7 ? '7-9' : w.h) : (w.o ? 'HSK' + w.o : ''), w.c ? '中検' + w.c : ''].filter(Boolean).join('<br>');
+  const lv = w => [w.h ? 'HSK' + (w.h === 7 ? '7-9' : w.h) : (w.o ? olab(w.o) : ''), w.c ? '中検' + w.c : ''].filter(Boolean).join('<br>');
   // 品詞ごとに1行。品詞と意味の高さをそろえ、No.・中国語・拼音・級は縦につなぐ
   const plab = r => esc(r.lab) + (r.rd ? `<small>${esc(r.rd)}</small>` : '') + (r.lv ? `<small>HSK${esc(r.lv)}</small>` : '');
   const rows = R.map((w, i) => {
