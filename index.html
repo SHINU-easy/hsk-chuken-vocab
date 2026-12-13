@@ -115,7 +115,7 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:b
 <header class="band">
   <div class="wrap">
     <h1>HSK・中検 語彙一覧</h1>
-    <p class="lead">HSK2025年版の全級（1〜9級）と中国語検定の準4級〜1級の語、さらに2025年版で外れたHSK3.0・2.0の語に、日本語訳・英訳を付けました。日本語と字が同じでも意味が違う語には<span style="color:var(--red);font-weight:700">同形</span>の印があります。</p>
+    <p class="lead">HSK3.0（《HSK考试大纲》2025年版）の全級（1〜9級）と中国語検定の準4級〜1級の語、さらに2025年版で外れた語（2021年の《国际中文教育中文水平等级标准》とHSK2.0の語）に、日本語訳・英訳を付けました。日本語と字が同じでも意味が違う語には<span style="color:var(--red);font-weight:700">同形</span>の印があります。</p>
     <div class="tabs" role="tablist" aria-label="ページの切り替え">
       <button class="tab" role="tab" id="t-list" aria-controls="p-list" aria-selected="true">語彙一覧</button>
       <button class="tab" role="tab" id="t-kako" aria-controls="p-kako" aria-selected="false">中検過去問分析</button>
@@ -413,14 +413,37 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
 footer{background:var(--panel);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer h2{font-size:17px;color:var(--ink);margin:0 0 8px}
 footer p{margin:0 0 10px;max-width:78ch}
+footer h3{font-size:15px;color:var(--ink);margin:14px 0 6px}
+.hist{border-collapse:collapse;margin:0 0 12px;font-size:13px;max-width:100%}
+.hist th,.hist td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.hist th{background:var(--bg,#fff);color:var(--ink);white-space:nowrap}
+.hist td:first-child{white-space:nowrap}
+@media (max-width:640px){.hist{font-size:12px}.hist th,.hist td{padding:3px 5px}}
 </style>
 <footer class="band">
   <div class="wrap">
     <h2>出典と利用について</h2>
     <p>HSKの級・序号：中外语言交流合作中心《HSK考试大纲》（2025年版、《国际中文教育中文水平等级标准》に基づく）による。HSKの試験については、<a href="https://www.hskj.jp/about/" target="_blank" rel="noopener">HSK日本実施委員会のサイト</a>をご覧ください。</p>
+    <h3>HSKの版について：この一覧はHSK3.0に準じています</h3>
+    <p>この一覧のHSKの級と序号は、HSK3.0の試験の範囲を定めた《HSK考试大纲》2025年版によるものです。日本では、2027年1月の試験からHSK3.0で実施されます（2026年の試験はHSK2.0。<a href="https://www.hskj.jp/hsk3_info02/" target="_blank" rel="noopener">HSK日本実施委員会のお知らせ</a>、2026年11月10日）。HSK2.0の級で学んでいる人は、級の数字が同じでも語の範囲が違うことに注意してください。</p>
+    <table class="hist">
+      <caption style="text-align:left;font-weight:700;color:var(--ink);padding:0 0 4px">HSKの移り変わり（略歴）</caption>
+      <thead><tr><th>年</th><th>版</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>1984年〜</td><td>旧HSK（いわゆるHSK1.0）</td><td>北京語言学院（現・北京語言大学）が開発を始め、中国で1990年、海外で1991年から実施。基礎・初中等・高等の3つの試験に分かれ、1〜11級。</td></tr>
+        <tr><td>2009年〜</td><td>新HSK（HSK2.0）</td><td>2009年に発表、2010年から実施。筆記は1〜6級（口頭試験HSKKは初級・中級・高級）。語数は累計で1級150・2級300・3級600・4級1,200・5級2,500・6級5,000語。</td></tr>
+        <tr><td>2021年</td><td>《国际中文教育中文水平等级标准》</td><td>3月に発表、7月1日に施行。初等（1〜3級）・中等（4〜6級）・高等（7〜9級）の「三等九級」。語数は11,092語。</td></tr>
+        <tr><td>2022年</td><td>HSK7-9級の試験</td><td>11月26日に初めて実施。1回の試験の成績で7・8・9級を判定。</td></tr>
+        <tr><td>2023年</td><td>名称の変更</td><td>成績報告の試験名が“汉语水平考试”から“中文水平考试”に（成績の効力は変わらない）。</td></tr>
+        <tr><td>2025年</td><td>《HSK考试大纲》2025年版（HSK3.0）</td><td>11月に公表。語数は累計で1級300・2級500・3級1,000・4級2,000・5級3,600・6級5,400・7-9級11,000語。<b>この一覧の「HSKの級」はこれによります。</b></td></tr>
+        <tr><td>2026年</td><td>HSK3.0の試行</td><td>1月31日、世界の一部の会場で1〜6級の新しい試験を試行。</td></tr>
+        <tr><td>2027年</td><td>日本でHSK3.0へ</td><td>1月の試験からHSK3.0で実施。口頭試験は「3級口語〜6級口語」の4段階に分かれる予定。</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px">資料：HSK日本実施委員会「<a href="https://www.hskj.jp/about/" target="_blank" rel="noopener">HSKとは</a>」「<a href="https://www.hskj.jp/hsk3_info02/" target="_blank" rel="noopener">HSK3.0への移行について</a>」、中国教育部の発表（2021年3月）、中外语言交流合作中心の発表（HSK7-9級、2022年。HSK3.0の試行、2025年12月）。語数は、この一覧が使っている各版の語彙表の序号で確かめました。</p>
     <p>中検の級：上野振宇調べ（中国語検定試験の複数の対策書と過去問の出題回数をもとにまとめたもの。準1級・1級は、その級の過去問の3%以上かつ2回以上に初めて出た語です。日本中国語検定協会の公式の語彙表ではありません）。</p>
     <p>過去問の★：中国語検定試験の過去問（第58〜119回、準4級は第86〜88回も含む）で、その語が出た回の割合です。★★★★＝50%以上、★★★＝20%以上、★★＝5%以上、★＝5%未満で1回以上。中検級がある語はその級の過去問で、ない語はいちばん多く出た級の過去問で数えています。試験問題の文章は載せていません。資料：日本中国語検定協会 中国語検定試験 第58〜119回の試験問題・リスニング原稿（準4級〜1級）。集計：上野振宇（Claudeと共同）。試験問題そのものは、<a href="https://www.chuken.gr.jp/tcp/test" target="_blank" rel="noopener">協会のサイト</a>で公開されている回をご覧ください。</p>
-    <p>「HSK3.0 ○級」「HSK2.0」の印：2025年版にも中検の級にもない語で、《国际中文教育中文水平等级标准》（2021年、HSK3.0）またはHSK2.0の語彙表にあった語です。HSKの級で「なし」を選ぶと出ます。</p>
+    <p>「HSK3.0 ○級」「HSK2.0」の印：2025年版にも中検の級にもない語で、《国际中文教育中文水平等级标准》（2021年）またはHSK2.0の語彙表にあった語です。HSKの級で「なし」を選ぶと出ます。</p>
     <p>日本語訳・英訳・日中同形語の注記：上野振宇がClaudeと共同で作成した独自の訳語です。意味は品詞ごとに行を分け、「品詞：意味」の形で示しています。品詞の札の「HSK4級」などは、その用法がHSKのその級で加わることを示します。品詞の「離合」は間に語が入る動詞、「補語」は動詞＋補語の形の語です。</p>
     <p>子音・母音で絞り込む：子音は発音する場所（くちびる＝唇音 など）と息の出し方（無気音・有気音）の表、母音は「i・u・ü が付かない／i・u・ü で始まる」（開口呼・斉歯呼・合口呼・撮口呼）の表から、1つずつでもまとめてでも選べます。「どの音節で」を選ぶと、その音節の子音・母音だけで探します。-i は2種類あり、zhi・chi・shi・ri の i と zi・ci・si の i は別々に選べます（どちらも i とは違う音です）。</p>
     <p>発音学習の段階：指導書の順に、①基本母音 ②3つの「i」・儿化 ③二重母音 ④三重母音 ⑤鼻母音 としています。段階はいくつでも選べ、①〜③を選ぶと、③までに学ぶ母音だけでできた語が出ます。音節の数もいくつでも選べます（5音節以上の句は漢字の数で数えています）。声調は本来の声調で示し、変調は反映していません。</p>
@@ -429,7 +452,7 @@ footer p{margin:0 0 10px;max-width:78ch}
     <p>辞書へのリンク：コトバンク（小学館『中日辞典』）・Weblio（白水社『中国語辞典』）・中国語辞典TANゴの、その語の項目へ移動します。コトバンクとWeblioは、辞書に項目がない語にはリンクを付けていません。TANゴは、項目がない語では検索結果の画面になることがあります。各サイトの内容はそれぞれのサイトのものです。</p>
     <p>利用条件：学校教育・ご自身の学習には自由にお使いください。商用で利用する場合は、上野振宇へご一報ください。</p>
     <p>公開している場所：<a href="https://shinu-easy.github.io/hsk-chuken-vocab/" target="_blank" rel="noopener">GitHub Pages（印刷はこちらから）</a>／<a href="https://claude.ai/artifact/39FmnB6zspmKkwmB8U9ieR" target="_blank" rel="noopener">claude.ai</a>。どちらも同じ内容です。</p>
-    <p>© 上野振宇（Shin'u UENO）　2026年12月12日更新</p>
+    <p>© 上野振宇（Shin'u UENO）　2026年12月14日更新</p>
   </div>
 </footer>
 
