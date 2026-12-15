@@ -314,6 +314,12 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
 #p-kotsu .gmt.on td.pc small{display:block;color:var(--mute)}
 #p-kotsu .gmt.on td.eg{width:27%;min-width:11em}
 #p-kotsu .gmt.on td.eg span{display:block;white-space:nowrap;margin:0;line-height:1.6}
+#p-kotsu .gmt.dj td{vertical-align:middle}
+#p-kotsu .gmt.dj td.zh{width:7em}
+#p-kotsu .gmt.ps{width:auto;min-width:0}
+#p-kotsu .gmt.ps td.zh{padding-right:28px}
+#p-kotsu .gmt.ny td:not(:first-child),#p-kotsu .gmt.ny th:not(:first-child){text-align:right;width:6em}
+@media (max-width:700px){#p-kotsu .gmt{min-width:0}#p-kotsu .gmt.wide{min-width:640px}#p-kotsu .gmt td:first-child{white-space:normal}#p-kotsu .gmt td.zh{white-space:nowrap}#p-kotsu .gmt.on thead{display:none}#p-kotsu .gmt.on tr{display:grid;grid-template-columns:auto 1fr 1fr;border-bottom:1px solid var(--line)}#p-kotsu .gmt.on td{border-bottom:0}#p-kotsu .gmt.on td:first-child{grid-column:1/-1;min-width:0;width:auto;font-weight:700;padding-bottom:2px}#p-kotsu .gmt.on td.eg{min-width:0;width:auto}#p-kotsu .gmt.on td.pc{width:auto}#p-kotsu .gmt.on td.eg::before{display:block;font-size:12px;color:var(--mute)}#p-kotsu .gmt.on td.eg:nth-child(3)::before{content:'例'}#p-kotsu .gmt.on td.eg:nth-child(4)::before{content:'例外の例'}#p-kotsu .gmt.on td.eg span{white-space:normal}#p-kotsu .gmt td.zh{font-size:18px}#p-kotsu .gmt td.zh[style]{white-space:normal}}
 .xt{border-collapse:collapse;font-size:14px}
 .xt th,.xt td{padding:6px 8px;text-align:center;border:1px solid var(--bg);min-width:48px}
 .xt th:first-child{text-align:left;white-space:nowrap}
@@ -998,7 +1004,7 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
 
     <h2>漢文の句法と現代中国語（23項目）</h2>
     <p>中学・高校の漢文で習う句法の多くは、現代中国語の文法や書き言葉に残っています。返って読む字の語順、再読文字、使役・受身・比較などを、漢文の例と並べました。意味が変わった語には「注意」を付けています。</p>
-    <div class="scroll"><table class="gmt">
+    <div class="scroll"><table class="gmt wide">
       <thead><tr><th>区分</th><th>漢文の句形</th><th>漢文の例</th><th>現代中国語</th><th>コツ・注意</th></tr></thead><tbody>
       <tr><td>返読文字</td><td>不（〜ず）</td><td>人不知而不慍（人知らずして慍みず。論語・学而）</td><td class="zh" style="font-size:16px">不</td><td>漢文で下から返って読む字は、中国語では動詞の前に置く語。“不知道”の語順は漢文と同じ。</td></tr>
       <tr><td>返読文字</td><td>有・無（〜有り・〜無し）</td><td>有朋自遠方来（朋有り遠方より来たる。論語・学而）</td><td class="zh" style="font-size:16px">有・无</td><td>「有り」「無し」も下から返る字。中国語でも“有朋友”“无人”と、あるもの・ないものを後ろに置く。</td></tr>
@@ -1114,19 +1120,19 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
     <h2>漢詩と中国語の発音：押韻・平仄・入声</h2>
     <p>漢詩は、句の終わりの字の母音をそろえ（押韻）、声調の高低を組み合わせて（平仄）作られています。今の中国語の発音と、日本語の音読みの両方を手がかりにすると、詩のしくみが見えてきます。</p>
     <h3>春暁（孟浩然）</h3>
-    <div class="scroll"><table class="gmt"><tbody><tr><td class="zh">春眠不觉晓</td><td>chūn mián bù jué xiǎo</td></tr><tr><td class="zh">处处闻啼鸟</td><td>chùchù wén tí niǎo</td></tr><tr><td class="zh">夜来风雨声</td><td>yè lái fēng yǔ shēng</td></tr><tr><td class="zh">花落知多少</td><td>huā luò zhī duōshǎo</td></tr></tbody></table></div>
+    <div class="scroll"><table class="gmt ps"><tbody><tr><td class="zh">春眠不觉晓</td><td>chūn mián bù jué xiǎo</td></tr><tr><td class="zh">处处闻啼鸟</td><td>chùchù wén tí niǎo</td></tr><tr><td class="zh">夜来风雨声</td><td>yè lái fēng yǔ shēng</td></tr><tr><td class="zh">花落知多少</td><td>huā luò zhī duōshǎo</td></tr></tbody></table></div>
     <p><b>韻</b>：晓 xiǎo・鸟 niǎo・少 shǎo（音読み：ギョウ・チョウ・ショウ）。第1・2・4句の終わりが -ao でそろう。音読みでも「〜ョウ」でそろう。</p>
     <h3>山行（杜牧）</h3>
-    <div class="scroll"><table class="gmt"><tbody><tr><td class="zh">远上寒山石径斜</td><td>yuǎn shàng hánshān shíjìng xié</td></tr><tr><td class="zh">白云生处有人家</td><td>báiyún shēng chù yǒu rénjiā</td></tr><tr><td class="zh">停车坐爱枫林晚</td><td>tíng chē zuò ài fēnglín wǎn</td></tr><tr><td class="zh">霜叶红于二月花</td><td>shuāngyè hóng yú èryuè huā</td></tr></tbody></table></div>
+    <div class="scroll"><table class="gmt ps"><tbody><tr><td class="zh">远上寒山石径斜</td><td>yuǎn shàng hánshān shíjìng xié</td></tr><tr><td class="zh">白云生处有人家</td><td>báiyún shēng chù yǒu rénjiā</td></tr><tr><td class="zh">停车坐爱枫林晚</td><td>tíng chē zuò ài fēnglín wǎn</td></tr><tr><td class="zh">霜叶红于二月花</td><td>shuāngyè hóng yú èryuè huā</td></tr></tbody></table></div>
     <p><b>韻</b>：斜 xié・家 jiā・花 huā（音読み：シャ・カ・カ）。今の発音では“斜”xié だけがずれるが、音読みでは「シャ・カ・カ」と -a でそろう。そのため、韻に合わせて xiá と読むこともある。</p>
     <h3>江雪（柳宗元）</h3>
-    <div class="scroll"><table class="gmt"><tbody><tr><td class="zh">千山鸟飞绝</td><td>qiān shān niǎo fēi jué</td></tr><tr><td class="zh">万径人踪灭</td><td>wàn jìng rén zōng miè</td></tr><tr><td class="zh">孤舟蓑笠翁</td><td>gū zhōu suō lì wēng</td></tr><tr><td class="zh">独钓寒江雪</td><td>dú diào hán jiāng xuě</td></tr></tbody></table></div>
+    <div class="scroll"><table class="gmt ps"><tbody><tr><td class="zh">千山鸟飞绝</td><td>qiān shān niǎo fēi jué</td></tr><tr><td class="zh">万径人踪灭</td><td>wàn jìng rén zōng miè</td></tr><tr><td class="zh">孤舟蓑笠翁</td><td>gū zhōu suō lì wēng</td></tr><tr><td class="zh">独钓寒江雪</td><td>dú diào hán jiāng xuě</td></tr></tbody></table></div>
     <p><b>韻</b>：绝 jué・灭 miè・雪 xuě（音読み：ゼツ・メツ・セツ）。入声（-t で終わる音）の字で韻を踏む詩。今の発音では声調がばらばらだが、音読みでは「〜ツ」でそろう。</p>
 
     <h3>入声：音読みに残る昔の音</h3>
     <p>唐の時代の発音には、-p・-t・-k で短く終わる音（入声）がありました。日本語の音読みでは、この音が「ツ・チ・ク・キ」（昔のかなづかいでは「フ」も）として残っています（八＝ハチ、国＝コク、雪＝セツ）。今の中国語（普通話）では入声がなくなり、4つの声調に分かれました。語彙表の語に使われる字で数えると、次のとおりです。</p>
-    <div class="scroll"><table class="gmt">
-      <thead><tr><th>字</th><th>字数</th><th>第1声</th><th>第2声</th><th>第3声</th><th>第4声</th></tr></thead><tbody><tr><td>音読みが「ツ・チ・ク・キ」で終わる字（入声）</td><td>349</td><td>16%</td><td>28%</td><td>7%</td><td>48%</td></tr><tr><td>そのほかの字</td><td>1859</td><td>24%</td><td>24%</td><td>18%</td><td>34%</td></tr><tr><td>入声のうち、音読みがマ・ナ・ラ・ヤ・ワ行で始まる字</td><td>48</td><td>2%</td><td>2%</td><td>2%</td><td>94%</td></tr></tbody></table></div>
+    <div class="scroll"><table class="gmt ny">
+      <thead><tr><th>字の種類</th><th>字数</th><th>第1声</th><th>第2声</th><th>第3声</th><th>第4声</th></tr></thead><tbody><tr><td>音読みが「ツ・チ・ク・キ」で終わる字（入声）</td><td>349</td><td>16%</td><td>28%</td><td>7%</td><td>48%</td></tr><tr><td>そのほかの字</td><td>1859</td><td>24%</td><td>24%</td><td>18%</td><td>34%</td></tr><tr><td>入声のうち、音読みがマ・ナ・ラ・ヤ・ワ行で始まる字</td><td>48</td><td>2%</td><td>2%</td><td>2%</td><td>94%</td></tr></tbody></table></div>
     <p>入声の字は第4声が多く、第3声は少なめです。特に、音読みがマ・ナ・ラ・ヤ・ワ行で始まる入声の字（力＝リョク＝lì、日＝ニチ＝rì、目＝モク＝mù、热（熱）＝ネツ＝rè など）は、94%が第4声です。</p>
     <h3>平仄：今の声調と音読みで見分ける</h3>
     <p>平仄の「平」は昔の平声で、今の第1声・第2声にほぼあたります。「仄」は上声・去声・入声で、今の第3声・第4声と、入声だった字です。入声の字の44%は今は第1声・第2声なので、今の声調だけで見ると「平」に見えてしまいます。音読みが「ツ・チ・ク・キ」で終わる字は、今の声調が第1声・第2声でも「仄」と考えます。例：“白”bái（ハク。山行「白云」）、“石”shí（セキ。山行「石径」）、“觉”jué（カク。春暁「不觉」）、“独”dú（ドク。江雪「独钓」）、“国”guó（コク）、“学”xué（ガク）、“一”yī（イチ）、“出”chū（シュツ）。</p>
@@ -1134,23 +1140,23 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
 
     <h2>数字の大字：中国と日本</h2>
     <p>大字（だいじ）は、書き足して別の数に変えられないようにする、画数の多い数字の字です。中国では小切手や領収書などの金額を大字（“大写”）で書く決まりがあり、“一”“二（两）”“十”“廿”“毛”“另”などは使えません。金額が“元”で終わるときは、最後に“整”（または“正”）を付けます（例：“人民币壹万贰仟元整”）。日本では、戸籍に年月日を書くときに「壱・弐・参・拾」を使う決まりがあります。</p>
-    <div class="scroll"><table class="gmt">
+    <div class="scroll"><table class="gmt dj wide">
       <thead><tr><th>数</th><th>ふつうの字</th><th>中国の大写</th><th>日本の大字</th><th>メモ</th></tr></thead><tbody>
-      <tr><td>0</td><td class="zh">零</td><td class="zh">零</td><td style="font-size:18px">―</td><td></td></tr>
-      <tr><td>1</td><td class="zh">一</td><td class="zh">壹</td><td style="font-size:18px">壱</td><td>日本の戸籍の年月日に使う</td></tr>
-      <tr><td>2</td><td class="zh">二（两）</td><td class="zh">贰</td><td style="font-size:18px">弐</td><td>日本の戸籍の年月日に使う。中国では“两”も“贰”</td></tr>
-      <tr><td>3</td><td class="zh">三</td><td class="zh">叁</td><td style="font-size:18px">参</td><td>日本の戸籍の年月日に使う</td></tr>
-      <tr><td>4</td><td class="zh">四</td><td class="zh">肆</td><td style="font-size:18px">肆</td><td></td></tr>
-      <tr><td>5</td><td class="zh">五</td><td class="zh">伍</td><td style="font-size:18px">伍</td><td></td></tr>
-      <tr><td>6</td><td class="zh">六</td><td class="zh">陆</td><td style="font-size:18px">陸</td><td></td></tr>
-      <tr><td>7</td><td class="zh">七</td><td class="zh">柒</td><td style="font-size:18px">漆</td><td></td></tr>
-      <tr><td>8</td><td class="zh">八</td><td class="zh">捌</td><td style="font-size:18px">捌</td><td></td></tr>
-      <tr><td>9</td><td class="zh">九</td><td class="zh">玖</td><td style="font-size:18px">玖</td><td></td></tr>
-      <tr><td>10</td><td class="zh">十</td><td class="zh">拾</td><td style="font-size:18px">拾</td><td>日本の戸籍の年月日に使う</td></tr>
-      <tr><td>100</td><td class="zh">百</td><td class="zh">佰</td><td style="font-size:18px">佰・陌</td><td></td></tr>
-      <tr><td>1000</td><td class="zh">千</td><td class="zh">仟</td><td style="font-size:18px">仟・阡</td><td></td></tr>
-      <tr><td>1万</td><td class="zh">万</td><td class="zh">万（萬）</td><td style="font-size:18px">萬</td><td>中国は“万”のまま</td></tr>
-      <tr><td>1億</td><td class="zh">亿</td><td class="zh">亿（億）</td><td style="font-size:18px">―</td><td>中国は“亿”のまま</td></tr>
+      <tr><td>0</td><td class="zh">零</td><td class="zh">零</td><td class="zh">―</td><td></td></tr>
+      <tr><td>1</td><td class="zh">一</td><td class="zh">壹</td><td class="zh">壱</td><td>日本の戸籍の年月日に使う</td></tr>
+      <tr><td>2</td><td class="zh">二（两）</td><td class="zh">贰</td><td class="zh">弐</td><td>日本の戸籍の年月日に使う。中国では“两”も“贰”</td></tr>
+      <tr><td>3</td><td class="zh">三</td><td class="zh">叁</td><td class="zh">参</td><td>日本の戸籍の年月日に使う</td></tr>
+      <tr><td>4</td><td class="zh">四</td><td class="zh">肆</td><td class="zh">肆</td><td></td></tr>
+      <tr><td>5</td><td class="zh">五</td><td class="zh">伍</td><td class="zh">伍</td><td></td></tr>
+      <tr><td>6</td><td class="zh">六</td><td class="zh">陆</td><td class="zh">陸</td><td></td></tr>
+      <tr><td>7</td><td class="zh">七</td><td class="zh">柒</td><td class="zh">漆</td><td></td></tr>
+      <tr><td>8</td><td class="zh">八</td><td class="zh">捌</td><td class="zh">捌</td><td></td></tr>
+      <tr><td>9</td><td class="zh">九</td><td class="zh">玖</td><td class="zh">玖</td><td></td></tr>
+      <tr><td>10</td><td class="zh">十</td><td class="zh">拾</td><td class="zh">拾</td><td>日本の戸籍の年月日に使う</td></tr>
+      <tr><td>100</td><td class="zh">百</td><td class="zh">佰</td><td class="zh">佰・陌</td><td></td></tr>
+      <tr><td>1000</td><td class="zh">千</td><td class="zh">仟</td><td class="zh">仟・阡</td><td></td></tr>
+      <tr><td>1万</td><td class="zh">万</td><td class="zh">万（萬）</td><td class="zh">萬</td><td>中国は“万”のまま</td></tr>
+      <tr><td>1億</td><td class="zh">亿</td><td class="zh">亿（億）</td><td class="zh">―</td><td>中国は“亿”のまま</td></tr>
     </tbody></table></div>
     <p class="src">中国：中国人民銀行《支付结算办法》附一「正确填写票据和结算凭证的基本规定」。日本：戸籍法施行規則第31条第2項。「肆」より後の日本の大字は、日中漢字データ（Unicode の Unihan の大字の設定）によります。日本で法令が決めている大字は「壱・弐・参・拾」だけです。</p>
     <p class="src">日本語の音読みは、上野振宇作成の日中漢字データ（常用漢字表の音訓と、人名用漢字のために作った音訓）によります。読み分けの拼音は、語彙表の語の拼音と日中漢字データの読みの両方にある読みだけを使っています。（2026-12-15）</p>
