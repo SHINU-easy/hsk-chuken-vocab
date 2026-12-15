@@ -309,6 +309,11 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
 #p-kotsu p,#p-kotsu li{max-width:78ch}
 #p-kotsu .gmt td.zh{font-size:20px;white-space:nowrap}
 #p-kotsu .gmt td:first-child{white-space:nowrap}
+#p-kotsu .gmt.on td:first-child{white-space:normal;width:40%;min-width:16em}
+#p-kotsu .gmt.on td.pc{white-space:nowrap;width:7em}
+#p-kotsu .gmt.on td.pc small{display:block;color:var(--mute)}
+#p-kotsu .gmt.on td.eg{width:27%;min-width:11em}
+#p-kotsu .gmt.on td.eg span{display:block;white-space:nowrap;margin:0;line-height:1.6}
 .xt{border-collapse:collapse;font-size:14px}
 .xt th,.xt td{padding:6px 8px;text-align:center;border:1px solid var(--bg);min-width:48px}
 .xt th:first-child{text-align:left;white-space:nowrap}
@@ -575,20 +580,20 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
 
     <h2>音読みとピンインの決まった対応</h2>
     <p>日本語の音読みとピンインには、決まった対応があります。語彙表の語に使われる字のうち、日本の字と音読みがある2,208字で、第1の音読みと第1のピンインを比べました。割合が9割をこえる対応は、知らない字の読みを考えるときの手がかりになります。</p>
-    <div class="scroll"><table class="gmt">
+    <div class="scroll"><table class="gmt on">
       <thead><tr><th>対応</th><th>あてはまる割合</th><th>例</th><th>例外の例</th></tr></thead><tbody>
-      <tr><td>音読みが「ツ・チ・ク・キ」で終わる字（入声の字：ハツ・カク・テキなど）は、ピンインが -n・-ng で終わらない</td><td>100%<small>348/349字</small></td><td>一＝yi（イチ）、出＝chu（シュツ）、发＝fa（ハツ）</td><td>欠＝qian（ケツ）</td></tr>
-      <tr><td>音読みが「ン」で終わる字は、ピンインが -n で終わる</td><td>99%<small>458/463字</small></td><td>人＝ren（ジン）、心＝xin（シン）、面＝mian（メン）</td><td>还＝hai（カン）、洗＝xi（セン）、瓶＝ping（ビン）</td></tr>
-      <tr><td>音読みがラ行で始まる字は、ピンインが l で始まることが多い</td><td>99%<small>125/126字</small></td><td>力＝li（リョク）、来＝lai（ライ）、理＝li（リ）</td><td>弄＝nong（ロウ）</td></tr>
-      <tr><td>音読みがマ行で始まる字は、ピンインが m・w で始まることが多い</td><td>98%<small>59/60字</small></td><td>无＝wu（ム）、面＝mian（メン）、名＝ming（メイ）</td><td>耗＝hao（モウ）</td></tr>
-      <tr><td>音読みがカ行・ガ行で始まる字は、ピンインが g・k・h・j・q・x で始まることが多い</td><td>87%<small>492/566字</small></td><td>下＝xia（カ）、气＝qi（キ）、开＝kai（カイ）</td><td>外＝wai（ガイ）、眼＝yan（ガン）、业＝ye（ギョウ）</td></tr>
-      <tr><td>音読みがハ行・バ行で始まる字は、ピンインが b・p・f で始まることが多い</td><td>79%<small>235/296字</small></td><td>不＝bu（フ）、发＝fa（ハツ）、分＝fen（ブン）</td><td>物＝wu（ブツ）、美＝mei（ビ）、文＝wen（ブン）</td></tr>
-      <tr><td>音読みが「〜ュウ」「〜ウ」（シュウ・チュウ・ユウ・クウなど）の字は、ピンインが -ng で終わらないものが多い</td><td>75%<small>82/110字</small></td><td>有＝you（ユウ）、流＝liu（リュウ）、收＝shou（シュウ）</td><td>重＝zhong（ジュウ）、中＝zhong（チュウ）、风＝feng（フウ）</td></tr>
-      <tr><td>音読みが「ニ」で始まる字（ニン・ニチ・ニク・ニュウなど）は、ピンインが r で始まることが多い</td><td>70%<small>7/10字</small></td><td>日＝ri（ニチ）、入＝ru（ニュウ）、任＝ren（ニン）</td><td>二＝er（ニ）、尿＝niao（ニョウ）、尼＝ni（ニ）</td></tr>
-      <tr><td>音読みが「〜エイ」（セイ・テイ・メイ・ケイ・レイなど）の字は、ピンインが -ng で終わることが多い</td><td>60%<small>84/140字</small></td><td>生＝sheng（セイ）、成＝cheng（セイ）、定＝ding（テイ）</td><td>制＝zhi（セイ）、提＝ti（テイ）、势＝shi（セイ）</td></tr>
-      <tr><td>音読みが「〜オウ」「〜ョウ」（コウ・ソウ・トウ・ショウなど）の字は、ピンインが -ng で終わるものと、-ao・-ou で終わるものに分かれる</td><td>59%<small>276/467字</small></td><td>上＝shang（ジョウ）、动＝dong（ドウ）、行＝hang（コウ）</td><td>头＝tou（トウ）、好＝hao（コウ）、高＝gao（コウ）</td></tr>
-      <tr><td>音読みがガ行で始まる字（ガイ・ガン・ギョウ・ゲンなど）は、ピンインが y・w で始まるか、子音のない音節（ai・e など）のことが多い</td><td>54%<small>56/104字</small></td><td>外＝wai（ガイ）、眼＝yan（ガン）、业＝ye（ギョウ）</td><td>学＝xue（ガク）、合＝he（ゴウ）、现＝xian（ゲン）</td></tr>
-      <tr><td>音読みがバ行で始まる字のうち、呉音のバ行（ブン・ブツ・ボウ・バン・ビなど）は、ピンインが w・m で始まることがある</td><td>53%<small>55/104字</small></td><td>物＝wu（ブツ）、美＝mei（ビ）、文＝wen（ブン）</td><td>分＝fen（ブン）、别＝bie（ベツ）、部＝bu（ブ）</td></tr>
+      <tr><td>音読みが「ツ・チ・ク・キ」で終わる字（入声の字：ハツ・カク・テキなど）は、ピンインが -n・-ng で終わらない</td><td class="pc">100%<small>348/349字</small></td><td class="eg"><span>一＝yi（イチ）</span><span>出＝chu（シュツ）</span><span>发＝fa（ハツ）</span></td><td class="eg"><span>欠＝qian（ケツ）</span></td></tr>
+      <tr><td>音読みが「ン」で終わる字は、ピンインが -n で終わる</td><td class="pc">99%<small>458/463字</small></td><td class="eg"><span>人＝ren（ジン）</span><span>心＝xin（シン）</span><span>面＝mian（メン）</span></td><td class="eg"><span>还＝hai（カン）</span><span>洗＝xi（セン）</span><span>瓶＝ping（ビン）</span></td></tr>
+      <tr><td>音読みがラ行で始まる字は、ピンインが l で始まることが多い</td><td class="pc">99%<small>125/126字</small></td><td class="eg"><span>力＝li（リョク）</span><span>来＝lai（ライ）</span><span>理＝li（リ）</span></td><td class="eg"><span>弄＝nong（ロウ）</span></td></tr>
+      <tr><td>音読みがマ行で始まる字は、ピンインが m・w で始まることが多い</td><td class="pc">98%<small>59/60字</small></td><td class="eg"><span>无＝wu（ム）</span><span>面＝mian（メン）</span><span>名＝ming（メイ）</span></td><td class="eg"><span>耗＝hao（モウ）</span></td></tr>
+      <tr><td>音読みがカ行・ガ行で始まる字は、ピンインが g・k・h・j・q・x で始まることが多い</td><td class="pc">87%<small>492/566字</small></td><td class="eg"><span>下＝xia（カ）</span><span>气＝qi（キ）</span><span>开＝kai（カイ）</span></td><td class="eg"><span>外＝wai（ガイ）</span><span>眼＝yan（ガン）</span><span>业＝ye（ギョウ）</span></td></tr>
+      <tr><td>音読みがハ行・バ行で始まる字は、ピンインが b・p・f で始まることが多い</td><td class="pc">79%<small>235/296字</small></td><td class="eg"><span>不＝bu（フ）</span><span>发＝fa（ハツ）</span><span>分＝fen（ブン）</span></td><td class="eg"><span>物＝wu（ブツ）</span><span>美＝mei（ビ）</span><span>文＝wen（ブン）</span></td></tr>
+      <tr><td>音読みが「〜ュウ」「〜ウ」（シュウ・チュウ・ユウ・クウなど）の字は、ピンインが -ng で終わらないものが多い</td><td class="pc">75%<small>82/110字</small></td><td class="eg"><span>有＝you（ユウ）</span><span>流＝liu（リュウ）</span><span>收＝shou（シュウ）</span></td><td class="eg"><span>重＝zhong（ジュウ）</span><span>中＝zhong（チュウ）</span><span>风＝feng（フウ）</span></td></tr>
+      <tr><td>音読みが「ニ」で始まる字（ニン・ニチ・ニク・ニュウなど）は、ピンインが r で始まることが多い</td><td class="pc">70%<small>7/10字</small></td><td class="eg"><span>日＝ri（ニチ）</span><span>入＝ru（ニュウ）</span><span>任＝ren（ニン）</span></td><td class="eg"><span>二＝er（ニ）</span><span>尿＝niao（ニョウ）</span><span>尼＝ni（ニ）</span></td></tr>
+      <tr><td>音読みが「〜エイ」（セイ・テイ・メイ・ケイ・レイなど）の字は、ピンインが -ng で終わることが多い</td><td class="pc">60%<small>84/140字</small></td><td class="eg"><span>生＝sheng（セイ）</span><span>成＝cheng（セイ）</span><span>定＝ding（テイ）</span></td><td class="eg"><span>制＝zhi（セイ）</span><span>提＝ti（テイ）</span><span>势＝shi（セイ）</span></td></tr>
+      <tr><td>音読みが「〜オウ」「〜ョウ」（コウ・ソウ・トウ・ショウなど）の字は、ピンインが -ng で終わるものと、-ao・-ou で終わるものに分かれる</td><td class="pc">59%<small>276/467字</small></td><td class="eg"><span>上＝shang（ジョウ）</span><span>动＝dong（ドウ）</span><span>行＝hang（コウ）</span></td><td class="eg"><span>头＝tou（トウ）</span><span>好＝hao（コウ）</span><span>高＝gao（コウ）</span></td></tr>
+      <tr><td>音読みがガ行で始まる字（ガイ・ガン・ギョウ・ゲンなど）は、ピンインが y・w で始まるか、子音のない音節（ai・e など）のことが多い</td><td class="pc">54%<small>56/104字</small></td><td class="eg"><span>外＝wai（ガイ）</span><span>眼＝yan（ガン）</span><span>业＝ye（ギョウ）</span></td><td class="eg"><span>学＝xue（ガク）</span><span>合＝he（ゴウ）</span><span>现＝xian（ゲン）</span></td></tr>
+      <tr><td>音読みがバ行で始まる字のうち、呉音のバ行（ブン・ブツ・ボウ・バン・ビなど）は、ピンインが w・m で始まることがある</td><td class="pc">53%<small>55/104字</small></td><td class="eg"><span>物＝wu（ブツ）</span><span>美＝mei（ビ）</span><span>文＝wen（ブン）</span></td><td class="eg"><span>分＝fen（ブン）</span><span>别＝bie（ベツ）</span><span>部＝bu（ブ）</span></td></tr>
     </tbody></table></div>
     <p class="src">「例」は 簡体字＝ピンイン（日本の字の音読み）。音読みが2つ以上ある字は、第1の音読みで数えています。「〜エイ」「〜オウ・〜ョウ」は -ng にならない字も多いので、「多い」としています。</p>
 
