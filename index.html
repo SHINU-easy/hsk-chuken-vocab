@@ -120,6 +120,7 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:b
       <button class="tab" role="tab" id="t-list" aria-controls="p-list" aria-selected="true">語彙一覧</button>
       <button class="tab" role="tab" id="t-kako" aria-controls="p-kako" aria-selected="false">中検過去問分析</button>
       <button class="tab" role="tab" id="t-gram" aria-controls="p-gram" aria-selected="false">HSKと中検の文法</button>
+      <button class="tab" role="tab" id="t-kotsu" aria-controls="p-kotsu" aria-selected="false">覚え方のコツ</button>
     </div>
     <div id="p-list" role="tabpanel" aria-labelledby="t-list">
     <div class="search">
@@ -172,6 +173,7 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:b
       <label><input type="checkbox" id="pblank">訳を空欄にする（単語テスト用）</label>
       <label><input type="checkbox" id="pnb" checked>発音の補足も入れる</label>
       <label><input type="checkbox" id="pcp">「比べてみよう」も入れる</label>
+      <label><input type="checkbox" id="ptp">覚え方のコツも入れる</label>
     </div>
     <p class="pmsg" id="pmsg" hidden></p>
     </div>
@@ -302,6 +304,10 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
 #p-gram h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:40px 0 10px;text-wrap:balance}
 #p-gram h3{font-size:18px;margin:26px 0 8px}
 #p-gram p,#p-gram li{max-width:78ch}
+#p-kotsu{padding-top:4px}
+#p-kotsu h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:40px 0 10px;text-wrap:balance}
+#p-kotsu p,#p-kotsu li{max-width:78ch}
+#p-kotsu .gmt td.zh{font-size:20px;white-space:nowrap}
 .xt{border-collapse:collapse;font-size:14px}
 .xt th,.xt td{padding:6px 8px;text-align:center;border:1px solid var(--bg);min-width:48px}
 .xt th:first-child{text-align:left;white-space:nowrap}
@@ -561,6 +567,251 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
     </ul></div>
   </div>
 </section>
+<!--KOTSU-->
+<section class="band" id="p-kotsu" role="tabpanel" aria-labelledby="t-kotsu" hidden>
+  <div class="wrap">
+    <p style="font-size:18px;margin-top:0">日本語の漢字の知識を使って、中国語の語を覚えるためのコツです。語彙一覧でも、語を開くと「覚え方」「読み分け」「字形」として出ます。</p>
+
+    <h2>音読みとピンインの決まった対応</h2>
+    <p>日本語の音読みとピンインには、決まった対応があります。語彙表の語に使われる字のうち、日本の字と音読みがある2,208字で、第1の音読みと第1のピンインを比べました。割合が9割をこえる対応は、知らない字の読みを考えるときの手がかりになります。</p>
+    <div class="scroll"><table class="gmt">
+      <thead><tr><th>対応</th><th>あてはまる割合</th><th>例</th><th>例外の例</th></tr></thead><tbody>
+      <tr><td>音読みが「ツ・チ・ク・キ」で終わる字（入声の字：ハツ・カク・テキなど）は、ピンインが -n・-ng で終わらない</td><td>100%<small>348/349字</small></td><td>一＝yi（イチ）、出＝chu（シュツ）、发＝fa（ハツ）</td><td>欠＝qian（ケツ）</td></tr>
+      <tr><td>音読みが「ン」で終わる字は、ピンインが -n で終わる</td><td>99%<small>458/463字</small></td><td>人＝ren（ジン）、心＝xin（シン）、面＝mian（メン）</td><td>还＝hai（カン）、洗＝xi（セン）、瓶＝ping（ビン）</td></tr>
+      <tr><td>音読みがラ行で始まる字は、ピンインが l で始まることが多い</td><td>99%<small>125/126字</small></td><td>力＝li（リョク）、来＝lai（ライ）、理＝li（リ）</td><td>弄＝nong（ロウ）</td></tr>
+      <tr><td>音読みがマ行で始まる字は、ピンインが m・w で始まることが多い</td><td>98%<small>59/60字</small></td><td>无＝wu（ム）、面＝mian（メン）、名＝ming（メイ）</td><td>耗＝hao（モウ）</td></tr>
+      <tr><td>音読みがカ行・ガ行で始まる字は、ピンインが g・k・h・j・q・x で始まることが多い</td><td>87%<small>492/566字</small></td><td>下＝xia（カ）、气＝qi（キ）、开＝kai（カイ）</td><td>外＝wai（ガイ）、眼＝yan（ガン）、业＝ye（ギョウ）</td></tr>
+      <tr><td>音読みがハ行・バ行で始まる字は、ピンインが b・p・f で始まることが多い</td><td>79%<small>235/296字</small></td><td>不＝bu（フ）、发＝fa（ハツ）、分＝fen（ブン）</td><td>物＝wu（ブツ）、美＝mei（ビ）、文＝wen（ブン）</td></tr>
+      <tr><td>音読みが「〜ュウ」「〜ウ」（シュウ・チュウ・ユウ・クウなど）の字は、ピンインが -ng で終わらないものが多い</td><td>75%<small>82/110字</small></td><td>有＝you（ユウ）、流＝liu（リュウ）、收＝shou（シュウ）</td><td>重＝zhong（ジュウ）、中＝zhong（チュウ）、风＝feng（フウ）</td></tr>
+      <tr><td>音読みが「ニ」で始まる字（ニン・ニチ・ニク・ニュウなど）は、ピンインが r で始まることが多い</td><td>70%<small>7/10字</small></td><td>日＝ri（ニチ）、入＝ru（ニュウ）、任＝ren（ニン）</td><td>二＝er（ニ）、尿＝niao（ニョウ）、尼＝ni（ニ）</td></tr>
+      <tr><td>音読みが「〜エイ」（セイ・テイ・メイ・ケイ・レイなど）の字は、ピンインが -ng で終わることが多い</td><td>60%<small>84/140字</small></td><td>生＝sheng（セイ）、成＝cheng（セイ）、定＝ding（テイ）</td><td>制＝zhi（セイ）、提＝ti（テイ）、势＝shi（セイ）</td></tr>
+      <tr><td>音読みが「〜オウ」「〜ョウ」（コウ・ソウ・トウ・ショウなど）の字は、ピンインが -ng で終わるものと、-ao・-ou で終わるものに分かれる</td><td>59%<small>276/467字</small></td><td>上＝shang（ジョウ）、动＝dong（ドウ）、行＝hang（コウ）</td><td>头＝tou（トウ）、好＝hao（コウ）、高＝gao（コウ）</td></tr>
+      <tr><td>音読みがガ行で始まる字（ガイ・ガン・ギョウ・ゲンなど）は、ピンインが y・w で始まるか、子音のない音節（ai・e など）のことが多い</td><td>54%<small>56/104字</small></td><td>外＝wai（ガイ）、眼＝yan（ガン）、业＝ye（ギョウ）</td><td>学＝xue（ガク）、合＝he（ゴウ）、现＝xian（ゲン）</td></tr>
+      <tr><td>音読みがバ行で始まる字のうち、呉音のバ行（ブン・ブツ・ボウ・バン・ビなど）は、ピンインが w・m で始まることがある</td><td>53%<small>55/104字</small></td><td>物＝wu（ブツ）、美＝mei（ビ）、文＝wen（ブン）</td><td>分＝fen（ブン）、别＝bie（ベツ）、部＝bu（ブ）</td></tr>
+    </tbody></table></div>
+    <p class="src">「例」は 簡体字＝ピンイン（日本の字の音読み）。音読みが2つ以上ある字は、第1の音読みで数えています。「〜エイ」「〜オウ・〜ョウ」は -ng にならない字も多いので、「多い」としています。</p>
+
+    <h2>簡体字の部首と日本の字</h2>
+    <p>簡体字では、よく使う部首が短く書かれます。部首の対応を知っておくと、日本の字が思い浮かびます。表の部首をもつ字は、すべて日本の字と形が違います。</p>
+    <div class="scroll"><table class="gmt">
+      <thead><tr><th>簡体字の部首</th><th>日本の字では</th><th>字数</th><th>例（簡体字→日本の字）</th></tr></thead><tbody>
+      <tr><td class="zh">讠</td><td>「言」（ごんべん）</td><td>57</td><td class="zh" style="font-size:16px">说→説　话→話　调→調　语→語　论→論　证→証</td></tr>
+      <tr><td class="zh">钅</td><td>「金」（かねへん）</td><td>30</td><td class="zh" style="font-size:16px">钱→銭　错→錯　铁→鉄　针→針　钉→釘　钟→鐘</td></tr>
+      <tr><td class="zh">饣</td><td>「食」（しょくへん）</td><td>10</td><td class="zh" style="font-size:16px">饭→飯　馆→館　饮→飲　饱→飽　饰→飾　饼→餅</td></tr>
+      <tr><td class="zh">纟</td><td>「糸」（いとへん）</td><td>56</td><td class="zh" style="font-size:16px">结→結　经→経　线→線　红→紅　级→級　约→約</td></tr>
+      <tr><td class="zh">贝</td><td>「貝」</td><td>34</td><td class="zh" style="font-size:16px">费→費　资→資　负→負　贵→貴　货→貨　赞→賛</td></tr>
+      <tr><td class="zh">车</td><td>「車」</td><td>15</td><td class="zh" style="font-size:16px">车→車　转→転　轻→軽　轮→輪　输→輸　较→較</td></tr>
+      <tr><td class="zh">马</td><td>「馬」</td><td>12</td><td class="zh" style="font-size:16px">马→馬　验→験　驾→駕　骚→騒　驻→駐　驰→馳</td></tr>
+      <tr><td class="zh">鸟</td><td>「鳥」</td><td>4</td><td class="zh" style="font-size:16px">鸭→鴨　鸟→鳥　鹤→鶴　鹏→鵬</td></tr>
+      <tr><td class="zh">鱼</td><td>「魚」</td><td>5</td><td class="zh" style="font-size:16px">鲜→鮮　鱼→魚　鲁→魯　鲤→鯉　鲸→鯨</td></tr>
+      <tr><td class="zh">页</td><td>「頁」（おおがい）</td><td>17</td><td class="zh" style="font-size:16px">领→領　预→預　顺→順　顾→顧　题→題　额→額</td></tr>
+      <tr><td class="zh">门</td><td>「門」（もんがまえ）</td><td>10</td><td class="zh" style="font-size:16px">门→門　间→間　问→問　闻→聞　闲→閑　闭→閉</td></tr>
+      <tr><td class="zh">见</td><td>「見」</td><td>4</td><td class="zh" style="font-size:16px">见→見　觉→覚　规→規　览→覧</td></tr>
+      <tr><td class="zh">风</td><td>「風」</td><td>1</td><td class="zh" style="font-size:16px">风→風</td></tr>
+      <tr><td class="zh">齿</td><td>「歯」</td><td>2</td><td class="zh" style="font-size:16px">齿→歯　龄→齢</td></tr>
+      <tr><td class="zh">龙</td><td>「竜」</td><td>2</td><td class="zh" style="font-size:16px">龙→竜　袭→襲</td></tr>
+    </tbody></table></div>
+    <p class="src">字数は、語彙表の語に使われる字のうち、その部首の字の数です。</p>
+
+    <h2>読み分けのコツ（89字）</h2>
+    <p>読みが2つ以上ある字（多音字）を、日本語の音読み・日本の字・熟語で読み分けるコツです。</p>
+    <div class="scroll"><table class="gmt">
+      <thead><tr><th>字</th><th>手がかり</th><th>コツ</th></tr></thead><tbody>
+      <tr><td class="zh">都</td><td>音読み</td><td>dū は音読み「ト」（「首都」「都市」＝“首都”“都市”）、dōu（みな、すべて）は音読み「ツ」（「都合」のツ）と覚えると分けやすい。</td></tr>
+      <tr><td class="zh">乐</td><td>音読み</td><td>lè は音読み「ラク」（「快楽」「楽観」＝“快乐”“乐观”）、yuè は音読み「ガク」（「音楽」「楽器」＝“音乐”“乐器”）。</td></tr>
+      <tr><td class="zh">恶</td><td>音読み</td><td>è は音読み「アク」（「罪悪」＝“罪恶”）、wù は音読み「オ」（「嫌悪」＝“厌恶”。“可恶”は「憎らしい」）。ě は“恶心”（吐き気がする）だけ。</td></tr>
+      <tr><td class="zh">率</td><td>音読み</td><td>lǜ は音読み「リツ」（「効率」「確率」＝“效率”“概率”）、shuài は音読み「ソツ」（「率先」「引率」＝“率先”“率领”）。</td></tr>
+      <tr><td class="zh">相</td><td>音読み</td><td>xiāng は音読み「ソウ」（「相互」＝“相互”）、xiàng は音読み「ショウ」（「首相」「宰相」＝“首相”“宰相”）。xiàng は「姿・見た目」（“照相”＝写真をとる）の意味でも使う。</td></tr>
+      <tr><td class="zh">兴</td><td>音読み</td><td>xīng は音読み「コウ」（「興奮」「復興」＝“兴奋”“复兴”）、xìng は音読み「キョウ」（「興味」＝“兴趣”）。</td></tr>
+      <tr><td class="zh">省</td><td>音読み</td><td>shěng は音読み「ショウ」（「省略」＝“省略”、行政区分の“省”）、xǐng は音読み「セイ」（「反省」＝“反省”）。</td></tr>
+      <tr><td class="zh">重</td><td>音読み</td><td>zhòng は音読み「ジュウ」（「重要」「体重」＝“重要”“体重”）、chóng は音読み「チョウ」（「重複」＝“重复”。「くり返す、もう一度」の意味）。</td></tr>
+      <tr><td class="zh">没</td><td>音読み</td><td>mò は音読み「ボツ」（「没収」「沈没」＝“没收”“沉没”）。méi（ない）は日本語の「没」にない使い方。</td></tr>
+      <tr><td class="zh">切</td><td>音読み</td><td>qiè は音読み「セツ」（「親切」「切実」＝“亲切”“切实”）、qiē は動詞の「切る」（“切菜”）。</td></tr>
+      <tr><td class="zh">给</td><td>音読み</td><td>jǐ は音読み「キュウ」（「供給」「給与」＝“供给”“给予”）。gěi（与える、〜に）は話し言葉の使い方。</td></tr>
+      <tr><td class="zh">觉</td><td>音読み</td><td>jué は音読み「カク」（「感覚」「自覚」＝“感觉”“自觉”）、jiào は「眠り」（“睡觉”）。</td></tr>
+      <tr><td class="zh">角</td><td>音読み</td><td>jiǎo は音読み「カク」（「角度」「三角」＝“角度”“三角”）、jué は「役」（“角色”“主角”）。</td></tr>
+      <tr><td class="zh">着</td><td>音読み</td><td>zhuó は音読み「チャク」（「着手」「沈着」＝“着手”“沉着”）。zháo は“睡着”“着急”など、軽声 zhe は「〜している」の助詞。</td></tr>
+      <tr><td class="zh">得</td><td>音読み</td><td>dé は音読み「トク」（「得点」「獲得」＝“得到”“获得”）。děi は「〜しなければならない」、軽声 de は補語を導く助詞。</td></tr>
+      <tr><td class="zh">盛</td><td>音読み</td><td>shèng は音読み「セイ」（「盛大」「旺盛」＝“盛大”“旺盛”）、chéng は「（器に）盛る」。</td></tr>
+      <tr><td class="zh">宁</td><td>音読み</td><td>níng は音読み「ネイ」（「安寧」＝“安宁”）、nìng は「むしろ」（“宁可”“宁愿”）。</td></tr>
+      <tr><td class="zh">塞</td><td>音読み</td><td>sè は音読み「ソク」（「閉塞」＝“闭塞”“堵塞”）、sāi は「詰め込む、ふさぐ」（話し言葉）。</td></tr>
+      <tr><td class="zh">逮</td><td>音読み</td><td>dài は音読み「タイ」（「逮捕」＝“逮捕”）、dǎi は話し言葉の「つかまえる」。</td></tr>
+      <tr><td class="zh">蔓</td><td>音読み</td><td>màn は音読み「マン」（「蔓延」＝“蔓延”）、wàn は「つる」（“藤蔓”）。</td></tr>
+      <tr><td class="zh">泊</td><td>音読み</td><td>bó は音読み「ハク」（「停泊」「漂泊」＝“停泊”“漂泊”）、pō は「湖」（“湖泊”）。</td></tr>
+      <tr><td class="zh">刹</td><td>音読み</td><td>chà は音読み「セツ」（「刹那」＝“刹那”）、shā は「止める」（“刹车”＝ブレーキ）。</td></tr>
+      <tr><td class="zh">会</td><td>音読み</td><td>kuài は“会计”（「会計」）だけの読み。ほかはすべて huì。</td></tr>
+      <tr><td class="zh">正</td><td>音読み</td><td>zhēng は“正月”（「正月」）だけの読み。ほかは zhèng。</td></tr>
+      <tr><td class="zh">行</td><td>音読み</td><td>xíng は音読み「コウ」（「行動」「旅行」＝“行动”“旅行”）、háng は「列」（「行列」「行間」のギョウ）と「業種」（“银行”“行业”）。</td></tr>
+      <tr><td class="zh">鲜</td><td>熟語</td><td>xiān は「新鮮」の鮮（“新鲜”）、xiǎn は「まれ、少ない」（“鲜为人知”）。</td></tr>
+      <tr><td class="zh">便</td><td>音読み</td><td>biàn は音読み「ベン」（「便利」＝“方便”“便利”）。pián は“便宜”（安い）だけの読みで、日本語の「ビン」（郵便）とは対応しないので注意。</td></tr>
+      <tr><td class="zh">发</td><td>日本の字</td><td>fā は日本の「発」（「出発」＝“出发”）、fà は日本の「髪」（「理髪」＝“理发”、“头发”）。簡体字では一つの字になった。</td></tr>
+      <tr><td class="zh">干</td><td>日本の字</td><td>gān は日本の「乾」（「乾杯」「乾燥」＝“干杯”“干燥”）、gàn は日本の「幹」（「幹部」＝“干部”）と「する」（“干活”）。</td></tr>
+      <tr><td class="zh">舍</td><td>日本の字</td><td>shě は日本の「捨」（“舍不得”＝別れがたい、捨てられない）、shè は日本の「舎」（「宿舎」＝“宿舍”）。</td></tr>
+      <tr><td class="zh">只</td><td>日本の字</td><td>zhī は日本の「隻」（動物などを数える量詞“一只猫”）、zhǐ は「ただ」（「只今」の只、“只有”“只好”）。</td></tr>
+      <tr><td class="zh">脏</td><td>日本の字</td><td>zàng は日本の「臓」（「心臓」＝“心脏”）、zāng は「汚い」（“脏衣服”）。</td></tr>
+      <tr><td class="zh">斗</td><td>日本の字</td><td>dòu は日本の「闘」（「奮闘」「戦闘」＝“奋斗”“战斗”）、dǒu は「斗」（「北斗」、“泰斗”）。</td></tr>
+      <tr><td class="zh">冲</td><td>日本の字</td><td>chōng は日本の「衝」（「衝撃」「衝突」＝“冲击”“冲突”）と「沖」（水で流す）、chòng は「〜に向かって、強い」（話し言葉）。</td></tr>
+      <tr><td class="zh">系</td><td>日本の字</td><td>xì は日本の「系」「係」（「系統」「関係」＝“系统”“关系”）、jì は「結ぶ」（“系领带”＝ネクタイを締める）。</td></tr>
+      <tr><td class="zh">卷</td><td>日本の字</td><td>juǎn は「巻く」（“卷起来”）、juàn は「巻」（書物の巻）と「答案」（“试卷”“卷子”）。</td></tr>
+      <tr><td class="zh">尽</td><td>日本の字</td><td>jìn は「尽くす、尽きる」（“尽力”“尽头”）、jǐn は「できるだけ」（“尽快”“尽量”）。</td></tr>
+      <tr><td class="zh">假</td><td>日本の字</td><td>jiǎ は日本の「仮」（「仮定」＝“假设”、“假的”＝にせもの）、jià は「休み」（「休暇」の暇、“假期”“放假”）。</td></tr>
+      <tr><td class="zh">几</td><td>日本の字</td><td>jǐ は「幾つ」（“几个”）、jī は「ほとんど」（“几乎”）。どちらも日本の字では「幾」。</td></tr>
+      <tr><td class="zh">中</td><td>熟語</td><td>zhòng は「あたる」（「中毒」「食中り（しょくあたり）」の中。“中毒”、“中奖”＝くじに当たる）。ふつうは zhōng。</td></tr>
+      <tr><td class="zh">好</td><td>熟語</td><td>hào は「このむ」（「好物」「好奇心」＝“爱好”“好奇”）。ふつうは hǎo。</td></tr>
+      <tr><td class="zh">少</td><td>熟語</td><td>shào は「若い」（「少年」「少女」＝“少年”“少女”）。ふつうは shǎo（少ない）。</td></tr>
+      <tr><td class="zh">更</td><td>熟語</td><td>gēng は「変える」（「変更」「更新」＝“变更”“更新”）、gèng は「さらに」（「更に」）。</td></tr>
+      <tr><td class="zh">与</td><td>熟語</td><td>yù は「関わる」（「関与」「参与」＝“参与”）。ふつうは yǔ（〜と、与える）。</td></tr>
+      <tr><td class="zh">占</td><td>熟語</td><td>zhān は「うらなう」（“占卜”）、zhàn は「しめる」（「占領」＝“占领”）。</td></tr>
+      <tr><td class="zh">挑</td><td>熟語</td><td>tiǎo は「いどむ」（「挑戦」＝“挑战”）、tiāo は「選ぶ、かつぐ」（“挑选”）。</td></tr>
+      <tr><td class="zh">供</td><td>熟語</td><td>gōng は「供給」（“供应”“提供”）、gòng は「そなえる」（「供物」＝“供奉”）。</td></tr>
+      <tr><td class="zh">铺</td><td>熟語</td><td>pū は「敷く」（「舗装」＝“铺路”）、pù は「店」（「店舗」＝“店铺”）と寝台（“卧铺”）。</td></tr>
+      <tr><td class="zh">喝</td><td>熟語</td><td>hē は「飲む」、hè は「大声で叫ぶ」（「喝采」「一喝」＝“喝彩”）。</td></tr>
+      <tr><td class="zh">吓</td><td>熟語</td><td>xià は「驚かす」（“吓人”）、hè は「おどす」（「威嚇」＝“恐吓”）。</td></tr>
+      <tr><td class="zh">教</td><td>熟語</td><td>jiāo は動詞「教える」（“教汉语”）、jiào は「教」（「教育」「宗教」＝“教育”“佛教”）。</td></tr>
+      <tr><td class="zh">量</td><td>熟語</td><td>liáng は動詞「はかる」（「測量」＝“测量”）、liàng は名詞「量」（「分量」＝“分量”“数量”）。</td></tr>
+      <tr><td class="zh">数</td><td>熟語</td><td>shǔ は動詞「数える」、shù は名詞「数」（「人数」＝“人数”）。</td></tr>
+      <tr><td class="zh">曲</td><td>熟語</td><td>qū は「まがる」（「曲線」「曲折」＝“弯曲”“曲折”）、qǔ は「歌、曲」（「作曲」＝“歌曲”“乐曲”）。</td></tr>
+      <tr><td class="zh">散</td><td>熟語</td><td>sàn は「散る、散らす」（「解散」「分散」＝“分散”“散步”）、sǎn は「ばらばらの、まとまりのない」（「散文」＝“散文”）。</td></tr>
+      <tr><td class="zh">种</td><td>熟語</td><td>zhǒng は「たね、種類」（“种子”“各种”）、zhòng は「植える」（“种地”“种植”）。</td></tr>
+      <tr><td class="zh">背</td><td>熟語</td><td>bèi は「背」（「背景」＝“背后”“背景”）、bēi は「背負う」（“背包”）。</td></tr>
+      <tr><td class="zh">担</td><td>熟語</td><td>dān は「担ぐ、担当する」（“担任”“承担”）、dàn は「荷物」（“担子”）。</td></tr>
+      <tr><td class="zh">处</td><td>熟語</td><td>chǔ は「処理、処分」（“处理”“处分”）、chù は「ところ」（“到处”“好处”）。</td></tr>
+      <tr><td class="zh">调</td><td>熟語</td><td>tiáo は「ととのえる」（「調整」「調和」＝“调整”“协调”）、diào は「調べる、移す」（「調査」＝“调查”、“调动”）。</td></tr>
+      <tr><td class="zh">难</td><td>熟語</td><td>nàn は「わざわい」（「災難」「避難」＝“灾难”“难民”）。ふつうは nán（難しい）。</td></tr>
+      <tr><td class="zh">空</td><td>熟語</td><td>kòng は「空き、ひま」（“有空儿”“空儿”）。ふつうは kōng（「空気」「空中」＝“空气”“空中”）。</td></tr>
+      <tr><td class="zh">倒</td><td>熟語</td><td>dǎo は「倒れる」（「倒産」＝“倒闭”）、dào は「逆さにする、注ぐ」（「倒置」＝“倒立”、“倒水”）。</td></tr>
+      <tr><td class="zh">差</td><td>熟語</td><td>chā は「差」（「差別」「差異」＝“差别”“差异”）、chà は「足りない、劣る」、chāi は「使い」（“出差”＝出張）。</td></tr>
+      <tr><td class="zh">待</td><td>熟語</td><td>dài は「待つ、もてなす」（「待遇」＝“对待”“等待”）、dāi は「とどまる」（話し言葉）。</td></tr>
+      <tr><td class="zh">降</td><td>熟語</td><td>jiàng は「下がる」（「下降」＝“下降”）、xiáng は「降参する」（「投降」＝“投降”）。</td></tr>
+      <tr><td class="zh">朝</td><td>熟語</td><td>zhāo は「あさ」（「早朝」の朝、“朝三暮四”）、cháo は「朝廷・王朝」（“朝代”）と「〜に向かって」（“朝南”）。</td></tr>
+      <tr><td class="zh">长</td><td>熟語</td><td>cháng は「長い」（「長期」＝“长期”）、zhǎng は「成長する、かしら」（「成長」「校長」＝“长大”“校长”）。</td></tr>
+      <tr><td class="zh">应</td><td>熟語</td><td>yīng は「〜すべき」（“应该”“应当”）、yìng は「応じる」（「応答」「反応」＝“回应”“反应”）。</td></tr>
+      <tr><td class="zh">传</td><td>熟語</td><td>chuán は「伝える」（「伝達」＝“传播”“传说”）、zhuàn は「伝記」（“传记”）。</td></tr>
+      <tr><td class="zh">弹</td><td>熟語</td><td>tán は「弾く、はね返る」（「弾力」＝“弹琴”“反弹”）、dàn は「たま」（「弾丸」＝“子弹”“炸弹”）。</td></tr>
+      <tr><td class="zh">累</td><td>熟語</td><td>lěi は「重なる」（「累積」＝“积累”“累积”）、lèi は「疲れる」。</td></tr>
+      <tr><td class="zh">禁</td><td>熟語</td><td>jìn は「禁止する」（“禁止”）、jīn は「耐える」（“禁不住”“不禁”）。</td></tr>
+      <tr><td class="zh">缝</td><td>熟語</td><td>féng は「縫う」（「縫合」＝“缝合”）、fèng は「すきま」（“裂缝”）。</td></tr>
+      <tr><td class="zh">咽</td><td>熟語</td><td>yān は「のど」（「咽喉」＝“咽喉”）、yàn は「飲み込む」（“吞咽”）、yè は「むせび泣く」（“哽咽”）。</td></tr>
+      <tr><td class="zh">漂</td><td>熟語</td><td>piāo は「ただよう」（「漂流」＝“漂流”）、piào は“漂亮”（きれい）。</td></tr>
+      <tr><td class="zh">笼</td><td>熟語</td><td>lóng は「かご」（“笼子”）、lǒng は「覆う、こもる」（“笼罩”“笼统”）。</td></tr>
+      <tr><td class="zh">畜</td><td>熟語</td><td>chù は「家畜」（“牲畜”）、xù は「飼う」（「牧畜」＝“畜牧”）。</td></tr>
+      <tr><td class="zh">伺</td><td>熟語</td><td>sì は「うかがう」（“伺机”＝機会をうかがう）、cì は“伺候”（世話をする）。</td></tr>
+      <tr><td class="zh">结</td><td>熟語</td><td>jié は「結ぶ」（「結婚」＝“结婚”）、jiē は「実を結ぶ、丈夫だ」（“结实”）。</td></tr>
+      <tr><td class="zh">和</td><td>熟語</td><td>hé がふつうの読み。hè は「調子を合わせる」（「付和」＝“附和”）、huò は「混ぜる」（“和稀泥”）。</td></tr>
+      <tr><td class="zh">血</td><td>書き言葉と話し言葉</td><td>熟語では xuè（「血液」「血管」＝“血液”“血管”）、話し言葉で単独に使うときは xiě が多い（“流了点儿血”）。語によって両方あるので、語ごとの拼音で確かめる。</td></tr>
+      <tr><td class="zh">薄</td><td>書き言葉と話し言葉</td><td>熟語では bó（「薄弱」＝“薄弱”“单薄”）、単独の「薄い」は báo（“很薄”）。</td></tr>
+      <tr><td class="zh">剥</td><td>書き言葉と話し言葉</td><td>熟語では bō（「剥奪」＝“剥夺”“剥削”）、単独の「むく」は bāo（“剥皮”）。</td></tr>
+      <tr><td class="zh">削</td><td>書き言葉と話し言葉</td><td>熟語では xuē（「削減」＝“削减”“削弱”）、単独の「削る、むく」は xiāo（“削苹果”）。</td></tr>
+      <tr><td class="zh">露</td><td>書き言葉と話し言葉</td><td>熟語では lù（「暴露」「露出」＝“暴露”“揭露”）、話し言葉では lòu（“露面”“露一手”）。</td></tr>
+      <tr><td class="zh">嚼</td><td>書き言葉と話し言葉</td><td>熟語では jué（「咀嚼」＝“咀嚼”）、単独の「かむ」は jiáo。</td></tr>
+      <tr><td class="zh">埋</td><td>熟語</td><td>mán は“埋怨”（恨みごとを言う）だけの読み。ほかは mái（「埋蔵」＝“埋藏”）。</td></tr>
+      <tr><td class="zh">似</td><td>熟語</td><td>shì は“似的”（〜のようだ）だけの読み。ほかは sì（「類似」＝“类似”）。</td></tr>
+    </tbody></table></div>
+
+    <h2>意味のコツ：日本語の熟語で覚える（95語）</h2>
+    <p>中国語の意味が、日本語の熟語に残っている語です。日本語のふだんの意味と違う使い方も、熟語を思い出すと覚えやすくなります。</p>
+    <div class="scroll"><table class="gmt">
+      <thead><tr><th>語</th><th>拼音</th><th>コツ</th></tr></thead><tbody>
+      <tr><td class="zh">会</td><td>huì</td><td>「会得（えとく）」の会。習って身についた「できる」を表す（“会说汉语”＝中国語が話せる）。</td></tr>
+      <tr><td class="zh">看</td><td>kàn</td><td>「看板」「看護」「看病」の看（みる）。“看书”（本を読む）、“看病”（診察を受ける）のように、日本語より広く「見る」に使う。</td></tr>
+      <tr><td class="zh">听</td><td>tīng</td><td>日本の「聴」（「聴解」「聴講」）にあたる字。</td></tr>
+      <tr><td class="zh">说</td><td>shuō</td><td>日本の「説」にあたる字。「説明」「解説」の説（ときあかす、話す）。</td></tr>
+      <tr><td class="zh">写</td><td>xiě</td><td>「書写」の写（書く）。日本語の「写す（コピーする）」より、中国語は「書く」がふつうの意味。</td></tr>
+      <tr><td class="zh">汤</td><td>tāng</td><td>日本の「湯」にあたる字で、「湯麺（タンメン）」の湯（スープ）。日本語の「お湯」は中国語では“热水”“开水”。</td></tr>
+      <tr><td class="zh">菜</td><td>cài</td><td>「惣菜」「一汁三菜」の菜（おかず、料理）。もとの「野菜」の意味もある。</td></tr>
+      <tr><td class="zh">床</td><td>chuáng</td><td>「起床」「病床」の床（寝台、ベッド）。日本語の「ゆか」は中国語では“地板”。</td></tr>
+      <tr><td class="zh">哭</td><td>kū</td><td>「慟哭（どうこく）」の哭（声を上げて泣く）。</td></tr>
+      <tr><td class="zh">饿</td><td>è</td><td>日本の「餓」にあたる字で、「飢餓」の餓（おなかがすく）。</td></tr>
+      <tr><td class="zh">饱</td><td>bǎo</td><td>日本の「飽」にあたる字で、「飽食」の飽（満腹だ）。</td></tr>
+      <tr><td class="zh">快</td><td>kuài</td><td>「快速」の快（速い）。日本語の「快い」とは別の意味でよく使う。</td></tr>
+      <tr><td class="zh">慢</td><td>màn</td><td>「緩慢」の慢（ゆっくり、遅い）。</td></tr>
+      <tr><td class="zh">贵</td><td>guì</td><td>日本の「貴」にあたる字で、「騰貴（とうき＝値上がり）」の貴（値段が高い）。“贵姓”の「お〜」は「貴社」の貴。</td></tr>
+      <tr><td class="zh">坏</td><td>huài</td><td>日本の「壊」にあたる字で、「破壊」の壊（壊れる、悪い）。</td></tr>
+      <tr><td class="zh">关</td><td>guān</td><td>日本の「関」にあたる字。“关门”（門を閉める）、“关灯”（明かりを消す）のように「閉じる、切る」の意味で使う。</td></tr>
+      <tr><td class="zh">让</td><td>ràng</td><td>日本の「譲」にあたる字で、「譲歩」の譲（ゆずる）。「〜させる」の意味でもよく使う。</td></tr>
+      <tr><td class="zh">还</td><td>huán</td><td>日本の「還」にあたる字で、「返還」「還元」の還（返す）。</td></tr>
+      <tr><td class="zh">拿</td><td>ná</td><td>「拿捕（だほ）」の拿（手でつかむ、持つ）。</td></tr>
+      <tr><td class="zh">放</td><td>fàng</td><td>「放置」の放（置く）。“放假”（休みになる）は「放つ、解き放つ」の意味。</td></tr>
+      <tr><td class="zh">带</td><td>dài</td><td>日本の「帯」にあたる字で、「携帯」の帯（身につけて持つ）。</td></tr>
+      <tr><td class="zh">戴</td><td>dài</td><td>「戴冠」「頂戴」の戴（頭や体にのせる、身につける）。帽子・眼鏡・腕時計に使う。</td></tr>
+      <tr><td class="zh">睡</td><td>shuì</td><td>「睡眠」の睡（眠る）。</td></tr>
+      <tr><td class="zh">醒</td><td>xǐng</td><td>「覚醒」の醒（目が覚める）。</td></tr>
+      <tr><td class="zh">讲</td><td>jiǎng</td><td>日本の「講」にあたる字で、「講義」「講演」の講（話す、説明する）。</td></tr>
+      <tr><td class="zh">谈</td><td>tán</td><td>日本の「談」にあたる字で、「談話」「会談」の談（話し合う）。</td></tr>
+      <tr><td class="zh">念</td><td>niàn</td><td>「念仏」の念（声に出して読む）。</td></tr>
+      <tr><td class="zh">搬</td><td>bān</td><td>「搬入」「搬送」の搬（運ぶ）。“搬家”は「引っ越す」。</td></tr>
+      <tr><td class="zh">拉</td><td>lā</td><td>「拉致」の拉（引っぱる）。</td></tr>
+      <tr><td class="zh">抽</td><td>chōu</td><td>「抽出」「抽選」の抽（引き抜く、取り出す）。“抽烟”は「たばこを吸う」。</td></tr>
+      <tr><td class="zh">擦</td><td>cā</td><td>「摩擦」の擦（こする、ふく）。</td></tr>
+      <tr><td class="zh">刷</td><td>shuā</td><td>「刷新」の刷（はけ・ブラシではらう、みがく）。“刷牙”は「歯をみがく」。</td></tr>
+      <tr><td class="zh">跳</td><td>tiào</td><td>「跳躍」の跳（とぶ、はねる）。</td></tr>
+      <tr><td class="zh">爬</td><td>pá</td><td>「爬虫類」の爬（はう）。“爬山”は「山に登る」。</td></tr>
+      <tr><td class="zh">骑</td><td>qí</td><td>日本の「騎」にあたる字で、「騎馬」「騎手」の騎（またがって乗る）。</td></tr>
+      <tr><td class="zh">游</td><td>yóu</td><td>「遊泳」の游（泳ぐ、ぶらぶら見て回る）。</td></tr>
+      <tr><td class="zh">输</td><td>shū</td><td>日本の「輸」にあたる字で、「輸送」「輸入」の輸（送る）。「負ける」の意味は中国語だけ。</td></tr>
+      <tr><td class="zh">寄</td><td>jì</td><td>「寄付」「寄贈」の寄（送る、預ける）。“寄信”は「手紙を出す」。</td></tr>
+      <tr><td class="zh">收</td><td>shōu</td><td>日本の「収」にあたる字で、「収入」「回収」の収（受け取る、しまう）。</td></tr>
+      <tr><td class="zh">付</td><td>fù</td><td>「納付」「給付」の付（お金を払う）。</td></tr>
+      <tr><td class="zh">交</td><td>jiāo</td><td>「交付」の交（渡す、提出する）。</td></tr>
+      <tr><td class="zh">换</td><td>huàn</td><td>日本の「換」にあたる字で、「交換」の換（取りかえる）。</td></tr>
+      <tr><td class="zh">停</td><td>tíng</td><td>「停止」「停車」の停（止まる、止める）。</td></tr>
+      <tr><td class="zh">留</td><td>liú</td><td>「留学」「保留」の留（とどまる、残す）。</td></tr>
+      <tr><td class="zh">记</td><td>jì</td><td>日本の「記」にあたる字で、「記憶」の記（覚える、書き留める）。</td></tr>
+      <tr><td class="zh">考</td><td>kǎo</td><td>「考査」の考（試験をする）。“考试”は「試験」。</td></tr>
+      <tr><td class="zh">课</td><td>kè</td><td>日本の「課」にあたる字で、「日課」「第1課」の課（授業、教科書の課）。</td></tr>
+      <tr><td class="zh">题</td><td>tí</td><td>日本の「題」にあたる字で、「問題」「題目」の題。</td></tr>
+      <tr><td class="zh">词</td><td>cí</td><td>日本の「詞」にあたる字で、「品詞」の詞（ことば、単語）。</td></tr>
+      <tr><td class="zh">句</td><td>jù</td><td>「語句」「文句」の句（文、ことば）。</td></tr>
+      <tr><td class="zh">书</td><td>shū</td><td>日本の「書」にあたる字で、「書籍」「書店」の書（本）。</td></tr>
+      <tr><td class="zh">信</td><td>xìn</td><td>「書信」「信書」の信（手紙）。「信じる」の意味もある。</td></tr>
+      <tr><td class="zh">票</td><td>piào</td><td>「投票」「伝票」の票（切符、チケット）。</td></tr>
+      <tr><td class="zh">钱</td><td>qián</td><td>日本の「銭」にあたる字で、「金銭」の銭（お金）。</td></tr>
+      <tr><td class="zh">楼</td><td>lóu</td><td>「楼閣」「鐘楼」の楼（高い建物）。“二楼”は「2階」。</td></tr>
+      <tr><td class="zh">层</td><td>céng</td><td>日本の「層」にあたる字で、「高層」「階層」の層（〜階、重なり）。</td></tr>
+      <tr><td class="zh">树</td><td>shù</td><td>日本の「樹」にあたる字で、「樹木」の樹（木）。</td></tr>
+      <tr><td class="zh">牙</td><td>yá</td><td>「歯牙」「象牙」の牙（歯）。</td></tr>
+      <tr><td class="zh">眼</td><td>yǎn</td><td>「眼科」「肉眼」の眼（目）。</td></tr>
+      <tr><td class="zh">疼</td><td>téng</td><td>「疼痛（とうつう）」の疼（痛む）。</td></tr>
+      <tr><td class="zh">辣</td><td>là</td><td>「辛辣」の辣（辛い）。</td></tr>
+      <tr><td class="zh">晚</td><td>wǎn</td><td>日本の「晩」にあたる字で、「晩婚」「晩年」の晩（遅い）。</td></tr>
+      <tr><td class="zh">久</td><td>jiǔ</td><td>「永久」「持久」の久（時間が長い）。</td></tr>
+      <tr><td class="zh">再</td><td>zài</td><td>「再会」「再度」の再（また、もう一度）。</td></tr>
+      <tr><td class="zh">错</td><td>cuò</td><td>日本の「錯」にあたる字で、「錯覚」「錯誤」の錯（まちがい）。</td></tr>
+      <tr><td class="zh">瘦</td><td>shòu</td><td>日本の「痩」にあたる字で、「痩身」の痩（やせている）。</td></tr>
+      <tr><td class="zh">矮</td><td>ǎi</td><td>「矮小（わいしょう）」の矮（背が低い）。</td></tr>
+      <tr><td class="zh">穷</td><td>qióng</td><td>日本の「窮」にあたる字で、「困窮」「窮乏」の窮（貧しい）。</td></tr>
+      <tr><td class="zh">软</td><td>ruǎn</td><td>日本の「軟」にあたる字で、「柔軟」の軟（柔らかい）。</td></tr>
+      <tr><td class="zh">圆</td><td>yuán</td><td>日本の「円」にあたる字で、「円形」の円（丸い）。</td></tr>
+      <tr><td class="zh">张</td><td>zhāng</td><td>日本の「張」にあたる字で、「拡張」の張（広げる）。広げた平らな物（紙・机）を数える。</td></tr>
+      <tr><td class="zh">把</td><td>bǎ</td><td>「把握」「把手」の把（にぎる）。取っ手のある物（傘・いす）を数える。</td></tr>
+      <tr><td class="zh">辆</td><td>liàng</td><td>「車両」の両にあたる字（車を数える）。</td></tr>
+      <tr><td class="zh">篇</td><td>piān</td><td>「短篇」の篇（文章）。</td></tr>
+      <tr><td class="zh">首</td><td>shǒu</td><td>「和歌一首」の首（歌や詩を数える）。</td></tr>
+      <tr><td class="zh">遍</td><td>biàn</td><td>「一遍」の遍（始めから終わりまでひととおり）。</td></tr>
+      <tr><td class="zh">节</td><td>jié</td><td>日本の「節」にあたる字で、「季節」「節句」の節（区切り、祝日）。</td></tr>
+      <tr><td class="zh">周</td><td>zhōu</td><td>「一周」の周（まわり）。「週」の意味でも使う（“周末”＝週末）。</td></tr>
+      <tr><td class="zh">岁</td><td>suì</td><td>日本の「歳」にあたる字で、「〜歳」の歳。</td></tr>
+      <tr><td class="zh">口</td><td>kǒu</td><td>「人口」の口（家族の人数を数える）。</td></tr>
+      <tr><td class="zh">帮</td><td>bāng</td><td>日本の「幇」にあたる字で、「幇助（ほうじょ）」の幇（手伝う）。</td></tr>
+      <tr><td class="zh">查</td><td>chá</td><td>「検査」「査証」の査（調べる）。</td></tr>
+      <tr><td class="zh">练</td><td>liàn</td><td>日本の「練」にあたる字で、「練習」の練。</td></tr>
+      <tr><td class="zh">唱</td><td>chàng</td><td>「合唱」「独唱」の唱（歌う）。</td></tr>
+      <tr><td class="zh">拍</td><td>pāi</td><td>「拍手」の拍（手のひらでたたく）。“拍照”は「写真を撮る」。</td></tr>
+      <tr><td class="zh">贴</td><td>tiē</td><td>日本の「貼」にあたる字で、「貼付」の貼（はる）。</td></tr>
+      <tr><td class="zh">运</td><td>yùn</td><td>日本の「運」にあたる字で、「運送」「運搬」の運（運ぶ）。</td></tr>
+      <tr><td class="zh">劝</td><td>quàn</td><td>日本の「勧」にあたる字で、「勧誘」の勧（すすめる）。</td></tr>
+      <tr><td class="zh">识</td><td>shí</td><td>日本の「識」にあたる字で、「知識」「識別」の識（知る、見分ける）。</td></tr>
+      <tr><td class="zh">尝</td><td>cháng</td><td>日本の「嘗」にあたる字で、「臥薪嘗胆」の嘗（なめる、味わう）。</td></tr>
+      <tr><td class="zh">偷</td><td>tōu</td><td>「偸盗（ちゅうとう）」の偸（盗む）。</td></tr>
+      <tr><td class="zh">烧</td><td>shāo</td><td>日本の「焼」にあたる字で、「燃焼」の焼（燃やす、焼く）。</td></tr>
+      <tr><td class="zh">替</td><td>tì</td><td>「代替」の替（代わる）。</td></tr>
+      <tr><td class="zh">盘</td><td>pán</td><td>日本の「盤」にあたる字で、「円盤」の盤（大皿）。</td></tr>
+      <tr><td class="zh">乡</td><td>xiāng</td><td>日本の「郷」にあたる字で、「故郷」「郷里」の郷（いなか、ふるさと）。</td></tr>
+    </tbody></table></div>
+    <p class="src">日本語の音読みは、上野振宇作成の日中漢字データ（常用漢字表の音訓と、人名用漢字のために作った音訓）によります。読み分けの拼音は、語彙表の語の拼音と日中漢字データの読みの両方にある読みだけを使っています。（2026-12-15）</p>
+  </div>
+</section>
+<!--/KOTSU-->
 
 <style>
 footer{background:var(--panel);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
@@ -747,7 +998,7 @@ function item(w){
   const head = w.w.split('|')[0];
   const links = `<div class="links">${DICT.map(([t,u], j) => w.L && w.L[j] ? `<a href="${u}${encodeURIComponent(w.L[j])}" target="_blank" rel="noopener">${t}</a>` : '').join('')}<a href="${tango(w)}" target="_blank" rel="noopener">TANゴ</a></div>`;
   const sb = w.st ? `<span class="stg" title="発音学習の段階">発音${STG[w.st]}・${esc(w.tn.map(t => t === 5 ? '軽' : t).join('-'))}声</span>` : '';
-  return `<li class="item"><div class="head"><span class="hw zh">${esc(w.w)}</span><div class="pyrow">${CANSAY ? `<button class="say" data-say="${esc(head)}" aria-label="${esc(head)}の発音を聞く" title="発音を聞く（機械音声）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>` : ''}<span class="py" style="margin:0">${esc(w.p)}</span></div></div><div class="body">${senses}${w.nb ? `<p class="nb"><b>発音</b>${esc(w.nb)}</p>` : ''}${w.cp ? `<div class="cp"><b>比べてみよう：${esc(w.cp[0])}</b>${esc(w.cp[1])}</div>` : ''}${dk}${links}</div><div class="seal">${hb}${cb}${ob}${kb}${sb}</div></li>`;
+  return `<li class="item"><div class="head"><span class="hw zh">${esc(w.w)}</span><div class="pyrow">${CANSAY ? `<button class="say" data-say="${esc(head)}" aria-label="${esc(head)}の発音を聞く" title="発音を聞く（機械音声）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>` : ''}<span class="py" style="margin:0">${esc(w.p)}</span></div></div><div class="body">${senses}${w.nb ? `<p class="nb"><b>発音</b>${esc(w.nb)}</p>` : ''}${(w.tp || []).map(t => `<p class="nb"><b>${esc(t[0])}</b>${esc(t[1])}</p>`).join('')}${w.cp ? `<div class="cp"><b>比べてみよう：${esc(w.cp[0])}</b>${esc(w.cp[1])}</div>` : ''}${dk}${links}</div><div class="seal">${hb}${cb}${ob}${kb}${sb}</div></li>`;
 }
 function current(){
   const R = W.filter(match);
@@ -772,7 +1023,7 @@ function condText(){
   return c.join('／');
 }
 function buildPrint(){
-  const R = current(), en = $('pen').checked, blank = $('pblank').checked, pnb = $('pnb').checked, pcp = $('pcp').checked;
+  const R = current(), en = $('pen').checked, blank = $('pblank').checked, pnb = $('pnb').checked, pcp = $('pcp').checked, ptp = $('ptp').checked;
   const lv = w => [w.h ? 'HSK' + (w.h === 7 ? '7-9' : w.h) : (w.o ? olab(w.o) : ''), w.c ? '中検' + w.c : ''].filter(Boolean).join('<br>');
   // 品詞ごとに1行。品詞と意味の高さをそろえ、No.・中国語・拼音・級は縦につなぐ
   const plab = r => esc(r.lab) + (r.rd ? `<small>${esc(r.rd)}</small>` : '') + (r.lv ? `<small>HSK${esc(r.lv)}</small>` : '');
@@ -781,6 +1032,7 @@ function buildPrint(){
     if (!S.length) S = [{lab: '', ja: '', en: ''}];
     if (pnb && w.nb) S.push({lab: '発音', ja: w.nb, note: true});
     if (pcp && w.cp) S.push({lab: '比べる', ja: w.cp[0] + '：' + w.cp[1], note: true});
+    if (ptp && w.tp) w.tp.forEach(t => S.push({lab: t[0], ja: t[1], note: true}));
     const n = S.length, rs = n > 1 ? ` rowspan="${n}"` : '';
     const tr = S.map((r, k) => {
       const lab = r.note ? esc(r.lab) : r.only ? '' : plab(r);
@@ -1086,15 +1338,16 @@ function kakoLayout(){
 }
 addEventListener('resize', () => { if (!$('p-kako').hidden) kakoLayout(); });
 function show(which){
-  const k = which === 'kako', g = which === 'gram', l = !k && !g;
-  $('t-list').setAttribute('aria-selected', l); $('t-kako').setAttribute('aria-selected', k); $('t-gram').setAttribute('aria-selected', g);
-  $('p-list').hidden = !l; $('m-list').hidden = !l; $('p-kako').hidden = !k; $('p-gram').hidden = !g;
+  const k = which === 'kako', g = which === 'gram', t = which === 'kotsu', l = !k && !g && !t;
+  $('t-list').setAttribute('aria-selected', l); $('t-kako').setAttribute('aria-selected', k); $('t-gram').setAttribute('aria-selected', g); $('t-kotsu').setAttribute('aria-selected', t);
+  $('p-list').hidden = !l; $('m-list').hidden = !l; $('p-kako').hidden = !k; $('p-gram').hidden = !g; $('p-kotsu').hidden = !t;
   if (k) requestAnimationFrame(kakoLayout);
 }
 $('t-list').addEventListener('click', () => { history.replaceState(null, '', location.pathname + location.search); show('list'); });
 $('t-kako').addEventListener('click', () => { location.hash = 'kakomon'; });
 $('t-gram').addEventListener('click', () => { location.hash = 'bunpo'; });
-const tabOf = () => location.hash === '#kakomon' ? 'kako' : location.hash === '#bunpo' ? 'gram' : 'list';
+$('t-kotsu').addEventListener('click', () => { location.hash = 'kotsu'; });
+const tabOf = () => location.hash === '#kakomon' ? 'kako' : location.hash === '#bunpo' ? 'gram' : location.hash === '#kotsu' ? 'kotsu' : 'list';
 window.addEventListener('hashchange', () => show(tabOf()));
 show(tabOf());
 document.querySelector('#p-kako').addEventListener('click', e => { const b = e.target.closest('button.tl'); if (!b) return;
@@ -1108,7 +1361,7 @@ function markFreq(){ document.querySelectorAll('#freq button.wchip').forEach(b =
   if (!W.some(x => x.w.split('|').includes(w))) { const s = document.createElement('span'); s.className = 'wchip'; s.innerHTML = b.innerHTML; s.title = 'この一覧には載っていない語'; b.replaceWith(s); } }); }
 
 fetch('words.json').then(r => r.json()).then(d => {
-  W = d.map(w => ({...w, pt: w.s.flatMap(x => posTok(x[0])), k: strip(w.p).replace(/[\s|]+/g,''), t: w.s.map(s => s[1] + ' ' + s[2].toLowerCase()).join(' '), x: [(w.d ? w.d[1] : ''), w.nb || '', w.cp ? w.cp[1] : ''].join(' ').toLowerCase(),
+  W = d.map(w => ({...w, pt: w.s.flatMap(x => posTok(x[0])), k: strip(w.p).replace(/[\s|]+/g,''), t: w.s.map(s => s[1] + ' ' + s[2].toLowerCase()).join(' '), x: [(w.d ? w.d[1] : ''), w.nb || '', w.cp ? w.cp[1] : '', (w.tp || []).map(t => t[1]).join(' ')].join(' ').toLowerCase(),
     ws: w.w.split('|').map(x => x.toLowerCase()), ks: w.p.split('|').map(x => strip(x).replace(/[\s/'’-]+/g,''))}));
   W.forEach(w => w.fp = fpGroup(w));
   render(); markFreq();
