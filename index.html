@@ -1746,6 +1746,9 @@ $('freq').addEventListener('click', e => { const b = e.target.closest('button.wc
   const w = b.dataset.w; $('q').value = w; st.q = w; st.exact = true; st.wp = ''; again();
   history.replaceState(null, '', location.pathname + location.search); show('list'); $('q').scrollIntoView({block:'start'}); });
 // ほかのアプリやプリントから、語を指定して開く（例：?w=图书馆、?w=还&p=hái）
+// 指定した語まで画面を動かす（絞り込みの下に隠れないように）
+function toWord(){ if (st.wq && !st.moved) requestAnimationFrame(() => $('count').scrollIntoView({block:'start'})); }
+['wheel','touchstart','keydown','mousedown'].forEach(n => window.addEventListener(n, () => { st.moved = true; }, {passive:true, once:true}));
 function openWord(){
   const u = new URLSearchParams(location.search), w = (u.get('w') || '').trim(); if (!w) return;
   st.q = w; $('q').value = w; st.wp = (u.get('p') || '').normalize('NFC').replace(/[\s'’]/g, '');
@@ -1759,10 +1762,10 @@ fetch('words.json').then(r => r.json()).then(d => {
   W = d.map(w => ({...w, pt: w.s.flatMap(x => posTok(x[0])), k: strip(w.p).replace(/[\s|]+/g,''), t: w.s.map(s => s[1] + ' ' + s[2].toLowerCase()).join(' '), x: [(w.d ? w.d[1] : ''), w.nb || '', w.cp ? w.cp[1] : '', (w.tp || []).map(t => t[1]).join(' ')].join(' ').toLowerCase(),
     ws: w.w.split('|').map(x => x.toLowerCase()), ks: w.p.split('|').map(x => strip(x).replace(/[\s/'’-]+/g,''))}));
   W.forEach(w => w.fp = fpGroup(w));
-  openWord(); render(); markFreq();
+  openWord(); render(); markFreq(); toWord();
   // 例文は別に読む。読めなくても、一覧はそのまま使える
   fetch('examples.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { EX = x; render();
-    if (st.exact && st.wq) { const e = document.querySelector('#list .exm'); if (e) e.open = true; } }).catch(() => {});
+    if (st.exact && st.wq) { const e = document.querySelector('#list .exm'); if (e) e.open = true; toWord(); } }).catch(() => {});
 }).catch(() => { $('count').textContent = '語彙データを読み込めませんでした。ページを開き直してください。'; });
 }
 </script>
