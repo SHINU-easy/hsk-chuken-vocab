@@ -205,6 +205,23 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:b
 .dk b{color:var(--red);margin-right:6px}
 .more{display:block;margin:24px auto 0;min-height:48px;padding:0 28px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);cursor:pointer;font-weight:700}
 .empty{padding:40px 0;color:var(--mute);text-align:center}
+.exm{margin-top:8px}
+.exm>summary{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font-size:14px;list-style:none}
+.exm>summary::-webkit-details-marker{display:none}
+.exm>summary::before{content:'';width:0;height:0;margin-right:8px;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .1s}
+.exm[open]>summary::before{transform:rotate(90deg)}
+.exm>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.exm ul{list-style:none;margin:8px 0 0;padding:0 0 0 12px;border-left:3px solid var(--line)}
+.exm li{padding:6px 0}
+.exm .ez{font-size:18px;line-height:1.5}
+.exm .ez b{font-weight:700;color:var(--red)}
+.exm .ep{font-size:14px;color:var(--mute);font-family:"Noto Sans","Segoe UI",Arial,sans-serif}
+.exm .ej{font-size:14px}
+.exm a{font-size:13px;color:var(--mute);text-underline-offset:3px}
+.exm a:hover,.kz a:hover{color:var(--red)}
+.exm .exn{margin:6px 0 0;font-size:12px;color:var(--mute)}
+.kz{display:inline-flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;color:var(--mute)}
+.kz a{font-size:17px}
 .links{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
 .links a{color:var(--mute);text-underline-offset:3px}
 .links a:hover{color:var(--red)}
@@ -1206,9 +1223,10 @@ footer h3{font-size:15px;color:var(--ink);margin:14px 0 6px}
     <p>発音の音声：お使いの端末の中国語の読み上げ機能（機械音声）を使います。端末に中国語の音声がないと鳴りません。多音字（行・长など）は、拼音と違う読みで読まれることがあります。拼音の表記を正としてください。</p>
     <p>印刷（GitHub のページで使えます）：「この条件の語を印刷する」を押すと、選んでいる級・発音などの条件に合う語を表にして印刷します（ブラウザーの印刷画面でPDFにも保存できます）。「訳を空欄にする」を選ぶと、単語テストに使えます。</p>
     <p>辞書へのリンク：コトバンク（小学館『中日辞典』）・Weblio（白水社『中国語辞典』）・中国語辞典TANゴの、その語の項目へ移動します。コトバンクとWeblioは、辞書に項目がない語にはリンクを付けていません。TANゴは、項目がない語では検索結果の画面になることがあります。各サイトの内容はそれぞれのサイトのものです。</p>
+    <p>例文：上野振宇の「<a href="https://shinu-easy.github.io/chugokugo-4dan-dojo/" target="_blank" rel="noopener">中国語初級作文4段道場</a>」の例文から、1語につき3文まで載せています（約500語。例文のない語には出ません）。リンクから、その文法の課が開きます。「日中の字のちがい」の漢字を押すと「<a href="https://shinu-easy.github.io/nicchu-kanji-zukan/" target="_blank" rel="noopener">漢字の日中ちがい図鑑</a>」が開き、そこから日本の字の筆順も見られます。</p>
     <p>利用条件：学校教育・ご自身の学習には自由にお使いください。商用で利用する場合は、上野振宇へご一報ください。</p>
     <p>公開している場所：<a href="https://shinu-easy.github.io/hsk-chuken-vocab/" target="_blank" rel="noopener">GitHub Pages（印刷はこちらから）</a>／<a href="https://claude.ai/artifact/39FmnB6zspmKkwmB8U9ieR" target="_blank" rel="noopener">claude.ai</a>。どちらも同じ内容です。</p>
-    <p>© 上野振宇（Shin'u UENO）　2026年12月14日更新</p>
+    <p>© 上野振宇（Shin'u UENO）　2026年12月23日更新</p>
   </div>
 </footer>
 
@@ -1277,7 +1295,7 @@ function match(w){
     if (!okAt(c, +k)) return false; posHit = true; }
   if (posSet && !posHit) return false;
   if (!st.q) return true;
-  if (st.exact) return w.w.split('|').includes(st.q);
+  if (st.exact) return w.w.split('|').includes(st.q) && (!st.wp || w.p.split('|').some(x => x.normalize('NFC').replace(/[\s'’]/g, '') === st.wp));
   const q = st.q.toLowerCase(), qs = strip(st.q).replace(/\s+/g,'');
   const hit = x => st.qm === 'pre' ? x.startsWith(q) || (qs && x.startsWith(qs)) : st.qm === 'suf' ? x.endsWith(q) || (qs && x.endsWith(qs)) : st.qm === 'full' ? x === q || x === qs : x.includes(q) || (qs && x.includes(qs));
   return w.ws.some(hit) || (qs && w.ks.some(hit)) || (st.qt && w.t.includes(q)) || (st.qx && w.x.includes(q));
@@ -1341,6 +1359,23 @@ function senseRows0(p, j, e){
 const senseHTML = r => r.only ? `<p class="sense ens"><span class="en">${esc(r.en)}</span></p>`
   : `<p class="sense"><span class="pl${r.lab.length > 6 ? ' long' : ''}">${esc(r.lab)}${r.rd ? `<small>${esc(r.rd)}</small>` : ''}${r.lv ? `<small>HSK${esc(r.lv)}</small>` : ''}</span><span class="tx">${esc(r.ja)}${r.sub ? `<span class="sb">＊${esc(r.sub)}</span>` : ''}${r.en ? `<span class="en">${esc(r.en)}</span>` : ''}</span></p>`;
 const olab = o => o.startsWith('3.0 ') ? '2021年標準 ' + o.slice(4) : 'HSK' + o;
+// 例文（4段道場）と、漢字の日中ちがい図鑑へのリンク（2026-12-23）
+let EX = null;
+const DOJO = 'https://shinu-easy.github.io/chugokugo-4dan-dojo/#', ZUKAN = 'https://shinu-easy.github.io/nicchu-kanji-zukan/?k=';
+function exHTML(w){
+  const r = EX && EX.words[w.w + '/' + w.p]; if (!r) return '';
+  const hs = w.w.split('|');
+  const li = r.map(x => { const [n, pos] = Array.isArray(x) ? x : [x, ''], [u, k, j, t] = EX.sents[n], [id, name] = EX.units[u];
+    const T = k.split(' ').map(y => y.split('/')), end = t === 'P' ? ['', ''] : t === 'Q' || t === 'R' ? ['？', '?'] : ['。', '.'];
+    const z = T.map(([c]) => hs.includes(c) ? `<b>${esc(c)}</b>` : esc(c)).join('') + end[0];
+    const p = T.map(y => y[1]).join(' ');
+    return `<li><div class="ez zh" lang="zh-CN">${z}</div><div class="ep" lang="zh-Latn-pinyin">${esc(p.charAt(0).toUpperCase() + p.slice(1) + end[1])}</div><div class="ej">${pos ? `<span class="pos">${esc(pos)}</span>` : ''}${esc(j)}</div><a href="${DOJO}${encodeURIComponent(id)}" target="_blank" rel="noopener">4段道場「${esc(name)}」の課を開く</a></li>`; }).join('');
+  return `<details class="exm"><summary>例文（${r.length}）</summary><ul>${li}</ul><p class="exn">例文は「中国語初級作文4段道場」のものです。拼音は、実際の声調の変化や軽声に合わせているため、見出しと違うことがあります。</p></details>`;
+}
+function kzHTML(w){
+  const c = [...new Set(w.w.match(/[\u4e00-\u9fff]/g) || [])]; if (!c.length) return '';
+  return `<span class="kz">日中の字のちがい：${c.map(x => `<a class="zh" href="${ZUKAN}${encodeURIComponent(x)}" target="_blank" rel="noopener" aria-label="“${x}”を漢字の日中ちがい図鑑で開く">${x}</a>`).join('')}</span>`;
+}
 function item(w){
   const senses = `<div class="ss">${w.s.flatMap(([p,j,e]) => senseRows(p, j, e)).map(senseHTML).join('')}</div>`;
   const dk = w.d ? `<div class="dk"><b>同形・${esc(w.d[0])}</b>${esc(w.d[1])}</div>` : '';
@@ -1349,9 +1384,9 @@ function item(w){
   const kb = (w.f && w.f[0] >= 2) ? `<span class="badge kk" title="中検${esc(w.f[2]||'')}の過去問（第58〜119回）で出た回の割合 ${(w.f[1]*100).toFixed(1)}%">過去問${'★'.repeat(w.f[0]-1)}</span>` : '';
   const ob = (!w.h && !w.c && w.o) ? `<span class="badge old" title="HSK3.0（2025年版）にも中検の級にもない語。2021年の《国际中文教育中文水平等级标准》またはHSK2.0の級">${esc(olab(w.o))}</span>` : '';
   const head = w.w.split('|')[0];
-  const links = `<div class="links">${DICT.map(([t,u], j) => w.L && w.L[j] ? `<a href="${u}${encodeURIComponent(w.L[j])}" target="_blank" rel="noopener">${t}</a>` : '').join('')}<a href="${tango(w)}" target="_blank" rel="noopener">TANゴ</a></div>`;
+  const links = `<div class="links">${DICT.map(([t,u], j) => w.L && w.L[j] ? `<a href="${u}${encodeURIComponent(w.L[j])}" target="_blank" rel="noopener">${t}</a>` : '').join('')}<a href="${tango(w)}" target="_blank" rel="noopener">TANゴ</a>${kzHTML(w)}</div>`;
   const sb = w.st ? `<span class="stg" title="発音学習の段階">発音${STG[w.st]}・${esc(w.tn.map(t => t === 5 ? '軽' : t).join('-'))}声</span>` : '';
-  return `<li class="item"><div class="head"><span class="hw zh">${esc(w.w)}</span><div class="pyrow">${CANSAY ? `<button class="say" data-say="${esc(head)}" aria-label="${esc(head)}の発音を聞く" title="発音を聞く（機械音声）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>` : ''}<span class="py" style="margin:0">${esc(w.p)}</span></div></div><div class="body">${senses}${w.nb ? `<p class="nb"><b>発音</b>${pyw(esc(w.nb))}</p>` : ''}${(w.tp || []).map(t => `<p class="nb"><b>${esc(t[0])}</b>${pyw(esc(t[1]))}</p>`).join('')}${w.cp ? `<div class="cp"><b>比べてみよう：${esc(w.cp[0])}</b>${pyw(esc(w.cp[1]))}</div>` : ''}${dk}${links}</div><div class="seal">${hb}${cb}${ob}${kb}${sb}</div></li>`;
+  return `<li class="item"><div class="head"><span class="hw zh">${esc(w.w)}</span><div class="pyrow">${CANSAY ? `<button class="say" data-say="${esc(head)}" aria-label="${esc(head)}の発音を聞く" title="発音を聞く（機械音声）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>` : ''}<span class="py" style="margin:0">${esc(w.p)}</span></div></div><div class="body">${senses}${w.nb ? `<p class="nb"><b>発音</b>${pyw(esc(w.nb))}</p>` : ''}${(w.tp || []).map(t => `<p class="nb"><b>${esc(t[0])}</b>${pyw(esc(t[1]))}</p>`).join('')}${w.cp ? `<div class="cp"><b>比べてみよう：${esc(w.cp[0])}</b>${pyw(esc(w.cp[1]))}</div>` : ''}${dk}${exHTML(w)}${links}</div><div class="seal">${hb}${cb}${ob}${kb}${sb}</div></li>`;
 }
 function current(){
   const R = W.filter(match);
@@ -1566,7 +1601,7 @@ $('reset').addEventListener('click', () => {
 });
 $('fd').addEventListener('click', () => { st.d = !st.d; paint(); again(); });
 $('fa').addEventListener('click', () => { st.a = !st.a; paint(); again(); });
-let timer; $('q').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => { st.exact = false; st.q = e.target.value.trim(); again(); }, 150); });
+let timer; $('q').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => { st.exact = false; st.wp = ''; st.q = e.target.value.trim(); again(); }, 150); });
 $('sort').addEventListener('change', e => { st.sort = e.target.value; render(); });
 $('qm').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; st.qm = b.dataset.m; $('qm').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); again(); });
 $('qt').addEventListener('click', () => { st.qt = !st.qt; $('qt').setAttribute('aria-pressed', st.qt); again(); });
@@ -1708,8 +1743,15 @@ document.querySelector('#p-kako').addEventListener('click', e => { const b = e.t
   st.c = b.dataset.c; st.fp = b.dataset.fp || ''; st.a = b.dataset.a === '1'; sync(); again();
   history.replaceState(null, '', location.pathname + location.search); show('list'); $('q').scrollIntoView({block:'start'}); });
 $('freq').addEventListener('click', e => { const b = e.target.closest('button.wchip'); if (!b) return;
-  const w = b.dataset.w; $('q').value = w; st.q = w; st.exact = true; again();
+  const w = b.dataset.w; $('q').value = w; st.q = w; st.exact = true; st.wp = ''; again();
   history.replaceState(null, '', location.pathname + location.search); show('list'); $('q').scrollIntoView({block:'start'}); });
+// ほかのアプリやプリントから、語を指定して開く（例：?w=图书馆、?w=还&p=hái）
+function openWord(){
+  const u = new URLSearchParams(location.search), w = (u.get('w') || '').trim(); if (!w) return;
+  st.q = w; $('q').value = w; st.wp = (u.get('p') || '').normalize('NFC').replace(/[\s'’]/g, '');
+  st.exact = true; st.wq = true; if (tabOf() !== 'list') { history.replaceState(null, '', location.pathname + location.search); show('list'); }
+  if (!W.some(match)) { st.wp = ''; if (!W.some(match)) st.exact = false; }
+}
 function markFreq(){ document.querySelectorAll('#freq button.wchip').forEach(b => { const w = b.dataset.w;
   if (!W.some(x => x.w.split('|').includes(w))) { const s = document.createElement('span'); s.className = 'wchip'; s.innerHTML = b.innerHTML; s.title = 'この一覧には載っていない語'; b.replaceWith(s); } }); }
 
@@ -1717,7 +1759,10 @@ fetch('words.json').then(r => r.json()).then(d => {
   W = d.map(w => ({...w, pt: w.s.flatMap(x => posTok(x[0])), k: strip(w.p).replace(/[\s|]+/g,''), t: w.s.map(s => s[1] + ' ' + s[2].toLowerCase()).join(' '), x: [(w.d ? w.d[1] : ''), w.nb || '', w.cp ? w.cp[1] : '', (w.tp || []).map(t => t[1]).join(' ')].join(' ').toLowerCase(),
     ws: w.w.split('|').map(x => x.toLowerCase()), ks: w.p.split('|').map(x => strip(x).replace(/[\s/'’-]+/g,''))}));
   W.forEach(w => w.fp = fpGroup(w));
-  render(); markFreq();
+  openWord(); render(); markFreq();
+  // 例文は別に読む。読めなくても、一覧はそのまま使える
+  fetch('examples.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { EX = x; render();
+    if (st.exact && st.wq) { const e = document.querySelector('#list .exm'); if (e) e.open = true; } }).catch(() => {});
 }).catch(() => { $('count').textContent = '語彙データを読み込めませんでした。ページを開き直してください。'; });
 }
 </script>
