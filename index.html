@@ -1223,7 +1223,7 @@ footer h3{font-size:15px;color:var(--ink);margin:14px 0 6px}
     <p>発音の音声：お使いの端末の中国語の読み上げ機能（機械音声）を使います。端末に中国語の音声がないと鳴りません。多音字（行・长など）は、拼音と違う読みで読まれることがあります。拼音の表記を正としてください。</p>
     <p>印刷（GitHub のページで使えます）：「この条件の語を印刷する」を押すと、選んでいる級・発音などの条件に合う語を表にして印刷します（ブラウザーの印刷画面でPDFにも保存できます）。「訳を空欄にする」を選ぶと、単語テストに使えます。</p>
     <p>辞書へのリンク：コトバンク（小学館『中日辞典』）・Weblio（白水社『中国語辞典』）・中国語辞典TANゴの、その語の項目へ移動します。コトバンクとWeblioは、辞書に項目がない語にはリンクを付けていません。TANゴは、項目がない語では検索結果の画面になることがあります。各サイトの内容はそれぞれのサイトのものです。</p>
-    <p>例文：上野振宇の「<a href="https://shinu-easy.github.io/chugokugo-4dan-dojo/" target="_blank" rel="noopener">中国語初級作文4段道場</a>」の例文から、1語につき3文まで載せています（約500語。例文のない語には出ません）。リンクから、その文法の課が開きます。「日中の字のちがい」の漢字を押すと「<a href="https://shinu-easy.github.io/nicchu-kanji-zukan/" target="_blank" rel="noopener">漢字の日中ちがい図鑑</a>」が開き、そこから日本の字の筆順も見られます。</p>
+    <p>例文：上野振宇の「<a href="https://shinu-easy.github.io/chugokugo-4dan-dojo/" target="_blank" rel="noopener">中国語初級作文4段道場</a>」の例文を中心に、1語につき3文まで載せています（約560語。例文のない語には出ません）。4段道場に例文のない語には、「<a href="https://shinu-easy.github.io/chugokugo-nihongo-isshu-talk/" target="_blank" rel="noopener">一周トーク</a>」の会話と、「<a href="https://shinu-easy.github.io/kanbun-kanshi-hub/" target="_blank" rel="noopener">中学漢文・漢詩クロスリンガル・ハブ</a>」の故事成語・『論語』の現代中国語訳から取った文を使っています。リンクから、その課・作品が開きます。「日中の字のちがい」の漢字を押すと「<a href="https://shinu-easy.github.io/nicchu-kanji-zukan/" target="_blank" rel="noopener">漢字の日中ちがい図鑑</a>」が開き、そこから日本の字の筆順も見られます。</p>
     <p>利用条件：学校教育・ご自身の学習には自由にお使いください。商用で利用する場合は、上野振宇へご一報ください。</p>
     <p>公開している場所：<a href="https://shinu-easy.github.io/hsk-chuken-vocab/" target="_blank" rel="noopener">GitHub Pages（印刷はこちらから）</a>／<a href="https://claude.ai/artifact/39FmnB6zspmKkwmB8U9ieR" target="_blank" rel="noopener">claude.ai</a>。どちらも同じ内容です。</p>
     <p>© 上野振宇（Shin'u UENO）　2026年12月23日更新</p>
@@ -1359,22 +1359,23 @@ function senseRows0(p, j, e){
 const senseHTML = r => r.only ? `<p class="sense ens"><span class="en">${esc(r.en)}</span></p>`
   : `<p class="sense"><span class="pl${r.lab.length > 6 ? ' long' : ''}">${esc(r.lab)}${r.rd ? `<small>${esc(r.rd)}</small>` : ''}${r.lv ? `<small>HSK${esc(r.lv)}</small>` : ''}</span><span class="tx">${esc(r.ja)}${r.sub ? `<span class="sb">＊${esc(r.sub)}</span>` : ''}${r.en ? `<span class="en">${esc(r.en)}</span>` : ''}</span></p>`;
 const olab = o => o.startsWith('3.0 ') ? '2021年標準 ' + o.slice(4) : 'HSK' + o;
-// 例文（4段道場）と、漢字の日中ちがい図鑑へのリンク（2026-12-23）
+// 例文（4段道場・一周トーク・漢文ハブ）と、漢字の日中ちがい図鑑へのリンク（2026-12-23）
 let EX = null;
-const DOJO = 'https://shinu-easy.github.io/chugokugo-4dan-dojo/#', ZUKAN = 'https://shinu-easy.github.io/nicchu-kanji-zukan/?k=';
+const ZUKAN = 'https://shinu-easy.github.io/nicchu-kanji-zukan/?k=';
 function exHTML(w){
   const r = EX && EX.words[w.w + '/' + w.p]; if (!r) return '';
   const hs = w.w.split('|');
-  const li = r.map(x => { const [n, pos] = Array.isArray(x) ? x : [x, ''], [u, k, j, t] = EX.sents[n], [id, name] = EX.units[u];
+  const li = r.map(x => { const [n, pos] = Array.isArray(x) ? x : [x, ''], [u, k, j, t] = EX.sents[n], [id, name, src] = EX.units[u], [app, url] = EX.src[src];
     const T = k.split(' ').map(y => y.split('/')), end = t === 'P' ? ['', ''] : t === 'Q' || t === 'R' ? ['？', '?'] : ['。', '.'];
     const z = T.map(([c]) => hs.includes(c) ? `<b>${esc(c)}</b>` : esc(c)).join('') + end[0];
-    const p = T.map(y => y[1]).join(' ');
-    return `<li><div class="ez zh" lang="zh-CN">${z}</div><div class="ep" lang="zh-Latn-pinyin">${esc(p.charAt(0).toUpperCase() + p.slice(1) + end[1])}</div><div class="ej">${pos ? `<span class="pos">${esc(pos)}</span>` : ''}${esc(j)}</div><a href="${DOJO}${encodeURIComponent(id)}" target="_blank" rel="noopener">4段道場「${esc(name)}」の課を開く</a></li>`; }).join('');
-  return `<details class="exm"><summary>例文（${r.length}）</summary><ul>${li}</ul><p class="exn">例文は「中国語初級作文4段道場」のものです。拼音は、実際の声調の変化や軽声に合わせているため、見出しと違うことがあります。</p></details>`;
+    const p = T.map(y => y[1]).join(' ').replace(/ ,/g, ',');
+    return `<li><div class="ez zh" lang="zh-CN">${z}</div><div class="ep" lang="zh-Latn-pinyin">${esc(p.charAt(0).toUpperCase() + p.slice(1) + end[1])}</div><div class="ej">${pos ? `<span class="pos">${esc(pos)}</span>` : ''}${esc(j)}</div><a href="${url}${src === 1 ? '' : encodeURIComponent(id)}" target="_blank" rel="noopener">${esc(app)}${src === 1 ? 'を開く' : `「${esc(name)}」${src ? 'を開く' : 'の課を開く'}`}</a></li>`; }).join('');
+  return `<details class="exm"><summary>例文（${r.length}）</summary><ul>${li}</ul><p class="exn">例文は、上野振宇の自作アプリ（リンク先）のものです。拼音は、実際の声調の変化や軽声に合わせているため、見出しと違うことがあります。</p></details>`;
 }
 function kzHTML(w){
   const c = [...new Set(w.w.match(/[\u4e00-\u9fff]/g) || [])]; if (!c.length) return '';
-  return `<span class="kz">日中の字のちがい：${c.map(x => `<a class="zh" href="${ZUKAN}${encodeURIComponent(x)}" target="_blank" rel="noopener" aria-label="“${x}”を漢字の日中ちがい図鑑で開く">${x}</a>`).join('')}</span>`;
+  const o = EX && EX.org[w.w + '/' + w.p];
+  return (o ? `<a href="${EX.src[2][1]}${encodeURIComponent(o[0])}" target="_blank" rel="noopener">漢文ハブ「${esc(o[1])}」で原文を読む</a>` : '') + `<span class="kz">日中の字のちがい：${c.map(x => `<a class="zh" href="${ZUKAN}${encodeURIComponent(x)}" target="_blank" rel="noopener" aria-label="“${x}”を漢字の日中ちがい図鑑で開く">${x}</a>`).join('')}</span>`;
 }
 function item(w){
   const senses = `<div class="ss">${w.s.flatMap(([p,j,e]) => senseRows(p, j, e)).map(senseHTML).join('')}</div>`;
