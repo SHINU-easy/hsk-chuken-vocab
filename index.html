@@ -109,14 +109,14 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:b
 @media(max-width:560px){.frow{grid-template-columns:minmax(0,1fr)}.frow>.lab{padding-top:0}.seg button{padding:0 7px;min-width:2.1em}}
 .count{margin-top:16px;color:var(--mute);font-size:15px}
 .count strong{color:var(--ink);font-size:20px}
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:0 0 22px;overflow-x:auto}
-.tab{flex:none;min-height:48px;padding:0 18px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;cursor:pointer;font-weight:700;color:var(--mute)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:0 0 22px;overflow-x:auto;overflow-y:hidden}
+.tab{flex:none;min-height:48px;padding:0 18px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;font-weight:700;color:var(--mute)}
 .tab[aria-selected=true]{color:var(--red);border-bottom-color:var(--red)}
 </style>
 <header class="band">
   <div class="wrap">
     <h1>HSK・中検 語彙一覧</h1>
-    <p class="lead">HSK3.0（《HSK考试大纲》2025年版）の全級（1〜9級）と中国語検定の準4級〜1級の語、さらに2025年版で外れた語（2021年の《国际中文教育中文水平等级标准》とHSK2.0の語）に、日本語訳・英訳を付けました。日本語と字が同じでも意味が違う語には<span style="color:var(--red);font-weight:700">同形</span>の印があります。</p>
+    <p class="lead">HSK3.0（<span class="zh" lang="zh-CN">《HSK考试大纲》</span>2025年版）の全級（1〜9級）と中国語検定の準4級〜1級の語、さらに2025年版で外れた語（2021年の<span class="zh" lang="zh-CN">《国际中文教育中文水平等级标准》</span>とHSK2.0の語）に、日本語訳・英訳を付けました。日本語と字が同じでも意味が違う語には<span style="color:var(--red);font-weight:700">同形</span>の印があります。</p>
     <div class="tabs" role="tablist" aria-label="ページの切り替え">
       <button class="tab" role="tab" id="t-list" aria-controls="p-list" aria-selected="true">語彙一覧</button>
       <button class="tab" role="tab" id="t-kako" aria-controls="p-kako" aria-selected="false">中検過去問分析</button>
