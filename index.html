@@ -570,7 +570,7 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
       <tr><th scope="row">文芸・芸術・メディア</th><td>91</td><td>5</td><td>5</td><td>5.0%</td><td>“杂志”・“电视剧”・“报纸”</td></tr>
       <tr><th scope="row">科学・技術・IT</th><td>79</td><td>12</td><td>7</td><td>5.0%</td><td>“手机”・“电话”・“电脑”</td></tr>
       <tr><th scope="row">仕事・職業・職場</th><td>96</td><td>2</td><td>1</td><td>4.8%</td><td>“工作”・“报告”・“成功”</td></tr>
-      <tr><th scope="row">病気・健康・医療</th><td>114</td><td>7</td><td>6</td><td>4.4%</td><td>“医生”・“医院”・“住院”</td></tr>
+      <tr><th scope="row">病気・健康・医療</th><td>114</td><td>7</td><td>6</td><td>4.3%</td><td>“医生”・“医院”・“住院”</td></tr>
       <tr><th scope="row">社会・都市・暮らしの変化</th><td>44</td><td>0</td><td>1</td><td>4.1%</td><td>“城市”・“人口”・“流行”</td></tr>
       <tr><th scope="row">物・色・形・数量</th><td>73</td><td>2</td><td>8</td><td>3.9%</td><td>“桌子”・“东西”・“长”</td></tr>
       <tr><th scope="row">手続き・住まい・地域・公共</th><td>77</td><td>6</td><td>4</td><td>3.6%</td><td>“邮局”・“邮票”・“门”</td></tr>
@@ -1624,7 +1624,7 @@ $('pbtn').addEventListener('click', () => {
   m.hidden = true; pAsk = 0; buildPrint(); window.print();
 });
 
-const COV = [["準4級",[93.0,0.9,0.2,0.1,0.1,0.0,0.3,5.5]],["4級",[86.9,8.5,0.6,0.3,0.1,0.1,0.3,3.1]],["3級",[78.1,13.0,3.8,0.8,0.3,0.0,0.6,3.4]],["2級",[64.1,16.0,7.4,6.9,0.8,0.1,1.8,2.9]],["準1級",[47.9,18.0,10.9,9.8,6.3,0.2,2.9,4.0]],["1級",[43.1,17.8,12.5,11.0,4.4,1.7,3.8,5.7]]];
+const COV = [["準4級",[93.3,0.9,0.2,0.1,0.0,0.0,0.1,5.3]],["4級",[86.9,8.5,0.6,0.3,0.1,0.1,0.3,3.1]],["3級",[78.1,13.0,3.8,0.8,0.3,0.0,0.6,3.4]],["2級",[64.1,16.0,7.4,6.9,0.8,0.1,1.8,2.9]],["準1級",[47.9,18.0,10.9,9.8,6.3,0.2,2.9,4.0]],["1級",[43.1,17.8,12.5,11.0,4.4,1.7,3.8,5.7]]];
 const SEG = [['準4級の語','var(--red)',1],['4級の語','var(--red)',.75],['3級の語','var(--red)',.55],['2級の語','var(--red)',.38],['準1級の語','var(--red)',.24],['1級の語','var(--red)',.13],['中検級なし（表にはある）','var(--mute)',.75],['表外・固有名詞・数詞','var(--mute)',.35]];
 $('covleg').innerHTML = SEG.map(([t,c,o]) => `<span><i style="background:${c};opacity:${o}"></i>${t}</span>`).join('');
 $('cov').innerHTML = COV.map(([lv,v]) => `<span class="lv">${lv}</span><div class="bar" role="img" aria-label="${lv}：${SEG.map((s,i)=>s[0]+' '+v[i]+'%').join('、')}">${v.map((p,i) => `<span class="${p < 15 ? 'sm' : ''}" style="width:${p}%;background:${SEG[i][1]};opacity:${SEG[i][2]}" title="${SEG[i][0]} ${p}%">${p >= 8 ? p + '%' : ''}</span>`).join('')}</div><span class="sum">${(v[0]+v[1]).toFixed(1)}%</span>`).join('') + '<span></span><span class="src" style="margin:0">右の数字＝準4級＋4級の語の割合</span><span></span>';
