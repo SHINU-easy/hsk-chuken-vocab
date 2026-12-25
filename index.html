@@ -373,7 +373,7 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
   <div class="wrap">
     <p style="font-size:18px;margin-top:0">中国語検定試験（中検）の過去問 204回分（準4級〜1級・第58〜119回。準4級の第86〜88回は市販の過去問題集から）の中国語の部分を、この一覧の語彙表と照合して集計しました。載せているのは語と文法項目の出現回数・割合の統計だけで、試験問題の文章は載せていません。</p>
     <ul class="kpts">
-      <li><b>約9割</b>4級・3級の試験の文章の約9割は、準4級・4級の語でできています（4級 95.4%、3級 90.8%、2級 79.3%）。</li>
+      <li><b>約9割</b>4級・3級の試験の文章の約9割は、準4級・4級の語でできています（4級 95.4%、3級 90.8%、2級 79.4%）。</li>
       <li><b>3級から</b>把字句・受身・可能補語・接続の文型は、3級で6割以上の回に出るようになり、2級ではほぼ毎回出ます。</li>
       <li><b>ほぼ同じ</b>第103回の新形式導入の前後で、語彙の難しさはほとんど変わっていません（3級 14.8% → 14.1%）。</li>
     </ul>
@@ -534,7 +534,7 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
     <p>この一覧の語彙表（12,849行）で、中検の各級の語がHSK2025の何級の語に当たるかを数えました。文法とは逆に、語彙は中検のほうが早い級で多くの語を使います（中検4級の語の6割はHSK4級以上）。</p>
     <div class="scroll"><table class="xt" style="min-width:680px"><thead><tr><th scope="col">中検の級</th><th scope="col">HSKの級<br><small>中央値</small></th><th scope="col">真ん中の半分</th><th scope="col">HSK3級<br><small>までの語</small></th><th scope="col">HSK4級<br><small>までの語</small></th><th scope="col">HSK6級<br><small>までの語</small></th><th scope="col">その級までの<br><small>語の字（累計）</small></th><th scope="col">うちHSK漢字表<br><small>1〜3級の外</small></th></tr></thead><tbody>
       <tr><th scope="row">準4級</th><td>2級</td><td>1〜3級</td><td>85%</td><td>95%</td><td>99%</td><td>606字</td><td>91字</td></tr>
-      <tr><th scope="row">4級</th><td>4級</td><td>3〜4級</td><td>43%</td><td>78%</td><td>98%</td><td>995字</td><td>357字</td></tr>
+      <tr><th scope="row">4級</th><td>4級</td><td>3〜4級</td><td>43%</td><td>78%</td><td>98%</td><td>996字</td><td>358字</td></tr>
       <tr><th scope="row">3級</th><td>5級</td><td>4〜5級</td><td>8%</td><td>40%</td><td>96%</td><td>1,361字</td><td>707字</td></tr>
       <tr><th scope="row">2級</th><td>6級</td><td>5〜7-9級</td><td>1%</td><td>12%</td><td>68%</td><td>1,870字</td><td>1,216字</td></tr>
       <tr><th scope="row">準1級</th><td>7-9級</td><td>6〜7-9級</td><td>0%</td><td>3%</td><td>42%</td><td>2,186字</td><td>1,532字</td></tr>
@@ -542,7 +542,7 @@ button.tl{font:inherit;color:var(--red);background:none;border:0;padding:0;curso
     </tbody></table></div>
     <ul>
       <li><b>語彙は中検が早く、文法はHSKが早い。</b>アスペクト（“了”“过”“着”“在…呢”）・比較・受身・“是…的”はHSKの1〜2級ですが、中検で毎回のように出るのは4級からです。中検4級を受けるなら、HSK3級までの文法を終えておく必要があります。</li>
-      <li><b>中検の準4級・4級の語に使う字は995字で、うち357字はHSKの漢字表の1〜3級（655字）にない字です</b>（“寄”“躺”“钥”“趟”など）。「HSK3級に合格したから中検4級も大丈夫」とは言えません。</li>
+      <li><b>中検の準4級・4級の語に使う字は996字で、うち358字はHSKの漢字表の1〜3級（655字）にない字です</b>（“寄”“躺”“钥”“趟”など）。「HSK3級に合格したから中検4級も大丈夫」とは言えません。</li>
       <li><b>HSK1〜3級なのに中検の級がない語は30行</b>で、“打车”“耳机”“电子书”“银行卡”など今の暮らしの語です。中検の過去問の話題に出にくいため、会話や作文で補います。</li>
       <li>準1級・1級は成語・慣用句が多く（準1級の行の10%、1級の24%）、HSKの漢字表にない字も39字あります。</li>
     </ul>
@@ -1624,7 +1624,7 @@ $('pbtn').addEventListener('click', () => {
   m.hidden = true; pAsk = 0; buildPrint(); window.print();
 });
 
-const COV = [["準4級",[93.3,0.9,0.1,0.1,0.0,0.0,0.2,5.3]],["4級",[86.8,8.6,0.6,0.3,0.1,0.0,0.4,3.1]],["3級",[77.8,13.0,3.9,0.8,0.3,0.0,0.7,3.4]],["2級",[63.8,15.5,7.7,7.3,0.8,0.1,1.9,2.9]],["準1級",[47.5,16.9,11.4,10.5,6.4,0.2,3.1,4.0]],["1級",[42.7,16.5,13.0,11.8,4.6,1.7,4.0,5.7]]];
+const COV = [["準4級",[93.3,0.9,0.1,0.1,0.0,0.0,0.2,5.3]],["4級",[86.8,8.6,0.6,0.3,0.1,0.0,0.4,3.1]],["3級",[77.8,13.0,3.9,0.8,0.3,0.0,0.7,3.4]],["2級",[63.8,15.6,7.6,7.3,0.8,0.1,1.9,2.9]],["準1級",[47.5,17.0,11.3,10.5,6.4,0.2,3.1,4.0]],["1級",[42.7,16.7,12.8,11.8,4.6,1.7,4.0,5.7]]];
 const SEG = [['準4級の語','var(--red)',1],['4級の語','var(--red)',.75],['3級の語','var(--red)',.55],['2級の語','var(--red)',.38],['準1級の語','var(--red)',.24],['1級の語','var(--red)',.13],['中検級なし（表にはある）','var(--mute)',.75],['表外・固有名詞・数詞','var(--mute)',.35]];
 $('covleg').innerHTML = SEG.map(([t,c,o]) => `<span><i style="background:${c};opacity:${o}"></i>${t}</span>`).join('');
 $('cov').innerHTML = COV.map(([lv,v]) => `<span class="lv">${lv}</span><div class="bar" role="img" aria-label="${lv}：${SEG.map((s,i)=>s[0]+' '+v[i]+'%').join('、')}">${v.map((p,i) => `<span class="${p < 15 ? 'sm' : ''}" style="width:${p}%;background:${SEG[i][1]};opacity:${SEG[i][2]}" title="${SEG[i][0]} ${p}%">${p >= 8 ? p + '%' : ''}</span>`).join('')}</div><span class="sum">${(v[0]+v[1]).toFixed(1)}%</span>`).join('') + '<span></span><span class="src" style="margin:0">右の数字＝準4級＋4級の語の割合</span><span></span>';
